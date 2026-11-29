@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Premier League Report — Week 48, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-soft:rgba(15,122,115,0.12);
+  --warn:#9A5B12; --warn-bg:rgba(154,91,18,0.10); --warn-line:rgba(154,91,18,0.30);
+  --rumor:#8A3B5A;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+    --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+    --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+    --accent:#3FBDAF; --accent-soft:rgba(63,189,175,0.12);
+    --warn:#E0A855; --warn-bg:rgba(224,168,85,0.10); --warn-line:rgba(224,168,85,0.30);
+    --rumor:#D98FB2;
+  }
+}
+
+*{ box-sizing:border-box; }
+html{ background:var(--bg); }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Thai",sans-serif; font-size:16px; line-height:1.75; }
+.page{ max-width:960px; margin:0 auto; padding:0 20px 96px; }
+a{ color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; }
+
+.topstrip{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint); flex-wrap:wrap; gap:6px; }
+.masthead{ padding:44px 0 30px; border-bottom:1px solid var(--line-strong); }
+.kicker{ font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:15px; color:var(--accent); margin:0 0 14px; }
+.kicker::before{ content:"◆ "; font-size:11px; }
+h1{ font-size:clamp(26px,5vw,36px); line-height:1.25; font-weight:800; margin:0 0 16px; }
+h2{ font-size:21px; font-weight:700; margin:0 0 14px; padding-top:2px; }
+h3{ font-size:16.5px; font-weight:700; margin:20px 0 8px; color:var(--ink); }
+.meta-row{ display:flex; gap:20px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink-soft); }
+.meta-row b{ color:var(--ink); font-weight:600; }
+
+section{ padding:30px 0; border-bottom:1px solid var(--line); }
+section:last-of-type{ border-bottom:none; }
+
+p{ margin:0 0 12px; max-width:72ch; }
+ul{ margin:0 0 14px; padding-left:1.15em; }
+ul li{ margin-bottom:8px; max-width:70ch; }
+ul li ul{ margin-top:8px; }
+
+.callout{ background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:10px; padding:16px 18px; margin:0 0 18px; }
+.callout p{ margin:0; max-width:none; color:var(--ink); }
+.callout p + p{ margin-top:8px; }
+.callout .label{ font-family:"JetBrains Mono",monospace; font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--warn); text-transform:uppercase; display:block; margin-bottom:8px; }
+
+.note{ font-size:14px; color:var(--ink-soft); background:var(--surface-2); border-radius:8px; padding:12px 14px; margin:10px 0 16px; max-width:none; }
+
+.table-wrap{ overflow-x:auto; margin:0 0 14px; border:1px solid var(--line); border-radius:10px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; font-size:14.5px; }
+th, td{ text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th{ background:var(--surface-2); font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; }
+tr:last-child td{ border-bottom:none; }
+td.wrap, th.wrap{ white-space:normal; }
+td a, th a{ white-space:nowrap; }
+
+.badge{ display:inline-block; font-size:12px; font-family:"JetBrains Mono",monospace; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+.badge-official{ background:var(--accent-soft); color:var(--accent); }
+.badge-report{ background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--line); }
+.badge-rumor{ background:rgba(138,59,90,0.12); color:var(--rumor); }
+.badge-cont{ background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--line); }
+.badge-pending{ background:rgba(154,91,18,0.12); color:var(--warn); border:1px solid var(--warn-line); }
+
+.subhead{ font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-faint); margin:18px 0 8px; }
+.subhead:first-child{ margin-top:0; }
+
+.club-block{ margin-bottom:20px; padding-bottom:18px; border-bottom:1px dashed var(--line); }
+.club-block:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.club-block h3{ margin-top:0; }
+.club-block p{ margin-bottom:6px; }
+
+.src-list{ list-style:none; padding:0; margin:0 0 14px; }
+.src-list li{ margin-bottom:6px; font-size:14.5px; }
+
+footer{ margin-top:50px; padding-top:22px; border-top:1px solid var(--line-strong); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-faint); }
+footer p{ max-width:none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="./">← Back to Category</a></span>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Weekly Digest — Week 48, 2026</p>
+    <h1>⚽ Weekly Premier League Report — Week 48</h1>
+    <div class="meta-row">
+      <span><b>ช่วงเวลา:</b> 22 – 29 พฤศจิกายน 2026 (ICT)</span>
+      <span><b>Category:</b> Football</span>
+      <span><b>Source:</b> Claude Code Routine</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>📌 Executive Summary</h2>
+    <div class="note">หมายเหตุขอบเขต: รายงานนี้ปิดนัดค้างจากสัปดาห์ก่อน (Hull City พบ Brighton และ Liverpool พบ Manchester United ทั้งคู่ 22 พ.ย.) และครอบคลุม Matchweek 12 (27-29 พ.ย.) ซึ่งมี 4 คู่ที่ยังไม่สิ้นสุดภายในกรอบเวลาจัดทำรายงานฉบับนี้ ได้แก่ Brighton &amp; Hove Albion พบ Newcastle United, Crystal Palace พบ Hull City, Fulham พบ AFC Bournemouth และที่สำคัญที่สุดคือ Arsenal พบ Manchester City (ศึกชิงจ่าฝูง) จึงไม่นำผลมาแสดงและตารางคะแนน/สถิติในรายงานนี้คือสถานะก่อน 4 นัดนี้จะจบ</div>
+    <ul>
+      <li>Mauricio Pochettino เริ่มงานที่ Manchester United ด้วยความพ่ายแพ้ 2 นัดติดต่อกัน คือเยือนแพ้ Liverpool 0-4 (22 พ.ย., Leny Yoro ถูกไล่ออกจากสนามนาทีที่ 8) และแพ้ Brentford 0-4 ในนัดเปิดตัวที่บ้าน (28 พ.ย.) ทำให้ Man Utd ไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 10 และยังคงอยู่ใกล้โซนตกชั้นด้วย 8 แต้ม <span class="badge badge-official">✅ ยืนยันแล้ว</span></li>
+      <li>Brentford มีสัปดาห์ที่โดดเด่น ชนะ 2 นัดรวด 4-0 ทั้งคู่ (เยือน Everton 23 พ.ย., เยือน Manchester United ที่ Old Trafford 28 พ.ย.) โดยชัยชนะที่ Old Trafford เป็นชัยชนะแรกของ Brentford ที่สนามนี้นับตั้งแต่ปี 1937 <span class="badge badge-report">📰 รายงาน</span></li>
+      <li>Nottingham Forest เอาชนะ Chelsea 3-2 ที่ City Ground (27 พ.ย.) เป็นชัยชนะนัดแรกของ Forest เหนือ Chelsea ที่สนามนี้นับตั้งแต่ปี 1997 ทำให้ Chelsea แพ้ติดต่อกันเป็นนัดที่ 3 แม้ Emmanuel Emegha จะยิงได้ทั้ง 2 ประตูของ Chelsea <span class="badge badge-report">📰 รายงาน</span></li>
+      <li>Liverpool ฟอร์มดีขึ้นต่อเนื่อง เอาชนะ Manchester United 4-0 ก่อนเสมอ Everton 1-1 ในดาร์บีเมอร์ซีย์ไซด์ (29 พ.ย., Jeremie Frimpong ทำเข้าประตูตัวเอง) ขยับขึ้นมา 22 แต้มจาก 12 นัด กลับเข้ามาอยู่ในกลุ่มลุ้นท็อป 4 <span class="badge badge-official">✅ ยืนยันแล้ว</span></li>
+      <li>ศึกชิงจ่าฝูงยังเปิดกว้าง นัดใหญ่ Arsenal พบ Manchester City (29 พ.ย.) ยังไม่สิ้นสุดภายในกรอบเวลารายงานนี้ ผลที่ออกมาจะมีผลสำคัญต่อช่องว่างคะแนนนำของ Arsenal ทันที <span class="badge badge-pending">❓ ยังยืนยันไม่ได้</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📊 ตารางคะแนน Top 6</h2>
+    <div class="note">สถานะตาราง ณ ก่อนนัด Brighton-Newcastle, Crystal Palace-Hull City, Fulham-Bournemouth และ Arsenal-Manchester City จบ (ทั้ง 4 นัดยังไม่สิ้นสุดภายในกรอบเวลารายงานนี้) คำนวณและตรวจสอบยืนยันด้วยกฎ Points = W×3+D และ Played = W+D+L ถูกต้องครบทุกทีมในตาราง โดยอัปเดตจากตารางคะแนนที่ยืนยันแล้วในรายงานสัปดาห์ก่อน (22 พ.ย.) ร่วมกับผลการแข่งขันที่เป็นทางการของสัปดาห์นี้</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Rank</th><th>Club</th><th>Played</th><th>W</th><th>D</th><th>L</th><th>Points</th><th>Source</th></tr>
+      <tr><td>1</td><td>Arsenal</td><td>11</td><td>9</td><td>1</td><td>1</td><td>28</td><td><a href="https://www.vavel.com/en-us/soccer/2026/11/29/1281336-arsenal-vs-man-city-live-latest-score-goals-and-premier-league-updates.html" target="_blank" rel="noopener">VAVEL (pre-match)</a></td></tr>
+      <tr><td>2</td><td>Brighton &amp; Hove Albion</td><td>11</td><td>7</td><td>1</td><td>3</td><td>22</td><td><a href="https://www.espn.com/soccer/report/_/gameId/401879234" target="_blank" rel="noopener">ESPN — Hull 2-0 Brighton</a></td></tr>
+      <tr><td>3</td><td>Manchester City</td><td>11</td><td>7</td><td>1</td><td>3</td><td>22</td><td><a href="https://www.premierleague.com/" target="_blank" rel="noopener">Premier League (carried forward, นัดนี้ยังไม่จบ)</a></td></tr>
+      <tr><td>4</td><td>Liverpool</td><td>12</td><td>6</td><td>4</td><td>2</td><td>22</td><td><a href="https://www.liverpoolfc.com/news/liverpool-1-1-everton-premier-league-match-report" target="_blank" rel="noopener">Liverpool FC (Official)</a></td></tr>
+      <tr><td>5</td><td>Leeds United</td><td>12</td><td>5</td><td>5</td><td>2</td><td>20</td><td><a href="https://www.leedsunited.com/en/news/leeds-united-make-it-three-on-the-bounce-with-comfortable-win-over-coventry-city" target="_blank" rel="noopener">Leeds United (Official)</a></td></tr>
+      <tr><td>6</td><td>AFC Bournemouth</td><td>11</td><td>5</td><td>3</td><td>3</td><td>18</td><td><a href="https://www.premierleague.com/" target="_blank" rel="noopener">Premier League (carried forward, นัดนี้ยังไม่จบ)</a></td></tr>
+    </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-soft);">ตรวจสอบ Consistency แล้ว: Played = W+D+L และ Points = W×3+D ถูกต้องครบทุกทีมในตาราง อันดับ 2-4 มีแต้มเท่ากันที่ 22 แต้ม เรียงตามผลต่างประตูเท่าที่ยืนยันได้: Brighton +17 (แหล่งข้อมูลยืนยัน) นำหน้า Liverpool +8 ส่วน Manchester City ไม่สามารถยืนยันผลต่างประตูที่แน่ชัดได้ในรอบนี้จึงคงลำดับที่ 3 ไว้ตามอันดับสัปดาห์ก่อนหน้า เนื่องจากไม่มีข้อมูลใหม่ที่ขัดแย้งกับลำดับเดิม (นัดของ Man City ยังไม่จบ) หากผล Arsenal-Man City หรือ Fulham-Bournemouth จบลงจะทำให้อันดับเปลี่ยนแปลงได้ทันที มีแหล่งข้อมูลหนึ่ง (Sky Sports snapshot ลงวันที่ 29 พ.ย.) ระบุ Brighton ที่ 23 แต้ม ซึ่งขัดแย้งกับผลการแข่งขันที่ยืนยันได้ (Hull 2-0 Brighton เพิ่ม 0 แต้ม จาก 22 แต้มเดิม) จึงใช้ค่า 22 แต้มที่คำนวณยืนยันแล้วแทน และระบุความขัดแย้งนี้ไว้ตรงนี้</p>
+  </section>
+
+  <section>
+    <h2>⚽ ผลการแข่งขันสำคัญ</h2>
+    <div class="note">สัปดาห์นี้มีผลการแข่งขันที่สิ้นสุดและยืนยันได้ 9 นัด (รวมนัดค้างจากสัปดาห์ก่อน 3 นัด และ Matchweek 12 อีก 6 นัด) ส่วนอีก 4 นัดของ Matchweek 12 ยังไม่สิ้นสุดภายในกรอบเวลารายงานนี้จึงไม่นำผลมาแสดง (ดูหมายเหตุด้านล่างตาราง)</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th class="wrap">Summary</th><th>Source</th></tr>
+      <tr><td>22 พ.ย.</td><td>Hull City</td><td>2-0</td><td>Brighton &amp; Hove Albion</td><td class="wrap">Oli McBurnie ยิง 2 ประตูในช่วงทดเวลาบาดเจ็บ (90+2', 90+5') คว้าชัยชนะในลีกนัดแรกของ Hull นับตั้งแต่เดือนสิงหาคม Costinha ของ Brighton ถูกไล่ออกจากสนามด้วยใบเหลืองที่สองในนาทีที่ 89</td><td><a href="https://www.espn.com/soccer/report/_/gameId/401879234" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.skysports.com/football/hull-city-vs-brighton-and-hove-albion/report/559549" target="_blank" rel="noopener">Sky Sports</a></td></tr>
+      <tr><td>22 พ.ย.</td><td>Liverpool</td><td>4-0</td><td>Manchester United</td><td class="wrap">นัดแรกของ Mauricio Pochettino ในตำแหน่งผู้จัดการทีม Manchester United ที่ Anfield กลายเป็นหายนะ หลัง Leny Yoro ถูกไล่ออกจากสนามในนาทีที่ 8 จากการล้ม Alexander Isak ทำให้ United เหลือ 10 คนตั้งแต่ช่วงต้นเกมและพ่ายไป 0-4</td><td><a href="https://www.espn.com/soccer/story/_/id/50563684/liverpool-ruin-pochettino-manchester-united-debut" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.nbcnewyork.com/news/sports/soccer/pochettino-man-united-debut-liverpool-premier-league/6575260/" target="_blank" rel="noopener">NBC New York</a></td></tr>
+      <tr><td>23 พ.ย.</td><td>Brentford</td><td>4-0</td><td>Everton</td><td class="wrap">Keane Lewis-Potter ยิง 2 ประตู (23', 25') ก่อน Vitaly Janelt (67') และ Fábio Carvalho (90') ยิงเพิ่ม James Tarkowski ของ Everton ถูกไล่ออกจากสนามราวนาทีที่ 40 เป็นคลีนชีตที่ 50 ของ Brentford ในพรีเมียร์ลีก</td><td><a href="https://www.espn.co.uk/football/report/_/gameId/401879237" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.brentfordfc.com/en/matches/mens/brentford-v-everton-premier-league-20261123?tab=post-match" target="_blank" rel="noopener">Brentford FC (Official)</a></td></tr>
+      <tr><td>28 พ.ย.</td><td>Nottingham Forest</td><td>3-2</td><td>Chelsea</td><td class="wrap">Igor Jesus ยิงนำ Forest ตั้งแต่นาทีที่ 5 ก่อน Morgan Gibbs-White ยิงเพิ่ม 2 ประตู (รวมจุดโทษในครึ่งหลัง) ขณะที่ Emmanuel Emegha ยิงได้ทั้ง 2 ประตูของ Chelsea เป็นชัยชนะนัดแรกของ Forest เหนือ Chelsea ที่ City Ground นับตั้งแต่ปี 1997</td><td><a href="https://skysports.com/football/nottingham-forest-vs-chelsea/report/559562" target="_blank" rel="noopener">Sky Sports</a> / <a href="https://www.vavel.com/en-us/soccer/2026/11/27/1280938-nottingham-forest-vs-chelsea-live-score-premier-league.html" target="_blank" rel="noopener">VAVEL</a></td></tr>
+      <tr><td>28 พ.ย.</td><td>Manchester United</td><td>0-4</td><td>Brentford</td><td class="wrap">นัดเปิดตัวในบ้านของ Pochettino ที่ Old Trafford กลายเป็นคืนเลวร้าย Callum Wilson ยิง 2 ประตู (19', 32') ก่อน Kristoffer Ajer (82') และ Kevin Schade (90+1') ยิงเพิ่ม เป็นชัยชนะแรกของ Brentford ที่ Old Trafford นับตั้งแต่ปี 1937 และทำให้ Man Utd ไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 10</td><td><a href="https://www.espn.co.uk/football/match/_/gameId/401879226" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.brentfordfc.com/en/news/match-reports-manchester-united-0-brentford-4-premier-league-28-11-2026-callum-wilson-kristoffer-ajer-kevin-schade" target="_blank" rel="noopener">Brentford FC (Official)</a></td></tr>
+      <tr><td>28 พ.ย.</td><td>Leeds United</td><td>3-0</td><td>Coventry City</td><td class="wrap">Dominic Calvert-Lewin ยิงนำนาทีที่ 41 ก่อน Sean Longstaff ยิงเพิ่มอีก 2 ประตู (45', 66') เป็นชัยชนะในลีกติดต่อกันนัดที่ 3 ของ Leeds ต่อหน้าแฟนบอล 36,896 คนที่ Elland Road</td><td><a href="https://www.espn.co.uk/football/match/_/gameId/401879227" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.leedsunited.com/en/news/leeds-united-make-it-three-on-the-bounce-with-comfortable-win-over-coventry-city" target="_blank" rel="noopener">Leeds United (Official)</a></td></tr>
+      <tr><td>29 พ.ย.</td><td>Ipswich Town</td><td>2-2</td><td>Aston Villa</td><td class="wrap">Alisson ยิงนำ Villa นาทีที่ 16 ก่อน Emersonn ตีเสมอให้ Ipswich นาทีที่ 18 João Gomes นำอีกครั้งให้ Villa ในช่วงนาทีที่ 26-27 ก่อน Leif Davis ตีเสมอให้ Ipswich ในช่วงหลังเกม Villa ยังไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 7 (เสมอ 4 นัดหลังสุด)</td><td><a href="https://www.espn.com/soccer/match/_/gameId/401878752/aston-villa-ipswich-town" target="_blank" rel="noopener">ESPN</a> / <a href="https://www.avfc.co.uk/news/2026/november/28/report-ipswich-v-villa/" target="_blank" rel="noopener">Aston Villa (Official)</a></td></tr>
+      <tr><td>29 พ.ย.</td><td>Everton</td><td>1-1</td><td>Liverpool</td><td class="wrap">Dominik Szoboszlai ยิงนำ Liverpool ในช่วงต้นเกม ก่อน Jeremie Frimpong ของ Liverpool ทำเข้าประตูตัวเองจากลูกฟรีคิกของ Kieran Dewsbury-Hall ในช่วงก่อนนาทีที่ 30 ดาร์บีเมอร์ซีย์ไซด์ที่ Hill Dickinson Stadium จบลงด้วยผลเสมอ</td><td><a href="https://www.liverpoolfc.com/news/liverpool-1-1-everton-premier-league-match-report" target="_blank" rel="noopener">Liverpool FC (Official)</a> / <a href="https://sports.yahoo.com/soccer/articles/liverpool-stumble-derby-against-everton-135400673.html" target="_blank" rel="noopener">Yahoo Sports</a></td></tr>
+      <tr><td>29 พ.ย.</td><td>Sunderland</td><td>1-1</td><td>Tottenham Hotspur</td><td class="wrap">Ben Davies ยิงนำ Tottenham นาทีที่ 30 ก่อน Brian Brobbey ตีเสมอให้ Sunderland นาทีที่ 80 ทั้งสองทีมได้คนละ 1 แต้มจากเกมนี้</td><td><a href="https://sports.yahoo.com/soccer/premier-league/sunderland-tottenham-hotspur-13562837/" target="_blank" rel="noopener">Yahoo Sports</a> / <a href="https://www.livescore.com/en/football/england/premier-league/tottenham-hotspur-vs-sunderland/1529015/" target="_blank" rel="noopener">LiveScore</a></td></tr>
+    </table>
+    </div>
+    <div class="note"><b>ยังไม่สิ้นสุด (ไม่นำผลมาแสดง):</b> Brighton &amp; Hove Albion พบ Newcastle United, Crystal Palace พบ Hull City, Fulham พบ AFC Bournemouth (ทั้ง 3 นัด กำหนดแข่ง 29 พ.ย. 21:05 ICT) และ Arsenal พบ Manchester City (29 พ.ย. 23:30 ICT) — ทุกนัดยังไม่มีผลที่ยืนยันได้จากแหล่งข้อมูลที่เข้าถึงได้ในขณะจัดทำรายงานฉบับนี้ <span class="badge badge-pending">❓ ยังยืนยันไม่ได้</span></div>
+  </section>
+
+  <section>
+    <h2>🥇 ดาวซัลโว Top 5</h2>
+    <div class="note">ทีมของนักเตะในตารางดาวซัลโวสัปดาห์นี้ส่วนใหญ่ยังไม่ลงเล่นจบนัด (Man City ยังเล่นกับ Arsenal อยู่) หรือไม่ได้เป็นผู้ทำประตูในนัดที่จบไปแล้ว (Everton ของ Thierno Barry เสมอ Liverpool 1-1 ด้วยประตูที่เป็นการทำเข้าประตูตัวเองของฝ่ายตรงข้าม ไม่ใช่ของ Barry) จึงไม่มีการเปลี่ยนแปลงตัวเลขที่ยืนยันได้จากสัปดาห์ก่อน ตารางนี้คงค่าเดิมไว้</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Rank</th><th>Player</th><th>Club</th><th>Goals</th><th>Assists</th><th>Source</th></tr>
+      <tr><td>1</td><td>Erling Haaland</td><td>Manchester City</td><td>9</td><td>–</td><td><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp (Opta)</a></td></tr>
+      <tr><td>2</td><td>Alexander Isak</td><td>Liverpool</td><td>7</td><td>–</td><td><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp (Opta)</a></td></tr>
+      <tr><td>3*</td><td>Thierno Barry</td><td>Everton</td><td>6</td><td>–</td><td><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp (Opta)</a></td></tr>
+      <tr><td>3*</td><td>Evanilson</td><td>AFC Bournemouth</td><td>6</td><td>–</td><td><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp (Opta)</a></td></tr>
+      <tr><td>3*</td><td>Nicolas Jackson</td><td>Aston Villa</td><td>6</td><td>–</td><td><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp (Opta)</a></td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔥 ข่าวสำคัญ</h2>
+    <h3>Official</h3>
+    <ul>
+      <li>Sky Sports รายงานยืนยันกำหนดการหน้าต่างการย้ายทีมเดือนมกราคม 2027 จะเปิดวันที่ 1 มกราคม และปิดวันที่ 1 กุมภาพันธ์ 2027 เวลา 23:00 (เวลาสหราชอาณาจักร) <span class="badge badge-official">✅ ยืนยันแล้ว</span> — <a href="https://www.skysports.com/share/13613290" target="_blank" rel="noopener">Sky Sports</a></li>
+    </ul>
+    <h3>Report</h3>
+    <ul>
+      <li>สื่อรายงานว่า Manchester United ไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 10 หลังแพ้ Brentford 0-4 ในนัดเปิดตัวในบ้านของ Mauricio Pochettino ซึ่งเป็นความพ่ายแพ้ในบ้านนัดแรกให้ Brentford ที่ Old Trafford นับตั้งแต่ปี 1937 <span class="badge badge-report">📰 รายงาน</span> — <a href="https://www.espn.co.uk/football/match/_/gameId/401879226" target="_blank" rel="noopener">ESPN</a></li>
+      <li>สื่อรายงานว่า Nottingham Forest เอาชนะ Chelsea 3-2 เป็นชัยชนะนัดแรกของ Forest เหนือ Chelsea ที่ City Ground นับตั้งแต่ปี 1997 ทำให้ Chelsea แพ้ติดต่อกันเป็นนัดที่ 3 โดย Xabi Alonso ยอมรับว่าผู้เล่นของทีม "ขาดความมั่นใจ" ในขณะนี้ <span class="badge badge-report">📰 รายงาน</span> — <a href="https://skysports.com/football/nottingham-forest-vs-chelsea/report/559562" target="_blank" rel="noopener">Sky Sports</a></li>
+      <li>สื่อรายงานว่า Brentford คว้าชัยชนะ 2 นัดรวดในสัปดาห์นี้ด้วยสกอร์ 4-0 ทั้งคู่ (เยือน Everton และเยือน Manchester United) เก็บคลีนชีตได้ 2 นัดติดต่อกัน <span class="badge badge-report">📰 รายงาน</span> — <a href="https://www.brentfordfc.com/en/news/match-reports-manchester-united-0-brentford-4-premier-league-28-11-2026-callum-wilson-kristoffer-ajer-kevin-schade" target="_blank" rel="noopener">Brentford FC (Official)</a></li>
+      <li>สื่อรายงานว่า Liverpool กลับมาโชว์ฟอร์มที่ดีขึ้นหลังเอาชนะ Manchester United 4-0 ก่อนเสมอ Everton 1-1 ในดาร์บีเมอร์ซีย์ไซด์ ขยับขึ้นมา 22 แต้มกลับเข้ากลุ่มลุ้นท็อป 4 <span class="badge badge-report">📰 รายงาน</span> — <a href="https://www.liverpoolfc.com/news/liverpool-1-1-everton-premier-league-match-report" target="_blank" rel="noopener">Liverpool FC (Official)</a></li>
+    </ul>
+    <h3>Rumor</h3>
+    <ul>
+      <li>ไม่พบข่าวลือย้ายทีมที่สามารถยืนยันช่วงเวลาเผยแพร่ได้ว่าอยู่ภายในกรอบ 7 วันนี้จากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ จึงไม่นำมาแสดง <span class="badge badge-pending">❓ ยังยืนยันไม่ได้</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🏥 Injury &amp; Suspension</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Club</th><th>Player</th><th>Status</th><th>Return</th><th>Source</th></tr>
+      <tr><td>Brighton &amp; Hove Albion</td><td>Costinha</td><td>ถูกไล่ออกจากสนามด้วยใบเหลืองที่สองในนัดพบ Hull City (22 พ.ย., นาทีที่ 89)</td><td>ไม่สามารถยืนยันได้จากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ว่าจะถูกพักการแข่งขันในนัดถัดไปหรือไม่</td><td><a href="https://www.espn.com/soccer/report/_/gameId/401879234" target="_blank" rel="noopener">ESPN</a></td></tr>
+      <tr><td>Manchester United</td><td>Leny Yoro</td><td>ถูกไล่ออกจากสนามด้วยใบแดงในนัดพบ Liverpool (22 พ.ย., นาทีที่ 8 จากการล้ม Alexander Isak)</td><td>ไม่สามารถยืนยันได้จากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ว่าจะถูกพักการแข่งขันในนัดถัดไปหรือไม่</td><td><a href="https://www.espn.com/soccer/story/_/id/50563684/liverpool-ruin-pochettino-manchester-united-debut" target="_blank" rel="noopener">ESPN</a></td></tr>
+      <tr><td>Everton</td><td>James Tarkowski</td><td>ถูกไล่ออกจากสนามด้วยใบแดงในนัดพบ Brentford (23 พ.ย., ราวนาทีที่ 40)</td><td>ไม่สามารถยืนยันได้จากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ว่าจะถูกพักการแข่งขันในนัดถัดไปหรือไม่</td><td><a href="https://www.espn.co.uk/football/report/_/gameId/401879237" target="_blank" rel="noopener">ESPN</a></td></tr>
+    </table>
+    </div>
+    <div class="note">ข่าวอาการบาดเจ็บ (ไม่ใช่กรณีถูกไล่ออกจากสนาม) ของนักเตะคนสำคัญในสัปดาห์นี้ไม่สามารถยืนยันช่วงเวลาที่แน่ชัดได้ครบถ้วนจากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ (พบข้อมูลที่ปนกับข้อมูลฤดูกาลอื่นหรือไม่ระบุวันที่ชัดเจน) จึงไม่นำมาแสดงเพื่อหลีกเลี่ยงการใช้ข้อมูลที่อาจไม่ถูกต้อง <span class="badge badge-pending">❓ ยังยืนยันไม่ได้</span></div>
+  </section>
+
+  <section>
+    <h2>📈 Weekly Statistics</h2>
+    <ul>
+      <li><b>Most Goals (single match):</b> Nottingham Forest 3-2 Chelsea ทำประตูรวมกันมากที่สุดในสัปดาห์นี้ที่ 5 ประตูต่อนัด</li>
+      <li><b>Best Defence / Clean Sheets:</b> Brentford เก็บคลีนชีตได้ 2 นัดติดต่อกันในสัปดาห์เดียว (เยือน Everton 4-0 และเยือน Manchester United 4-0) นอกจากนี้ Hull City, Liverpool และ Leeds United เก็บคลีนชีตได้อีกทีมละ 1 นัด รวม 5 คลีนชีตจาก 9 นัดที่สิ้นสุดแล้ว</li>
+      <li><b>Red Cards:</b> มีใบแดง/ไล่ออกจากสนาม 3 ครั้งในสัปดาห์นี้ — Costinha (Brighton), Leny Yoro (Manchester United) และ James Tarkowski (Everton)</li>
+      <li><b>Player of the Week:</b> Callum Wilson (Brentford) ยิง 2 ประตูในเกมเยือนชนะ Manchester United 4-0 ที่ Old Trafford ซึ่งเป็นชัยชนะแรกของ Brentford ที่สนามนี้นับตั้งแต่ปี 1937 และเป็นส่วนหนึ่งของสัปดาห์ที่ Brentford เก็บคลีนชีตได้ 2 นัดติดต่อกัน</li>
+    </ul>
+    <div class="note">ข้อมูล Possession, Expected Goals (xG) และจำนวนใบเหลืองสะสมครบทุกนัดในสัปดาห์นี้ ไม่สามารถยืนยันได้ครบถ้วนจากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ จึงไม่นำมาแสดงทั้งหมด</div>
+  </section>
+
+  <section>
+    <h2>🔵 Big 6 Analysis</h2>
+    <div class="club-block">
+      <h3>Arsenal</h3>
+      <p><b>ฟอร์ม:</b> ยังไม่จบนัดในสัปดาห์นี้ (เหย้า Manchester City กำหนดแข่ง 29 พ.ย. 23:30 ICT ยังไม่สิ้นสุดภายในกรอบเวลารายงาน) <span class="badge badge-cont">ต่อเนื่อง</span> คงอยู่อันดับ 1 ด้วย 28 แต้มจาก 11 นัด (9W-1D-1L)</p>
+      <p><b>จุดเด่น:</b> ยังไม่แพ้ในบ้านตลอดฤดูกาลนี้ (ชนะ 5 นัดจาก 5 นัดในบ้านก่อนนัดนี้ตามรายงานก่อนการแข่งขัน)</p>
+      <p><b>จุดอ่อน:</b> ไม่มีข้อมูลใหม่ในสัปดาห์นี้เนื่องจากยังไม่ลงเล่น ต้องรอผลนัดใหญ่พบ Manchester City ซึ่งจะมีผลสำคัญต่อช่องว่างคะแนนนำทันที</p>
+    </div>
+    <div class="club-block">
+      <h3>Chelsea</h3>
+      <p><b>ฟอร์ม:</b> พ่ายแพ้ Nottingham Forest 3-2 ที่ City Ground (27-28 พ.ย.) ขยับเป็น 12 นัด 5W-1D-6L รวม 16 แต้ม แพ้ติดต่อกันเป็นนัดที่ 3</p>
+      <p><b>จุดเด่น:</b> Emmanuel Emegha ยังทำประตูได้ต่อเนื่อง ยิงได้ทั้ง 2 ประตูของทีมในนัดนี้</p>
+      <p><b>จุดอ่อน:</b> แพ้เป็นชัยชนะนัดแรกของ Forest เหนือ Chelsea ที่สนามนี้นับตั้งแต่ปี 1997 สื่อรายงานว่า Xabi Alonso ยอมรับว่าผู้เล่นในทีม "ขาดความมั่นใจ" ในขณะนี้</p>
+    </div>
+    <div class="club-block">
+      <h3>Liverpool</h3>
+      <p><b>ฟอร์ม:</b> เอาชนะ Manchester United 4-0 ที่ Anfield (22 พ.ย.) ก่อนเสมอ Everton 1-1 ในดาร์บีเมอร์ซีย์ไซด์ (29 พ.ย.) ขยับเป็น 12 นัด 6W-4D-2L รวม 22 แต้ม กลับเข้ามาอยู่ในกลุ่มลุ้นท็อป 4 (อันดับ 4 เท่าที่ยืนยันได้)</p>
+      <p><b>จุดเด่น:</b> Dominik Szoboszlai ยิงนำได้เร็วในดาร์บี้ ขณะที่ทีมเก็บแต้มได้ 4 จาก 6 แต้มเต็มในสัปดาห์นี้</p>
+      <p><b>จุดอ่อน:</b> เสียประตูในดาร์บี้จากการที่ Jeremie Frimpong ทำเข้าประตูตัวเอง ทำให้เสียแต้มสำคัญในนัดเสมอกับ Everton</p>
+    </div>
+    <div class="club-block">
+      <h3>Manchester City</h3>
+      <p><b>ฟอร์ม:</b> ยังไม่จบนัดในสัปดาห์นี้ (เยือน Arsenal กำหนดแข่ง 29 พ.ย. 23:30 ICT ยังไม่สิ้นสุดภายในกรอบเวลารายงาน) <span class="badge badge-cont">ต่อเนื่อง</span> คงอยู่ที่ 22 แต้มจาก 11 นัด (7W-1D-3L) ก่อนนัดนี้</p>
+      <p><b>จุดเด่น:</b> Erling Haaland ยังนำตารางดาวซัลโวด้วย 9 ประตูสะสม เป็นภัยคุกคามสำคัญในนัดชิงจ่าฝูง</p>
+      <p><b>จุดอ่อน:</b> เข้าสู่นัดนี้ด้วยฟอร์มที่ไม่สม่ำเสมอ (รายงานระบุเก็บได้เพียง 1 แต้มจาก 4 นัดหลังสุดในลีกก่อนนัดนี้) และยังมีคดีข้อกล่าวหาด้านการเงินที่รอคำตัดสินในเดือนมกราคม 2027</p>
+    </div>
+    <div class="club-block">
+      <h3>Manchester United</h3>
+      <p><b>ฟอร์ม:</b> แพ้ 2 นัดติดต่อกันในสัปดาห์นี้ (เยือนแพ้ Liverpool 0-4 และแพ้ Brentford 0-4 ในบ้าน) ยังคง 8 แต้มจาก 12 นัด ไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 10</p>
+      <p><b>จุดเด่น:</b> ไม่มีจุดเด่นที่ยืนยันได้ชัดเจนในผลงานของสัปดาห์นี้</p>
+      <p><b>จุดอ่อน:</b> Leny Yoro ถูกไล่ออกจากสนามตั้งแต่นาทีที่ 8 ในนัดเปิดตัวของ Pochettino ทำให้ทีมเสียเปรียบจำนวนผู้เล่นทั้งเกม และนัดเปิดตัวในบ้านก็จบลงด้วยความพ่ายแพ้ 0-4 เช่นกัน สะท้อนวิกฤตผลงานที่ยังไม่คลี่คลาย</p>
+    </div>
+    <div class="club-block">
+      <h3>Tottenham Hotspur</h3>
+      <p><b>ฟอร์ม:</b> เสมอ Sunderland 1-1 ในเกมเยือน (29 พ.ย.) หลังขึ้นนำก่อนจาก Ben Davies แต่ถูก Brian Brobbey ตีเสมอในนาทีที่ 80</p>
+      <p><b>จุดเด่น:</b> Ben Davies ยิงประตูสำคัญนำทีมขึ้นก่อนในครึ่งแรก</p>
+      <p><b>จุดอ่อน:</b> เสียแต้มในช่วงท้ายเกมอีกครั้ง จำนวนแต้มรวมและอันดับที่แน่นอนของทีมไม่สามารถยืนยันได้ครบถ้วนจากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้ (ตัวเลขฐานก่อนหน้ายังมีข้อจำกัดต่อเนื่องจากรายงานสัปดาห์ก่อน)</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🏆 Title Race</h2>
+    <p>Arsenal ยังคงเป็นจ่าฝูงด้วย 28 แต้มจาก 11 นัด นำห่างกลุ่มตาม (Brighton, Manchester City, Liverpool ที่ 22 แต้มเท่ากัน) อยู่ 6 แต้ม แต่สถานการณ์กำลังจะเปลี่ยนแปลงทันทีจากผลนัดใหญ่ Arsenal พบ Manchester City (29 พ.ย.) ที่ยังไม่สิ้นสุดภายในกรอบเวลารายงานนี้ หาก Arsenal ชนะจะยืดช่องว่างนำห่างออกไปเป็น 9 แต้ม แต่หากแพ้ City จะไล่มาเหลือเพียง 3 แต้ม ทำให้นัดนี้เป็นตัวแปรสำคัญที่สุดของศึกชิงแชมป์ในรอบนี้</p>
+  </section>
+
+  <section>
+    <h2>🎯 Top 4 Race</h2>
+    <p>Liverpool กลับเข้ามาอยู่ในกลุ่มลุ้นท็อป 4 ด้วย 22 แต้มจาก 12 นัด หลังเก็บได้ 4 จาก 6 แต้มเต็มในสัปดาห์นี้ ขณะที่ Leeds United ไล่จี้มาติดๆที่ 20 แต้มจาก 12 นัด หลังเอาชนะ Coventry City AFC Bournemouth ยังมีนัดค้าง (เยือน... เหย้า Fulham ซึ่งยังไม่จบ) ที่หากเก็บ 3 แต้มได้จะกลับมาอยู่ในกลุ่มลุ้นเช่นกัน ทำให้การแข่งขันเพื่อตำแหน่งแชมเปียนส์ลีกยังสูสีและรอผลนัดที่ค้างอยู่อีกหลายนัด</p>
+  </section>
+
+  <section>
+    <h2>⬇️ Relegation Battle</h2>
+    <p>Manchester United ยังคงมีเพียง 8 แต้มจาก 12 นัด หลังพ่ายแพ้ 2 นัดติดต่อกันในสัปดาห์แรกของ Mauricio Pochettino ทำให้ทีมไร้ชัยชนะในลีกต่อเนื่องเป็นนัดที่ 10 และยังคงอยู่ในกลุ่มเสี่ยงตกชั้น สถานการณ์ของทีมอื่นในโซนท้ายตาราง (เช่น Sunderland ที่เสมอ Tottenham ได้ 1 แต้ม) ยังไม่มีการเปลี่ยนแปลงครั้งใหญ่ แต่ผลนัด Crystal Palace พบ Hull City ที่ยังไม่จบจะมีผลต่อสถานการณ์บ๊วยตารางโดยตรง</p>
+  </section>
+
+  <section>
+    <h2>📅 Next Week Fixtures</h2>
+    <div class="note">Matchweek 13 กำหนดแข่งขันช่วงต้นเดือนธันวาคม 2026 ทีมค้นคว้าไม่สามารถยืนยันเวลาแข่งขันที่แน่ชัดจาก PremierLeague.com หรือ BBC Sport ได้ครบถ้วนในรอบนี้ (พบเฉพาะแหล่งข้อมูลระดับ Tier 2/รวบรวมตารางที่ตรวจสอบตรงกัน 2 แหล่งสำหรับบางคู่เท่านั้น) จึงแสดงเพียงคู่ที่ตรวจสอบตรงกันได้อย่างน้อย 2 แหล่งเพื่อความโปร่งใส พร้อมระบุข้อจำกัดด้านแหล่งอ้างอิงไว้อย่างชัดเจน แทนการแสดงตารางฉบับเต็มที่ยังยืนยันไม่ได้ครบ</div>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Date</th><th>Time (ICT)</th><th>Home</th><th>VS</th><th>Away</th><th>Source</th></tr>
+      <tr><td>3 ธ.ค.</td><td>04:00</td><td>Brentford</td><td>vs</td><td>Arsenal</td><td><a href="https://sporza.be/nl/sport/voetbal/~3340864/" target="_blank" rel="noopener">Sporza</a></td></tr>
+      <tr><td>3 ธ.ค.</td><td>02:30</td><td>Manchester City</td><td>vs</td><td>Leeds United</td><td><a href="https://www.footballwebpages.co.uk/premier-league/20261212" target="_blank" rel="noopener">Football Web Pages</a></td></tr>
+      <tr><td>3 ธ.ค.</td><td>02:30</td><td>Liverpool</td><td>vs</td><td>Sunderland</td><td><a href="https://www.footballwebpages.co.uk/premier-league/20261212" target="_blank" rel="noopener">Football Web Pages</a></td></tr>
+    </table>
+    </div>
+    <div class="note">เวลาในตารางนี้มาจากแหล่งข้อมูล Tier 2/ผู้รวบรวมตารางที่ตรวจสอบตรงกัน 2 แหล่ง เนื่องจากไม่พบการยืนยันโดยตรงจาก PremierLeague.com หรือ BBC Sport ในรอบค้นคว้านี้ โปรดตรวจสอบเวลาจริงอีกครั้งก่อนการแข่งขัน <span class="badge badge-pending">❓ ยังยืนยันไม่ได้</span></div>
+    <ul>
+      <li><b>Brentford vs Arsenal (3 ธ.ค., 04:00 ICT)</b> — นัดแรกของ Arsenal หลังศึกใหญ่พบ Manchester City โดยพบกับ Brentford ที่กำลังมีฟอร์มร้อนแรงหลังเก็บ 2 ชัยชนะ 4-0 รวดในสัปดาห์นี้</li>
+      <li><b>Manchester City vs Leeds United (3 ธ.ค., 02:30 ICT)</b> — โอกาสของ Man City ในการกลับมาเก็บ 3 แต้มหลังฟอร์มไม่สม่ำเสมอ ขณะที่ Leeds กำลังมีโมเมนตัมที่ดีจากชัยชนะ 3 นัดติดต่อกัน</li>
+      <li><b>Liverpool vs Sunderland (3 ธ.ค., 02:30 ICT)</b> — Liverpool มีโอกาสสร้างความต่อเนื่องหลังผลงานที่ดีขึ้นในสัปดาห์นี้ ขณะที่ Sunderland เพิ่งเก็บแต้มจากการเสมอ Tottenham</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📌 Quick Stats</h2>
+    <ul>
+      <li><b>Matches:</b> 9 นัด (เฉพาะนัดที่สิ้นสุดแล้วในกรอบ 7 วันนี้ จาก 4 นัดที่ยังไม่จบ)</li>
+      <li><b>Goals:</b> รวม 24 ประตูจาก 9 นัด (เฉลี่ย 2.67 ประตู/นัด)</li>
+      <li><b>Clean Sheets:</b> 5 ครั้ง (Hull City, Liverpool, Brentford x2, Leeds United)</li>
+      <li><b>Red Cards:</b> 3 ครั้ง (Costinha — Brighton, Leny Yoro — Manchester United, James Tarkowski — Everton)</li>
+      <li><b>Yellow Cards:</b> ไม่สามารถยืนยันได้ครบถ้วนจากแหล่งข้อมูลที่เข้าถึงได้ในรอบนี้</li>
+      <li><b>Penalties:</b> 1 ครั้งที่ยิงสำเร็จจาก 9 นัด (Morgan Gibbs-White, Nottingham Forest)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>👀 สิ่งที่ต้องติดตาม</h2>
+    <ul>
+      <li><b>โปรแกรมสำคัญ:</b> ผลนัด Arsenal พบ Manchester City, Brighton พบ Newcastle, Crystal Palace พบ Hull City และ Fulham พบ Bournemouth (ทั้งหมด 29 พ.ย.) ที่ยังไม่จบ รวมถึงนัด Brentford พบ Arsenal ในสัปดาห์หน้า</li>
+      <li><b>ศึกชิงแชมป์:</b> ผลนัด Arsenal-Manchester City จะกำหนดว่าช่องว่างคะแนนนำของ Arsenal จะเพิ่มเป็น 9 แต้ม หรือลดลงเหลือ 3 แต้ม</li>
+      <li><b>โซนตกชั้น:</b> ผลงานของ Manchester United ภายใต้ Pochettino หลังแพ้ 2 นัดติดต่อกัน และผลนัด Crystal Palace พบ Hull City ที่ยังไม่จบจะมีผลสำคัญต่อสถานการณ์โซนท้ายตาราง</li>
+      <li><b>ข่าวย้ายทีม:</b> ความเคลื่อนไหวก่อนเปิดหน้าต่างการย้ายทีมเดือนมกราคม 2027 (เปิด 1 ม.ค. ปิด 1 ก.พ.) ซึ่งยังไม่มีข่าวยืนยันที่ชัดเจนในสัปดาห์นี้</li>
+      <li><b>อาการบาดเจ็บ/โทษแบน:</b> สถานะการพักการแข่งขันของ Costinha (Brighton), Leny Yoro (Manchester United) และ James Tarkowski (Everton) หลังถูกไล่ออกจากสนามในสัปดาห์นี้ ยังไม่ได้รับการยืนยัน</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📖 Sources</h2>
+    <h3>Official</h3>
+    <ul class="src-list">
+      <li><a href="https://www.liverpoolfc.com/news/liverpool-1-1-everton-premier-league-match-report" target="_blank" rel="noopener">Liverpool FC — Match report: Everton 1-1 Liverpool</a></li>
+      <li><a href="https://www.leedsunited.com/en/news/leeds-united-make-it-three-on-the-bounce-with-comfortable-win-over-coventry-city" target="_blank" rel="noopener">Leeds United FC — Leeds 3-0 Coventry City</a></li>
+      <li><a href="https://www.brentfordfc.com/en/matches/mens/brentford-v-everton-premier-league-20261123?tab=post-match" target="_blank" rel="noopener">Brentford FC — Match report: Brentford 4-0 Everton</a></li>
+      <li><a href="https://www.brentfordfc.com/en/news/match-reports-manchester-united-0-brentford-4-premier-league-28-11-2026-callum-wilson-kristoffer-ajer-kevin-schade" target="_blank" rel="noopener">Brentford FC — Match report: Manchester United 0-4 Brentford</a></li>
+      <li><a href="https://www.avfc.co.uk/news/2026/november/28/report-ipswich-v-villa/" target="_blank" rel="noopener">Aston Villa FC — Match report: Ipswich 2-2 Villa</a></li>
+      <li><a href="https://www.skysports.com/share/13613290" target="_blank" rel="noopener">Sky Sports — January 2027 transfer window dates</a></li>
+    </ul>
+    <h3>Media</h3>
+    <ul class="src-list">
+      <li><a href="https://www.espn.com/soccer/report/_/gameId/401879234" target="_blank" rel="noopener">ESPN — Hull City 2-0 Brighton</a></li>
+      <li><a href="https://www.skysports.com/football/hull-city-vs-brighton-and-hove-albion/report/559549" target="_blank" rel="noopener">Sky Sports — Hull City 2-0 Brighton</a></li>
+      <li><a href="https://www.espn.com/soccer/story/_/id/50563684/liverpool-ruin-pochettino-manchester-united-debut" target="_blank" rel="noopener">ESPN — Liverpool 4-0 Manchester United</a></li>
+      <li><a href="https://www.nbcnewyork.com/news/sports/soccer/pochettino-man-united-debut-liverpool-premier-league/6575260/" target="_blank" rel="noopener">NBC New York — Pochettino's Man United debut</a></li>
+      <li><a href="https://www.espn.co.uk/football/report/_/gameId/401879237" target="_blank" rel="noopener">ESPN — Brentford 4-0 Everton</a></li>
+      <li><a href="https://skysports.com/football/nottingham-forest-vs-chelsea/report/559562" target="_blank" rel="noopener">Sky Sports — Nottingham Forest 3-2 Chelsea</a></li>
+      <li><a href="https://www.vavel.com/en-us/soccer/2026/11/27/1280938-nottingham-forest-vs-chelsea-live-score-premier-league.html" target="_blank" rel="noopener">VAVEL — Nottingham Forest 3-2 Chelsea</a></li>
+      <li><a href="https://www.espn.co.uk/football/match/_/gameId/401879226" target="_blank" rel="noopener">ESPN — Manchester United 0-4 Brentford</a></li>
+      <li><a href="https://www.espn.co.uk/football/match/_/gameId/401879227" target="_blank" rel="noopener">ESPN — Leeds United 3-0 Coventry City</a></li>
+      <li><a href="https://www.espn.com/soccer/match/_/gameId/401878752/aston-villa-ipswich-town" target="_blank" rel="noopener">ESPN — Ipswich Town 2-2 Aston Villa</a></li>
+      <li><a href="https://sports.yahoo.com/soccer/articles/liverpool-stumble-derby-against-everton-135400673.html" target="_blank" rel="noopener">Yahoo Sports — Everton 1-1 Liverpool</a></li>
+      <li><a href="https://sports.yahoo.com/soccer/premier-league/sunderland-tottenham-hotspur-13562837/" target="_blank" rel="noopener">Yahoo Sports — Sunderland 1-1 Tottenham Hotspur</a></li>
+      <li><a href="https://www.livescore.com/en/football/england/premier-league/tottenham-hotspur-vs-sunderland/1529015/" target="_blank" rel="noopener">LiveScore — Sunderland 1-1 Tottenham Hotspur</a></li>
+      <li><a href="https://www.vavel.com/en-us/soccer/2026/11/29/1281336-arsenal-vs-man-city-live-latest-score-goals-and-premier-league-updates.html" target="_blank" rel="noopener">VAVEL — Arsenal vs Manchester City (live, unresolved at research time)</a></li>
+      <li><a href="https://sporza.be/nl/sport/voetbal/~3340864/" target="_blank" rel="noopener">Sporza — Brentford v Arsenal fixture</a></li>
+      <li><a href="https://www.footballwebpages.co.uk/premier-league/20261212" target="_blank" rel="noopener">Football Web Pages — Matchweek 13 fixtures</a></li>
+    </ul>
+    <h3>Statistics</h3>
+    <ul class="src-list">
+      <li><a href="https://www.allfootballapp.com/articles/6034597-premier-league-top-scorer-chart-erling" target="_blank" rel="noopener">AllFootballApp — Top scorer chart (Opta)</a></li>
+    </ul>
+    <div class="note"><b>UNCERTAIN:</b> www.skysports.com, www.bbc.com, www.espn.com และ www.flashscore.com ไม่สามารถเข้าถึงได้โดยตรงผ่านเครื่องมือ WebFetch ในสภาพแวดล้อมนี้ (getaddrinfo ENOTFOUND / network policy ของสภาพแวดล้อมนี้ ไม่ใช่การปฏิเสธจากเว็บไซต์ปลายทางโดยเฉพาะ สอดคล้องกับข้อจำกัดที่พบในรายงานฉบับก่อนหน้า) จึงใช้ผลค้นหา (WebSearch) แทนตลอดการจัดทำรายงานฉบับนี้ และอ้างอิง URL ที่พบจากผลค้นหาโดยตรง<br><br>ผลการแข่งขัน Brighton พบ Newcastle United, Crystal Palace พบ Hull City, Fulham พบ AFC Bournemouth และ Arsenal พบ Manchester City (ทั้งหมดกำหนดแข่ง 29 พ.ย. 2026) ยังไม่สามารถยืนยันได้ว่าสิ้นสุดแล้วหรือไม่ภายในกรอบเวลาจัดทำรายงานฉบับนี้ แม้จะค้นคว้าซ้ำหลายรอบ จึงไม่นำผลมาแสดงในตารางผลการแข่งขันหรือตารางคะแนน ลำดับระหว่าง Manchester City และ Liverpool ในตารางคะแนน (ซึ่งมีแต้มเท่ากันที่ 22 แต้ม) ไม่สามารถยืนยันผลต่างประตูที่แน่ชัดของ Man City ได้ในรอบนี้ จึงคงลำดับเดิมจากสัปดาห์ก่อนไว้ ตารางคะแนนฉบับเต็ม (Top 10) และตารางโปรแกรมแข่งขันสัปดาห์หน้าที่ยืนยันจาก PremierLeague.com/BBC Sport โดยตรงไม่สามารถทำได้ครบถ้วนในรอบค้นคว้านี้ ข่าวอาการบาดเจ็บของนักเตะ Big 6 ที่พบในการค้นคว้า (เช่นกรณี Gabriel Magalhães, Declan Rice, Jeremie Frimpong, Rodri) ไม่สามารถยืนยันช่วงเวลาที่แน่ชัดได้ว่าอยู่ในกรอบ 7 วันนี้ จึงไม่นำมาแสดงในรายงาน</div>
+  </section>
+
+  <footer>
+    <p>NATTHASATH-NEWS · Weekly Premier League Report · จัดทำโดย Claude Code Routine · ข้อมูลทั้งหมดอ้างอิงจากแหล่งข่าวที่ระบุไว้ข้างต้น หากมีข้อมูลใดไม่สามารถยืนยันได้ จะระบุข้อจำกัดไว้อย่างชัดเจนแทนการคาดเดา</p>
+  </footer>
+</div>
+</body>
+</html>
