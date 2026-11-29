@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายงาน F1 ประจำสัปดาห์ — 29 พฤศจิกายน 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #ECEEEC;
+  --surface: #F6F7F5;
+  --surface-2: #E4E7E3;
+  --ink: #1B2027;
+  --ink-soft: #565D63;
+  --ink-faint: #868C8F;
+  --line: rgba(27,32,39,0.14);
+  --line-strong: rgba(27,32,39,0.28);
+  --accent: #0F7A73;
+  --red: #C83C3C;
+  --gold: #B8860B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171B;
+    --surface: #1B1F24;
+    --surface-2: #20252B;
+    --ink: #E7E6E0;
+    --ink-soft: #ABB0AC;
+    --ink-faint: #7B807D;
+    --line: rgba(231,230,224,0.14);
+    --line-strong: rgba(231,230,224,0.26);
+    --accent: #3FBDAF;
+    --red: #EF6B6B;
+    --gold: #FFD700;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.topstrip {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.header {
+  padding: 40px 0 30px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.kicker {
+  font-family: "Fraunces", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+
+.kicker::before { content: "◆ "; font-size: 10px; }
+
+h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+
+.meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 32px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 12px;
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+thead {
+  background: var(--surface-2);
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--line-strong);
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+tr:hover {
+  background: var(--surface-2);
+}
+
+.highlight {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.summary-box {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: 2px;
+}
+
+.warn-box {
+  background: var(--surface);
+  border-left: 4px solid var(--gold);
+  padding: 16px;
+  margin: 16px 0;
+  border-radius: 2px;
+}
+
+.team-section {
+  margin: 20px 0;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 2px;
+}
+
+.label {
+  display: inline-block;
+  margin: 4px 4px 4px 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border-radius: 2px;
+}
+
+.label.rumor { background: var(--gold); }
+.label.incomplete { background: var(--ink-faint); }
+
+.quote {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin: 16px 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.source {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 8px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.stat-card {
+  background: var(--surface);
+  padding: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+}
+
+footer {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.note {
+  padding: 12px;
+  background: var(--surface-2);
+  border-radius: 2px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+@media (max-width: 640px) {
+  .meta { flex-direction: column; gap: 8px; }
+  table { font-size: 13px; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="./">← Back to Category</a></span>
+  </div>
+
+  <header class="header">
+    <p class="kicker">บทสรุปประจำสัปดาห์</p>
+    <h1>🏁 รายงาน Formula 1 ประจำสัปดาห์</h1>
+    <div class="meta">
+      <span>📅 23 – 29 พฤศจิกายน 2026</span>
+      <span>⏰ เวลา ICT (GMT+7)</span>
+      <span>📍 สัปดาห์ที่ 48</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>📌 บทสรุปสั้น ๆ</h2>
+    <div class="summary-box">
+      <p>🏁 สัปดาห์นี้คือสุดสัปดาห์ Qatar Grand Prix (27-29 พฤศจิกายน) ที่สนาม Lusail International Circuit ซึ่งเป็นรอบรองสุดท้ายของฤดูกาล โดยรอบควอลิฟาย George Russell (Mercedes) คว้าตำแหน่งโพลครั้งที่ 6 ของฤดูกาลด้วยเวลา 1:21.695 นำหน้า Kimi Antonelli เพื่อนร่วมทีมที่ทำดับเบิลฟรอนต์โรว์ให้ Mercedes ส่วน Max Verstappen ทำได้เพียงอันดับ 6 ❓ ผลการแข่งขันจริงของ Qatar Grand Prix ยังไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงานนี้ จึงยังไม่นำมาแสดง ด้านตลาดนักแข่งมีความชัดเจนเพิ่มขึ้นเมื่อ Cadillac ยืนยัน Valtteri Bottas ต่อในปี 2027 คู่กับ Sergio Pérez ปิดโอกาสของ Colton Herta ไปโดยสิ้นเชิง ขณะที่ FIA ประกาศแผนนำกรรมการตัดสิน (stewards) แบบฟูลไทม์มาใช้ตั้งแต่ปี 2027 เพื่อเพิ่มความสม่ำเสมอในการตัดสิน</p>
+    </div>
+    <div class="note">🔄 ข่าวต่อเนื่อง: Kimi Antonelli (Mercedes) คว้าแชมป์โลกนักขับไปแล้วตั้งแต่ Mexico City Grand Prix (1 พฤศจิกายน) และ Mercedes คว้าแชมป์โลกผู้สร้างรถสมัยที่ 9 ไปแล้วตั้งแต่ São Paulo Grand Prix (8 พฤศจิกายน) ศึกที่ยังสูสีคือ อันดับ 3 ผู้สร้างรถระหว่าง Red Bull Racing และ McLaren ที่ห่างกันเพียง 9 คะแนนก่อนเข้าสู่สุดสัปดาห์นี้ <span class="source">Source: Formula1.com, RaceFans</span></div>
+  </section>
+
+  <section>
+    <h2>🏆 Drivers Championship</h2>
+    <table>
+      <thead><tr><th>Rank</th><th>Driver</th><th>Team</th><th>Points</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>1</td><td>Kimi Antonelli 🏆</td><td>Mercedes</td><td>402</td><td>—</td></tr>
+        <tr><td>2</td><td>Max Verstappen</td><td>Red Bull Racing</td><td>304</td><td>-98</td></tr>
+        <tr><td>3</td><td>Lewis Hamilton</td><td>Ferrari</td><td>267</td><td>-135</td></tr>
+        <tr><td>4</td><td>George Russell</td><td>Mercedes</td><td>264</td><td>-138</td></tr>
+        <tr><td>5</td><td>Lando Norris</td><td>McLaren</td><td>264</td><td>-138</td></tr>
+        <tr><td>6</td><td>Charles Leclerc</td><td>Ferrari</td><td>250</td><td>-152</td></tr>
+        <tr><td>7</td><td>Oscar Piastri</td><td>McLaren</td><td>167</td><td>-235</td></tr>
+        <tr><td>8</td><td>Isack Hadjar</td><td>Red Bull Racing</td><td>122</td><td>-280</td></tr>
+        <tr><td>9</td><td>Liam Lawson</td><td>Racing Bulls</td><td>89</td><td>-313</td></tr>
+        <tr><td>10</td><td>Pierre Gasly</td><td>Alpine</td><td>52</td><td>-350</td></tr>
+      </tbody>
+    </table>
+    <p class="source">❓ ข้อมูลไม่ครบ: ตารางนี้เป็นคะแนนล่าสุดที่ยืนยันได้ (หลังจบ Las Vegas Grand Prix รอบที่ 21 จาก 23) เนื่องจากผลการแข่งขัน Qatar Grand Prix (รอบที่ 22) ยังไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงานนี้ คะแนนจึงยังไม่รวมผลจาก Qatar Grand Prix — Source: Formula1.com, RaceFans</p>
+  </section>
+
+  <section>
+    <h2>🏎 Constructors Championship</h2>
+    <table>
+      <thead><tr><th>Rank</th><th>Team</th><th>Points</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>1</td><td>Mercedes 🏆</td><td>666</td><td>—</td></tr>
+        <tr><td>2</td><td>Ferrari</td><td>517</td><td>-149</td></tr>
+        <tr><td>3</td><td>Red Bull Racing</td><td>440</td><td>-226</td></tr>
+        <tr><td>4</td><td>McLaren</td><td>431</td><td>-235</td></tr>
+        <tr><td>5</td><td>Racing Bulls</td><td>114</td><td>-552</td></tr>
+      </tbody>
+    </table>
+    <p class="source">❓ ข้อมูลไม่ครบ: ตารางนี้เป็นคะแนนล่าสุดที่ยืนยันได้ (หลังจบ Las Vegas Grand Prix) เช่นเดียวกับตารางนักขับข้างต้น เนื่องจากยังไม่สามารถยืนยันผล Qatar Grand Prix ได้ ศึกอันดับ 3 ระหว่าง Red Bull Racing และ McLaren ยังห่างกันเพียง 9 คะแนนก่อนเข้าสู่สุดสัปดาห์นี้ — Source: Formula1.com, PlanetF1</p>
+  </section>
+
+  <section>
+    <h2>⏱ Qualifying — Qatar Grand Prix</h2>
+    <table>
+      <thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th>Q3 Time</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr class="highlight"><td>1</td><td>George Russell</td><td>Mercedes</td><td>1:21.695</td><td>Formula1.com</td></tr>
+        <tr><td>2</td><td>Kimi Antonelli</td><td>Mercedes</td><td>1:21.823</td><td>Formula1.com</td></tr>
+        <tr><td>3</td><td>Lando Norris</td><td>McLaren</td><td>1:22.175</td><td>Formula1.com</td></tr>
+        <tr><td>4</td><td>Oscar Piastri</td><td>McLaren</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>5</td><td>Isack Hadjar</td><td>Red Bull Racing</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>6</td><td>Max Verstappen</td><td>Red Bull Racing</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>7</td><td>Charles Leclerc</td><td>Ferrari</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>8</td><td>Arvid Lindblad</td><td>Racing Bulls</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>9</td><td>Lewis Hamilton</td><td>Ferrari</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+        <tr><td>10</td><td>Liam Lawson</td><td>Racing Bulls</td><td>—</td><td>PlanetF1, Yahoo Sports</td></tr>
+      </tbody>
+    </table>
+    <p class="source">✅ Source: Formula1.com, PlanetF1, Yahoo Sports, VAVEL — ควอลิฟายจัดขึ้นวันเสาร์ที่ 28 พฤศจิกายน Russell คว้าโพลเป็นครั้งที่ 6 ของฤดูกาล ทำเวลาเร็วกว่า Antonelli 0.128 วินาที ส่งผลให้ Mercedes ทำดับเบิลฟรอนต์โรว์ ส่วน Piastri เร็วกว่า Hadjar เพียงเล็กน้อยในอันดับ 4-5 ❓ เวลา Q3 ที่แน่นอนของอันดับ 4-10 ไม่ปรากฏตัวเลขชัดเจนในแหล่งข้อมูลที่ตรวจสอบ จึงแสดงเฉพาะลำดับตำแหน่ง</p>
+  </section>
+
+  <section>
+    <h2>📰 Major News</h2>
+
+    <h3>Driver Market</h3>
+    <table>
+      <thead><tr><th>Driver</th><th>Team</th><th>Status</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Valtteri Bottas</td><td>Cadillac</td><td>✅ ยืนยันแล้วสำหรับฤดูกาล 2027 คู่กับ Sergio Pérez</td><td>Formula1.com, Autosport, Racer.com</td></tr>
+        <tr><td>Colton Herta</td><td>Cadillac</td><td>✅ ไม่มีที่นั่งในปี 2027 หลังทีมเลือก Bottas ต่อ (ปิดกระแสข่าวลือจากสัปดาห์ก่อน)</td><td>Racer.com, Crash.net</td></tr>
+        <tr><td>Oliver Bearman</td><td>Haas</td><td>❓ ยังไม่ยืนยันที่นั่งปี 2027 อย่างเป็นทางการ แม้มีรายงานว่าใกล้ปิดดีลในฐานะผู้ครองที่นั่งเดิม</td><td>Racer.com</td></tr>
+      </tbody>
+    </table>
+    <div class="note">🔄 ข่าวต่อเนื่อง: Isack Hadjar (Red Bull Racing), Liam Lawson และ Arvid Lindblad (Racing Bulls), Rafael Câmara (Haas) ยืนยันที่นั่งปี 2027 ไปแล้วตั้งแต่สัปดาห์ก่อน และยังมีผลต่อภาพรวมตลาดนักแข่งในสัปดาห์นี้ <span class="source">Source: Formula1.com</span></div>
+
+    <h3>Team News</h3>
+    <p>Cadillac เลือกความต่อเนื่องด้วยการต่อสัญญา Bottas แทนการเลื่อนขั้น Colton Herta ขึ้นมาเป็นนักแข่งเต็มเวลา โดย Dan Towriss ซีอีโอฝ่าย F1 ของทีมระบุว่า "experience, perspective and commitment" ของ Bottas เป็นเหตุผลสำคัญ ทีมระบุว่าจะประกาศนักแข่งสำรองและนักทดสอบในลำดับต่อไป <span class="source">Source: Formula1.com, Racer.com, PlanetF1</span></p>
+
+    <h3>Technical Updates</h3>
+    <p>❓ ไม่มีข้อมูลอัปเดตทางเทคนิคของทีมที่สามารถยืนยันได้ชัดเจนในช่วง 7 วันที่ผ่านมาสำหรับสุดสัปดาห์ Qatar Grand Prix จากแหล่งข้อมูลที่ตรวจสอบ</p>
+
+    <h3>FIA & Regulations</h3>
+    <table>
+      <thead><tr><th>เรื่อง</th><th>ผลการตัดสิน</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>🔄 ระบบกรรมการตัดสิน (Stewards) ฟูลไทม์</td><td>FIA ยืนยันแผนนำกรรมการตัดสินแบบฟูลไทม์มาใช้ในการแข่งขัน F1 ตั้งแต่ฤดูกาล 2027 โดยจะเริ่มรับสมัครกลุ่มแรกในปี 2027 และขยายทีมในปี 2028 เป็นต้นไป เป้าหมายระยะยาวคือมีกรรมการฟูลไทม์ 12-15 คน กรรมการตัดสินชุดเดิมจะยังทำงานร่วมกันแบบผสมผสาน</td><td>Formula1.com, Autosport, The Race, RacingNews365, Crash.net</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Penalties</h3>
+    <p>❓ ไม่มีข้อมูลโทษจากสุดสัปดาห์ Qatar Grand Prix ที่สามารถยืนยันได้ เนื่องจากผลการแข่งขันยังไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงานนี้</p>
+  </section>
+
+  <section>
+    <h2>📈 Team Performance</h2>
+    <div class="team-section"><b>Red Bull Racing</b> — Verstappen ควอลิฟายได้เพียงอันดับ 6 ที่ Qatar ขณะที่ Hadjar ทำได้ดีกว่าในอันดับ 5 ทีมยังต้องรักษาคะแนนนำ McLaren 9 คะแนนในศึกอันดับ 3 ผู้สร้างรถให้ได้ในสองสนามสุดท้าย <span class="source">Source: PlanetF1, Yahoo Sports</span></div>
+    <div class="team-section"><b>Ferrari</b> — Leclerc ควอลิฟายอันดับ 7 และ Hamilton อันดับ 9 ที่ Qatar ยังรักษาอันดับ 2 ผู้สร้างรถไว้ได้ <span class="source">Source: PlanetF1, Yahoo Sports</span></div>
+    <div class="team-section"><b>Mercedes</b> — ทำดับเบิลฟรอนต์โรว์ในควอลิฟายที่ Qatar ด้วย Russell (โพล) และ Antonelli (อันดับ 2) ต่อเนื่องจากการคว้าแชมป์โลกทั้งสองรายการไปแล้วก่อนหน้านี้ <span class="source">Source: Formula1.com</span></div>
+    <div class="team-section"><b>McLaren</b> — Norris ควอลิฟายอันดับ 3 และ Piastri อันดับ 4 ที่ Qatar ทีมยังต้องป้องกันตำแหน่งอันดับ 3 ผู้สร้างรถจาก Red Bull Racing ที่ไล่มาห่างเพียง 9 คะแนน <span class="source">Source: PlanetF1, Yahoo Sports</span></div>
+    <div class="team-section"><b>Aston Martin</b> — ❓ ไม่มีข่าวสำคัญที่ยืนยันได้ในช่วง 7 วันที่ผ่านมาสำหรับทีมนี้</div>
+    <div class="team-section"><b>Williams</b> — ❓ ไม่มีข่าวสำคัญที่ยืนยันได้ในช่วง 7 วันที่ผ่านมาสำหรับทีมนี้</div>
+    <div class="team-section"><b>Alpine</b> — ❓ ไม่มีข่าวสำคัญที่ยืนยันได้ในช่วง 7 วันที่ผ่านมาสำหรับทีมนี้</div>
+    <div class="team-section"><b>Haas</b> — ประเด็นหลักยังอยู่ที่ตลาดนักแข่งปี 2027 โดย Oliver Bearman ยังไม่ยืนยันที่นั่งอย่างเป็นทางการแม้มีรายงานว่าใกล้ปิดดีลแล้ว <span class="source">Source: Racer.com</span></div>
+    <div class="team-section"><b>Racing Bulls</b> — Lindblad ควอลิฟายอันดับ 8 และ Lawson อันดับ 10 ที่ Qatar ไลน์อัพนักแข่งปี 2027 ยืนยันแล้วตั้งแต่สัปดาห์ก่อน <span class="source">Source: PlanetF1, Formula1.com</span></div>
+    <div class="team-section"><b>Sauber</b> — ❓ ไม่มีข่าวสำคัญที่ยืนยันได้ในช่วง 7 วันที่ผ่านมาสำหรับทีมนี้</div>
+  </section>
+
+  <section>
+    <h2>📊 Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><b>Pole Position ของ Russell</b><br>George Russell คว้าโพลครั้งที่ 6 ของฤดูกาล 2026 ที่ Qatar Grand Prix</div>
+      <div class="stat-card"><b>ดับเบิลฟรอนต์โรว์ของ Mercedes</b><br>Russell และ Antonelli ครองแถวหน้าในควอลิฟายที่ Qatar</div>
+      <div class="stat-card"><b>รอบที่เหลือของฤดูกาล</b><br>หลังจบ Qatar Grand Prix จะเหลือเพียง Abu Dhabi Grand Prix สนามเดียวซึ่งเป็นรอบปิดฤดูกาล จากทั้งหมด 23 สนาม</div>
+    </div>
+    <p class="source">❓ สถิติการแข่งขัน (ชัยชนะ, โพเดียม, Fastest Lap, DNF) ของ Qatar Grand Prix ยังไม่สามารถยืนยันได้ เนื่องจากผลการแข่งขันยังไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงานนี้</p>
+  </section>
+
+  <section>
+    <h2>📅 Next Grand Prix</h2>
+    <table>
+      <thead><tr><th>วันที่</th><th>Session</th><th>เวลา (ICT)</th><th>ถ่ายทอดสด</th></tr></thead>
+      <tbody>
+        <tr><td>4 ธ.ค. 2026 (ศุกร์)</td><td>Free Practice 1 &amp; 2</td><td>❓ ไม่ยืนยันเวลาที่แน่นอน</td><td>❓ ไม่ยืนยัน</td></tr>
+        <tr><td>5 ธ.ค. 2026 (เสาร์)</td><td>Free Practice 3 &amp; Qualifying</td><td>❓ ไม่ยืนยันเวลาที่แน่นอน</td><td>❓ ไม่ยืนยัน</td></tr>
+        <tr class="highlight"><td>6 ธ.ค. 2026 (อาทิตย์)</td><td>Race</td><td>❓ ไม่ยืนยันเวลาที่แน่นอน</td><td>❓ ไม่ยืนยัน</td></tr>
+      </tbody>
+    </table>
+    <p class="source">✅ Source: Formula1.com, Gulf Today — ไม่มี Sprint ในสุดสัปดาห์นี้ ❓ ข้อมูลช่องทางถ่ายทอดสดและเวลาซ้อม/ควอลิฟายที่แน่นอนยังไม่สามารถยืนยันได้จากแหล่งข่าวที่ตรวจสอบ วันจัดการแข่งขันมีความขัดแย้งเล็กน้อยระหว่างแหล่งข้อมูล (บางแหล่งระบุ 3-6 ธันวาคม บางแหล่งระบุ 4-6 ธันวาคม) จึงใช้ช่วงวันที่ 4-6 ธันวาคมตามข้อมูลส่วนใหญ่</p>
+    <div class="stats-grid">
+      <div class="stat-card"><b>Circuit</b><br>Yas Marina Circuit</div>
+      <div class="stat-card"><b>Country</b><br>United Arab Emirates (Abu Dhabi)</div>
+      <div class="stat-card"><b>Circuit Length</b><br>❓ ไม่ยืนยันในแหล่งข้อมูลที่ตรวจสอบรอบนี้</div>
+      <div class="stat-card"><b>Number of Laps</b><br>❓ ไม่ยืนยันในแหล่งข้อมูลที่ตรวจสอบรอบนี้ (บางแหล่งระบุ 58 รอบ แต่ไม่สามารถยืนยันข้ามแหล่งได้ชัดเจน)</div>
+      <div class="stat-card"><b>Lap Record</b><br>❓ ไม่ยืนยันในแหล่งข้อมูลที่ตรวจสอบรอบนี้</div>
+    </div>
+    <p>Abu Dhabi Grand Prix เป็นสนามปิดฤดูกาล 2026 จัดขึ้นหนึ่งสัปดาห์หลัง Qatar โดย Yas Marina Circuit เป็นสนามที่เคยเป็นเวทีตัดสินแชมป์โลกมาแล้วหลายครั้งในประวัติศาสตร์ F1 (2010, 2014, 2016, 2021) แม้แชมป์โลกทั้งสองรายการของฤดูกาลนี้ตัดสินไปแล้ว แต่ศึกอันดับ 3 ผู้สร้างรถระหว่าง Red Bull Racing และ McLaren ยังเป็นประเด็นหลักที่ต้องจับตาในสนามปิดฤดูกาลนี้</p>
+  </section>
+
+  <section>
+    <h2>💬 Quote of the Week</h2>
+    <div class="quote">
+      "Experience, perspective and commitment" — เหตุผลของ Dan Towriss ซีอีโอฝ่าย F1 ของ Cadillac ในการต่อสัญญา Valtteri Bottas สำหรับฤดูกาล 2027
+      <div class="source">Source: Formula1.com, Racer.com</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🔍 Championship Analysis</h2>
+    <p><b>Drivers Championship:</b> แชมป์โลกตัดสินไปแล้วตั้งแต่ Mexico City (Antonelli, 402 คะแนน) ผลควอลิฟายที่ Qatar ซึ่ง Russell ทำเวลาได้ดีกว่า Hamilton และ Norris ที่สูสีกันในอันดับ 3-5 ของตารางคะแนน อาจมีผลเล็กน้อยต่อลำดับเมื่อผลการแข่งขันได้รับการยืนยัน</p>
+    <p><b>Constructors Championship:</b> Mercedes คว้าแชมป์ไปแล้ว ส่วน Ferrari มีคะแนนนำอันดับ 2 ไว้ค่อนข้างมั่นคง ประเด็นที่ยังไม่ตัดสินคือ อันดับ 3 ระหว่าง Red Bull Racing (440) และ McLaren (431) ซึ่งห่างกันเพียง 9 คะแนนก่อนเข้าสู่สุดสัปดาห์ Qatar ผลควอลิฟายที่ Verstappen ทำได้เพียงอันดับ 6 ขณะที่ Norris และ Piastri ทำได้อันดับ 3-4 อาจเป็นสัญญาณที่ต้องรอผลการแข่งขันจริงมายืนยันทิศทางของศึกนี้</p>
+    <p><b>Midfield Battle:</b> Racing Bulls ควอลิฟายได้อันดับ 8 (Lindblad) และ 10 (Lawson) ที่ Qatar ขณะที่ไลน์อัพนักแข่งปี 2027 ของทีมยืนยันแล้ว</p>
+    <p><b>Momentum:</b> Mercedes เข้าสู่ช่วงปลายฤดูกาลด้วยโมเมนตัมที่ดีจากดับเบิลฟรอนต์โรว์ในควอลิฟาย ขณะที่ Red Bull Racing ต้องรอดูผลการแข่งขันจริงหลังควอลิฟายได้ไม่ดีเท่าคู่แข่งในศึกอันดับ 3 ผู้สร้างรถ</p>
+    <p><b>Teams to Watch:</b> Red Bull Racing และ McLaren ในศึกอันดับ 3 ผู้สร้างรถที่จะชี้ขาดกันในสองสนามสุดท้าย</p>
+  </section>
+
+  <section>
+    <h2>📊 Quick Stats</h2>
+    <div class="stats-grid">
+      <div class="stat-card"><b>Grand Prix</b><br>Qatar GP — ❓ ผลการแข่งขันยังไม่สามารถยืนยันได้</div>
+      <div class="stat-card"><b>Sprint</b><br>ไม่มีในสัปดาห์นี้</div>
+      <div class="stat-card"><b>Pole Position</b><br>George Russell (Mercedes) — โพลครั้งที่ 6 ของฤดูกาล</div>
+      <div class="stat-card"><b>Fastest Lap</b><br>❓ ไม่สามารถยืนยันได้ (ยังไม่มีผลการแข่งขัน)</div>
+      <div class="stat-card"><b>FIA Decisions</b><br>ยืนยันแผนนำกรรมการตัดสินฟูลไทม์มาใช้ตั้งแต่ปี 2027</div>
+      <div class="stat-card"><b>Penalties</b><br>❓ ไม่มีข้อมูลที่ยืนยันได้สำหรับสุดสัปดาห์นี้</div>
+      <div class="stat-card"><b>Driver Transfers</b><br>Valtteri Bottas ยืนยันที่นั่ง Cadillac ปี 2027 (Herta ไม่มีที่นั่ง)</div>
+      <div class="stat-card"><b>Technical Updates</b><br>❓ ไม่มีข้อมูลที่ยืนยันได้สำหรับสุดสัปดาห์นี้</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>👀 Watch List</h2>
+    <table>
+      <thead><tr><th>ประเด็น</th><th>เหตุผล</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>ศึกอันดับ 3 ผู้สร้างรถ: Red Bull Racing vs McLaren</td><td>ห่างกันเพียง 9 คะแนน (440 ต่อ 431) ก่อนเข้าสู่สองสนามสุดท้ายของฤดูกาล ผลควอลิฟายที่ Qatar ที่ Verstappen ทำได้เพียงอันดับ 6 อาจมีผลต่อทิศทางศึกนี้</td><td>Formula1.com, PlanetF1</td></tr>
+        <tr><td>ผลการแข่งขัน Qatar Grand Prix</td><td>ยังไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงาน ควรตรวจสอบ Formula1.com อีกครั้งเพื่อผลล่าสุด</td><td>❓ UNCERTAIN</td></tr>
+        <tr><td>ที่นั่ง Oliver Bearman ที่ Haas</td><td>ยังไม่ยืนยันที่นั่งปี 2027 อย่างเป็นทางการ แม้มีรายงานว่าใกล้ปิดดีลแล้ว</td><td>Racer.com</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>📖 Sources</h2>
+    <h3>Official</h3>
+    <p>Formula1.com, FIA</p>
+    <h3>Motorsport Media</h3>
+    <p>RaceFans, PlanetF1, Yahoo Sports, VAVEL, Autosport, The Race, RacingNews365, Crash.net, Racer.com, GPBlog, Gulf Today</p>
+    <h3>Team Communications</h3>
+    <p>❓ ไม่มีแถลงการณ์ทีมที่สามารถตรวจสอบได้โดยตรงในช่วง 7 วันที่ผ่านมา นอกจากคำกล่าวของผู้บริหาร Cadillac ที่อ้างอิงผ่านสื่อ</p>
+  </section>
+
+  <section>
+    <h2>🧭 แนวโน้มและสิ่งที่ควรจับตาในสัปดาห์ถัดไป</h2>
+    <p>ด้วยแชมป์โลกทั้งสองรายการตัดสินไปแล้ว ความน่าสนใจหลักของ Qatar Grand Prix ยังอยู่ที่ผลการแข่งขันจริงที่จะตามมา (ยังไม่สามารถยืนยันได้ในรายงานนี้) และผลกระทบต่อศึกอันดับ 3 ผู้สร้างรถระหว่าง Red Bull Racing และ McLaren ที่ยังห่างกันเพียง 9 คะแนน ซึ่งผลควอลิฟายที่ Verstappen ทำได้เพียงอันดับ 6 เป็นสัญญาณที่ต้องตามต่อ ฤดูกาล 2026 จะปิดท้ายที่ Abu Dhabi Grand Prix ในสัปดาห์ถัดไป (4-6 ธันวาคม) ซึ่งเป็นสนามที่มีประวัติศาสตร์การตัดสินแชมป์โลกมาหลายครั้ง นอกจากนี้ตลาดนักแข่งปี 2027 ยังมีประเด็นค้างคาเรื่องที่นั่งของ Oliver Bearman ที่ Haas ซึ่งควรรอการยืนยันอย่างเป็นทางการต่อไป</p>
+  </section>
+
+  <footer>
+    <p>UNCERTAIN: ผลการแข่งขัน (Race Result), Fastest Lap, สถิติ Safety Car/Incidents, และโทษปรับต่าง ๆ ของ Qatar Grand Prix 2026 ไม่สามารถยืนยันได้จากแหล่งข้อมูลที่ตรวจสอบ ณ เวลาที่จัดทำรายงานนี้ (การแข่งขันอาจยังไม่จบหรือผลยังไม่ถูกจัดทำดัชนีในแหล่งข่าวที่เข้าถึงได้ในเซสชันนี้) การเข้าถึง formula1.com และ racingnews365.com โดยตรงผ่าน WebFetch ถูกปฏิเสธจากนโยบายเครือข่ายของเซสชันนี้ จึงใช้ WebSearch เป็นแหล่งข้อมูลหลักแทนตามขั้นตอนสำรอง ผู้ใช้ควรตรวจสอบผลการแข่งขันที่แน่นอนจาก Formula1.com โดยตรงหากต้องการความถูกต้องล่าสุด</p>
+    <p>รายงานนี้สร้างโดยระบบอัตโนมัติ — natthasath-news</p>
+  </footer>
+</div>
+</body>
+</html>
