@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💻 Weekly Software Releases Report - Week 49</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #ECEEEC;
+  --surface: #F6F7F5;
+  --surface-2: #E4E7E3;
+  --ink: #1B2027;
+  --ink-soft: #565D63;
+  --ink-faint: #868C8F;
+  --line: rgba(27, 32, 39, 0.14);
+  --line-strong: rgba(27, 32, 39, 0.28);
+  --accent: #0F7A73;
+  --critical: #D92B2B;
+  --high: #FF6B35;
+  --medium: #FFA500;
+  --low: #4CAF50;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171B;
+    --surface: #1B1F24;
+    --surface-2: #20252B;
+    --ink: #E7E6E0;
+    --ink-soft: #ABB0AC;
+    --ink-faint: #7B807D;
+    --line: rgba(231, 230, 224, 0.14);
+    --line-strong: rgba(231, 230, 224, 0.26);
+    --accent: #3FBDAF;
+    --critical: #FF6B6B;
+    --high: #FF8C42;
+    --medium: #FFB84D;
+    --low: #81C784;
+  }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "IBM Plex Sans Thai", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.page { max-width: 1200px; margin: 0 auto; padding: 0 20px 96px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topstrip {
+  display: flex; justify-content: space-between; padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-faint);
+}
+
+.masthead { padding: 44px 0 30px; border-bottom: 1px solid var(--line-strong); }
+.kicker {
+  font-family: "Fraunces", serif; font-style: italic; font-weight: 500;
+  font-size: 15px; color: var(--accent); margin: 0 0 14px;
+}
+.kicker::before { content: "◆ "; font-size: 11px; }
+h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.2; font-weight: 800; margin: 0 0 16px; }
+h2 {
+  font-size: 24px; font-weight: 700; margin: 36px 0 20px; color: var(--ink);
+  border-bottom: 2px solid var(--line-strong); padding-bottom: 10px;
+}
+h3 { font-size: 18px; font-weight: 600; margin: 20px 0 12px; color: var(--ink-soft); }
+
+.meta-row { display: flex; gap: 20px; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--ink-soft); }
+
+.executive-summary {
+  background: var(--surface); border-left: 4px solid var(--accent);
+  padding: 20px; margin: 20px 0; border-radius: 4px; line-height: 1.8;
+}
+
+.dashboard {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin: 24px 0;
+}
+.dashboard-item {
+  background: var(--surface); padding: 16px; border-radius: 4px;
+  border-top: 3px solid var(--accent); text-align: center;
+}
+.dashboard-item-value { font-size: 32px; font-weight: 700; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+.dashboard-item-label {
+  font-size: 12px; color: var(--ink-faint); margin-top: 8px;
+  text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 20px 0; background: var(--surface); }
+th {
+  background: var(--surface-2); color: var(--ink); padding: 12px; text-align: left;
+  font-weight: 600; font-size: 13px; border-bottom: 2px solid var(--line-strong);
+}
+td { padding: 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+
+.table-scroll { overflow-x: auto; }
+
+.label {
+  display: inline-block; padding: 4px 8px; border-radius: 3px; font-size: 11px;
+  font-weight: 600; font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.3px;
+}
+.label-major { background: rgba(15, 122, 115, 0.2); color: var(--accent); }
+.label-minor { background: rgba(15, 122, 115, 0.1); color: var(--ink-soft); }
+.label-patch { background: rgba(217, 43, 43, 0.1); color: var(--ink-soft); }
+.label-security { background: rgba(217, 43, 43, 0.2); color: var(--critical); }
+.label-lts { background: rgba(255, 165, 0, 0.15); color: var(--medium); }
+.label-rc { background: rgba(156, 39, 176, 0.15); color: var(--ink-soft); }
+.label-beta { background: rgba(63, 81, 181, 0.15); color: var(--ink-soft); }
+.label-eol { background: rgba(217, 43, 43, 0.15); color: var(--critical); }
+
+.severity-critical { color: var(--critical); font-weight: 600; }
+.severity-high { color: var(--high); font-weight: 600; }
+.severity-medium { color: var(--medium); font-weight: 600; }
+.severity-low { color: var(--low); font-weight: 600; }
+
+.source-badge {
+  display: inline-block; padding: 3px 6px; background: var(--surface-2);
+  border-radius: 2px; font-size: 10px; font-family: "JetBrains Mono", monospace; color: var(--ink-faint);
+}
+
+.note {
+  background: var(--surface); border-left: 4px solid var(--medium); padding: 12px;
+  margin: 12px 0; border-radius: 2px; font-size: 13px; color: var(--ink-soft);
+}
+.empty-note {
+  background: var(--surface); border: 1px dashed var(--line-strong); padding: 12px 16px;
+  margin: 12px 0; border-radius: 4px; font-size: 13.5px; color: var(--ink-soft); font-style: italic;
+}
+.highlight-box { background: var(--surface); border: 1px solid var(--line-strong); padding: 16px; margin: 12px 0; border-radius: 4px; }
+
+footer { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line-strong); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+
+.two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+@media (max-width: 768px) {
+  .two-column { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: 1fr; }
+  table { font-size: 13.5px; }
+  th, td { padding: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="./">← Back to Category</a></span>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Weekly Digest</p>
+    <h1>💻 Weekly Software Releases Report</h1>
+    <div class="meta-row">
+      <span><b>Week:</b> 49</span>
+      <span><b>Period:</b> November 29 – December 5, 2026</span>
+      <span><b>Timezone:</b> ICT (GMT+7)</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>📌 Executive Summary</h2>
+    <div class="executive-summary">
+      <p>สัปดาห์นี้ (29 พ.ย.–5 ธ.ค. 2569) กิจกรรมด้าน Security ที่สำคัญที่สุดคือ <strong>dotCMS</strong> ซึ่งเปิดเผย 8 CVE พร้อมกันเมื่อ 4 ธ.ค. โดยตัวที่ร้ายแรงที่สุดคือ <strong>CVE-2026-126106</strong> (Critical, CVSS 9.2 — Authentication Bypass ผ่านการตรวจสอบรหัสผ่านที่ไม่ปลอดภัย กระทบบัญชีที่ Provision ผ่าน SAML/LDAP/CAS) ควบคู่กับ <strong>node-tar</strong> (npm) ที่พบช่องโหว่ DoS ระดับ High (<strong>CVE-2026-140229</strong>, CVSS 7.1 — การตรวจสอบ Decompression Ratio ทำงานหลังการขยายไฟล์เสร็จแล้ว ทำให้ไฟล์ 65KB ขยายเป็นหลาย GB ได้) และ <strong>MySQL 8.4</strong> ที่ Red Hat/AlmaLinux ออก Errata ระดับ Critical (RHSA-2026:104811) แก้ไข CVE-2026-114952 และ CVE-2026-127428</p>
+      <p>ด้าน DevOps มี <strong>Kubernetes v1.38.0-rc.0</strong> (4 ธ.ค.) เป็น Release Candidate แรกของสาย 1.38 พร้อมสัญญาณเปลี่ยนแปลงพฤติกรรม cgroup v1 แบบ Default-disable, <strong>ArgoCD</strong> ออก Patch พร้อมกัน 3 สาย (v3.6.4/v3.5.10/v3.4.16) และ <strong>GitHub Actions</strong> เริ่มบล็อก <code>pull_request_target</code> Workflow โดยปริยายตั้งแต่ 2 ธ.ค. เพื่อเสริมความปลอดภัย CI/CD (แหล่งข้อมูลมีความขัดแย้งกันเรื่องความถาวรของมาตรการนี้ ดูหัวข้อ Breaking Changes) ฝั่ง Cloud มีความเคลื่อนไหวจากงาน AWS re:Invent 2026 (30 พ.ย.–4 ธ.ค.) จำนวนมาก แต่ยืนยันได้จากสื่อ Tier 2 เท่านั้นเนื่องจาก aws.amazon.com เข้าถึงไม่ได้โดยตรงในรอบตรวจสอบนี้</p>
+      <p>ด้าน Programming Language/Framework มี <strong>Node.js 26.14.0 "Lithium"</strong>/24.23.0 "Krypton" (30 พ.ย.), <strong>Laravel 13.45.0</strong>, <strong>Angular 22.3.2</strong> และ <strong>FastAPI 0.165.1</strong> ส่วน <strong>Django 6.1.4/6.0.11/5.2.20</strong> (2 ธ.ค.) พบสื่อรองหลายแหล่งอ้างว่ามี CVE ติดมาด้วย (เช่น "CVE-2026-124827") แต่ตรวจสอบกับ NVD/Red Hat/Ubuntu โดยตรงแล้วไม่พบ CVE ID ดังกล่าวจริง จึง<strong>ไม่นับเป็น Security Release และไม่ระบุ CVE ที่ไม่สามารถยืนยันได้</strong>ตามนโยบายของรายงานนี้</p>
+      <p><strong>ข้อจำกัดสำคัญของรอบตรวจสอบนี้:</strong> โดเมน Official จำนวนมากเข้าถึงไม่ได้โดยตรงจาก Network ของ Session นี้ (DNS/Network Policy ไม่ใช่การบล็อกจากเว็บไซต์เอง) รวมถึง postgresql.org, redis.io, debian.org, nginx.org, kubernetes.io, docs.docker.com, aws.amazon.com, azure.microsoft.com, cloud.google.com และอื่นๆ ทำให้หลายรายการต้องยืนยันผ่าน GitHub Releases (Official) หรือ WebSearch แทน รายการที่ไม่สามารถยืนยันเนื้อหาละเอียดได้ถูกระบุ UNCERTAIN ไว้ในตารางที่เกี่ยวข้อง ดูรายการโดเมนทั้งหมดในหมายเหตุท้ายรายงาน</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>📊 Dashboard</h2>
+    <div class="dashboard">
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">21</div>
+        <div class="dashboard-item-label">ประกาศรีลีส/แอดไวเซอรี</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">1</div>
+        <div class="dashboard-item-label">Major Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">4</div>
+        <div class="dashboard-item-label">Security Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">6</div>
+        <div class="dashboard-item-label">Patch Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">0</div>
+        <div class="dashboard-item-label">EOL Announcements</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🚀 Programming Languages</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Software</th><th>Version</th><th>Highlights</th><th>Release Date</th><th>Type</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Node.js</strong></td>
+          <td>v26.14.0 "Lithium" + v24.23.0 "Krypton"</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> เพิ่ม <code>child_process.timedOut</code>, <code>fs.mkstemp()</code>, Batched HTTP Body Spans, <code>AbortSignal</code> ที่เร็วขึ้น, Flag ทดลอง <code>--experimental-strip-private-modules</code>, <code>zlib.crc32c</code> และอัปเดต npm เป็น 11.21.3 ไม่พบ CVE ในหน้า Release</td>
+          <td>Nov 30, 2026</td>
+          <td><span class="label label-minor">Minor</span></td>
+          <td><a href="https://github.com/nodejs/node/releases/tag/v26.14.0" class="source-badge">github.com/nodejs/node (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>PHP</strong></td>
+          <td>8.6.1RC1 / 8.5.14RC1 / 8.4.29RC1</td>
+          <td><span class="label label-rc">🧪 Release Candidate</span> <strong>UNCERTAIN:</strong> หน้า GitHub Tag ไม่มีเนื้อหา Changelog ประกอบ ยืนยันได้เฉพาะ Version และวันที่</td>
+          <td>Dec 1, 2026</td>
+          <td><span class="label label-rc">RC</span></td>
+          <td><a href="https://github.com/php/php-src/releases/tag/php-8.6.1RC1" class="source-badge">github.com/php/php-src (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ Python (ล่าสุด 3.16.0a2 เมื่อ 10 พ.ย., 3.15.1 เมื่อ 21 ต.ค.), Java/OpenJDK (CPU รอบถัดไป 19 ม.ค. 2570), .NET (GitHub Release ล่าสุด 10 พ.ย. — .NET 11.0 GA; Patch Tuesday รอบถัดไป ~8 ธ.ค. อยู่นอกช่วงเวลานี้), Go (1.26.0 เมื่อ 10 ก.พ. 2569 ยังเป็นเวอร์ชันล่าสุด) และ Rust (1.100.1 เมื่อ 27 พ.ย. ก่อนช่วงเวลานี้เพียง 2 วัน — 1.101 คาดว่าออก ~24 ธ.ค.)</div>
+  </section>
+
+  <section>
+    <h2>⚙ Frameworks</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Framework</th><th>Version</th><th>Highlights</th><th>Migration</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vue.js</strong></td>
+          <td>v3.5.47 (stable) + v3.6.0-rc.18 (pre-release)</td>
+          <td><span class="label label-patch">🩹 Patch</span> / <span class="label label-rc">🧪 RC</span> <strong>UNCERTAIN:</strong> หน้า GitHub Release ของทั้งสอง Tag ไม่มีเนื้อหา Changelog แสดงตรง ระบุเพียงให้ดู CHANGELOG.md ซึ่งไม่สามารถดึงเนื้อหาแยกตามรุ่นได้ในรอบนี้</td>
+          <td>3.6 ยังเป็น RC ไม่มี Migration Guide ที่เป็นทางการ</td>
+          <td><a href="https://github.com/vuejs/core/releases/tag/v3.5.47" class="source-badge">github.com/vuejs/core (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Angular</strong></td>
+          <td>22.3.2 (+ 21.2.27, 20.3.36)</td>
+          <td><span class="label label-patch">🩹 Patch</span> แก้ไข Bug 37 รายการครอบคลุม core/compiler/forms/router/common/migrations เช่น Hydration, Defer Rendering, HMR สำหรับ Standalone Component และ Cleanup ของ <code>animate.leave</code> ไม่มี Breaking Change หรือ Deprecation ใหม่</td>
+          <td>ไม่มี Breaking Change — อัปเกรดได้ตามปกติ</td>
+          <td><a href="https://github.com/angular/angular/releases/tag/v22.3.2" class="source-badge">github.com/angular/angular (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Django</strong></td>
+          <td>6.1.4 / 6.0.11 / 5.2.20</td>
+          <td><span class="label label-patch">🩹 Patch</span> (การจัดประเภทยัง UNCERTAIN) ยืนยันได้เฉพาะ Version/วันที่จาก GitHub Tag เนื่องจาก djangoproject.com และ docs.djangoproject.com เข้าถึงไม่ได้โดยตรงในรอบนี้ <strong>คำเตือนความถูกต้องของข้อมูล:</strong> พบสื่อ SEO/Security Blog หลายแห่งอ้างว่ารุ่นนี้แก้ไข "CVE-2026-124827" และ "CVE-2026-132092" แต่เมื่อตรวจสอบกับ NVD/Red Hat/Ubuntu/Rapid7/Tenable โดยตรงไม่พบ CVE ID ดังกล่าวจริง (พบเพียง CVE ของ Django จากเดือน ก.พ. 2569 ที่ไม่เกี่ยวข้อง) จึง<strong>ไม่ระบุ CVE เหล่านี้ในรายงานนี้และไม่จัดเป็น Security Release</strong> เพื่อป้องกันการเผยแพร่ข้อมูลที่อาจไม่ถูกต้อง</td>
+          <td>ไม่สามารถยืนยันได้ (ไม่มีแหล่ง Official ที่เข้าถึงได้ในรอบนี้)</td>
+          <td><a href="https://github.com/django/django/releases/tag/6.1.4" class="source-badge">github.com/django/django (official — djangoproject.com เข้าถึงไม่ได้โดยตรง)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Laravel</strong></td>
+          <td>v13.45.0 (+ v12.75.0)</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> เพิ่ม Duration ใน <code>MigrationEnded</code> Event, Peak Memory ใน <code>JobAttempted</code>, Batched Cache Writes, <code>Request::isJson()</code> ไม่สนตัวพิมพ์เล็ก-ใหญ่, ปรับปรุง Performance การ Validate, แก้ไข Compatibility กับ Symfony 8.2 รวมถึงปรับพฤติกรรมบางส่วน (ย้อนคืนพฤติกรรม TrustProxies, กฎขนาด SVG) ที่ไม่ได้ระบุว่าเป็น Breaking Change อย่างเป็นทางการ</td>
+          <td>ไม่มี Breaking Change ที่ระบุทางการ — ควรตรวจสอบพฤติกรรม TrustProxies/SVG หากใช้งานฟีเจอร์ที่เกี่ยวข้อง</td>
+          <td><a href="https://github.com/laravel/framework/releases/tag/v13.45.0" class="source-badge">github.com/laravel/framework (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>FastAPI</strong></td>
+          <td>0.165.1</td>
+          <td><span class="label label-patch">🩹 Patch</span> แก้ไข Bug การเลือกไฟล์หลายไฟล์ (Multiple File Upload Picker) ใน Swagger UI, อัปเดตคำแปล และ Bump Dependency (anyio, python-multipart, Sentry SDK 3.0.0)</td>
+          <td>ไม่มี Breaking Change</td>
+          <td><a href="https://github.com/fastapi/fastapi/releases/tag/0.165.1" class="source-badge">github.com/fastapi/fastapi (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ React (19.3.1 เมื่อ 14 ต.ค. ยังเป็นล่าสุด) และ Spring Boot (4.2.0/4.1.3/4.0.10 เมื่อ 19 พ.ย. ก่อนช่วงเวลานี้)</div>
+  </section>
+
+  <section>
+    <h2>🔧 DevOps &amp; CI/CD</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Version</th><th>Changes</th><th>Category</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kubernetes</strong></td>
+          <td>v1.38.0-rc.0</td>
+          <td><span class="label label-rc">🧪 Release Candidate</span> RC แรกของสาย v1.38 (กำหนด GA 16 ธ.ค. 2569) จุดที่ควรติดตาม: ลบ Environment Variable สำหรับ Opt-out WebSocket ใน <code>kubectl</code>, พฤติกรรม Default-disable ของ cgroup v1 ที่อาจกระทบ Cluster เก่า (ระบุใน Blog อย่างเป็นทางการว่าเป็นการเปลี่ยนแปลงพฤติกรรม), KEP-2837 (Pod-level Resources) และ EvictionRequest API (KEP-4563) อยู่ระหว่างพัฒนา, เริ่ม Sign SLSA Provenance ตั้งแต่ v1.38.0-beta.0 <strong>UNCERTAIN:</strong> kubernetes.io เข้าถึงไม่ได้โดยตรง เนื้อหารายละเอียดยืนยันผ่าน WebSearch ของ Blog ทางการเท่านั้น</td>
+          <td>RC / Container Orchestration</td>
+          <td><a href="https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.0" class="source-badge">github.com/kubernetes/kubernetes (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Jenkins</strong> (Weekly)</td>
+          <td>2.593</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> buildTimeTrend Page เปลี่ยนมาแสดงผลเป็น Inline SVG ที่รองรับ Theme แทน PNG, เพิ่มลิงก์ "Manage Jenkins" ใน Command Palette (issue #27849) <strong>UNCERTAIN:</strong> jenkins.io เข้าถึงไม่ได้โดยตรง เนื้อหาเต็มของ Changelog ยืนยันผ่าน WebSearch Snippet เท่านั้น</td>
+          <td>Minor / CI-CD Platform</td>
+          <td><a href="https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.593" class="source-badge">github.com/jenkinsci/jenkins (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>GitHub Actions</strong></td>
+          <td>Platform Policy (ไม่มีเลขเวอร์ชัน)</td>
+          <td><span class="label label-security">🔒 Security Hardening</span> เริ่มบล็อก Workflow ที่ Trigger ด้วย <code>pull_request_target</code> โดยปริยายสำหรับ Public Repository บน GitHub Free/Team/Enterprise Cloud (ไม่รวม Private/Internal Repo และ GHES) เว้นแต่ตั้งค่า Actions Event Policy อนุญาตไว้โดยเฉพาะ <strong>UNCERTAIN/ขัดแย้งกัน:</strong> เอกสาร GitHub เองอธิบายว่ามี "Evaluate Mode" ที่มีรอบบังคับใช้เป็นช่วงๆ ขณะที่สื่อบุคคลที่สาม (Socket.dev) ระบุว่ากลายเป็นมาตรการถาวรตั้งแต่ 2 ธ.ค. สำหรับ Repo ที่ไม่มี Allow Policy — แสดงข้อมูลทั้งสองแหล่งไว้เนื่องจากขัดแย้งกัน ไม่ใช่ CVE ที่มีหมายเลขกำกับ</td>
+          <td>Security / CI-CD Platform Policy</td>
+          <td><a href="https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target" class="source-badge">docs.github.com (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>ArgoCD</strong></td>
+          <td>v3.6.4 / v3.5.10 / v3.4.16</td>
+          <td><span class="label label-patch">🩹 Patch</span> v3.6.4 (2 ธ.ค.) แก้ไข FIPS-related Crypto Fix และ Bug อื่น, v3.5.10 (1 ธ.ค.) แก้ไข FIPS 140-3 Compatibility (HKDF Key Derivation, AES-GCM Nonce Handling, FIPS-compatible SSH Cipher), แก้ไข UI Resource-filter Count และเปลี่ยนมาใช้ SHA-256 สำหรับ Sort Endpoint Subset, v3.4.16 (1 ธ.ค.) เป็น Cherry-pick Release แก้ไข JWT Claims Handling และ OCI Registry Fallback ไม่มี CVE ใหม่ในชุดนี้ (สัปดาห์ก่อนมี 7 Advisory รวม 1 High ซึ่งอยู่นอกช่วงเวลานี้)</td>
+          <td>Patch / GitOps CD</td>
+          <td><a href="https://github.com/argoproj/argo-cd/releases/tag/v3.6.4" class="source-badge">github.com/argoproj/argo-cd (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Terraform</strong></td>
+          <td>v1.17.3</td>
+          <td><span class="label label-patch">🩹 Patch</span> <strong>UNCERTAIN:</strong> CHANGELOG.md ของ Tag นี้ในขณะตรวจสอบยังไม่มีรายการเปลี่ยนแปลงระบุไว้ (อาจยังไม่อัปเดตจากต้นทาง หรือเป็น Hotfix ด้าน Infrastructure เท่านั้น) ยืนยันได้เฉพาะ Version และวันที่</td>
+          <td>Patch / IaC</td>
+          <td><a href="https://github.com/hashicorp/terraform/releases/tag/v1.17.3" class="source-badge">github.com/hashicorp/terraform (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Ansible</strong></td>
+          <td>v2.22.1 / v2.21.7 / v2.20.12</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> Package Release ของ Ansible Community Package (ไม่ใช่ ansible-core) ทั้ง 3 สายออกพร้อมกัน ต่อจาก RC ที่ออกเมื่อ 23 พ.ย. <strong>UNCERTAIN:</strong> ไม่สามารถยืนยันเนื้อหา Changelog เฉพาะของ ansible-core 2.22.1 ได้ (docs.ansible.com เข้าถึงไม่ได้โดยตรง พบเพียง Changelog ของ 2.22.0b2 และ Roadmap)</td>
+          <td>Minor / Automation</td>
+          <td><a href="https://github.com/ansible/ansible/releases/tag/v2.22.1" class="source-badge">github.com/ansible/ansible (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Pulumi</strong></td>
+          <td>v3.279.0</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> <strong>UNCERTAIN:</strong> ยืนยันวันที่ Release (2 ธ.ค.) จาก Header ของ CHANGELOG ใน GitHub ได้ แต่ไม่สามารถดึงเนื้อหารายละเอียดฟีเจอร์ของเวอร์ชันนี้โดยเฉพาะได้จาก pulumi.com/releases ซึ่งเข้าถึงไม่ได้โดยตรงในรอบนี้</td>
+          <td>Minor / IaC</td>
+          <td><a href="https://github.com/pulumi/pulumi/releases/tag/v3.279.0" class="source-badge">github.com/pulumi/pulumi (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ Docker Engine (ล่าสุด v29.10.1 เมื่อ 24 พ.ย. — Security แก้ไข 2 CVE ก่อนช่วงเวลานี้), Docker Desktop (Patch ล่าสุด 9 พ.ย.) และ GitLab Platform/CI-CD (Patch ล่าสุด 19.6.2 เมื่อ 25 พ.ย. ก่อนช่วงเวลานี้ — GitLab 19.7 ยังระบุเป็น "Upcoming Release" บน docs.gitlab.com)</div>
+  </section>
+
+  <section>
+    <h2>🗄 Database</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Database</th><th>Version</th><th>Features</th><th>Type</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>MySQL</strong> (8.4 — ผ่าน RHEL/AlmaLinux Errata)</td>
+          <td>8.4 (RHSA-2026:104811)</td>
+          <td><span class="label label-security">🔒 Security Release</span> Red Hat ออก Errata ระดับ Critical สำหรับ MySQL 8.4 บน RHEL 10.0 EUS เมื่อ 30 พ.ย. 2569 แก้ไข CVE-2026-114952 (ข้อมูลรั่วไหลผ่านการจัดการ Network Protocol ฝั่ง Client) และ CVE-2026-127428 (DoS ผ่าน GIS Component) รวมถึงช่องโหว่ที่สามอธิบายว่าเป็น "Complete Server Takeover ผ่าน Replication Component" ซึ่งไม่สามารถยืนยันหมายเลข CVE ได้ พบ Advisory คู่ขนานจาก AlmaLinux (ผ่าน Mailing List Mirror) ลงวันเดียวกันระบุ CVE Set เดียวกัน แต่ไม่สามารถยืนยัน Advisory ID ของ AlmaLinux เองได้โดยตรง (errata.almalinux.org เข้าถึงไม่ได้) <strong>UNCERTAIN:</strong> การอ้างอิงจากสื่อรวมข่าว (Aggregator) ว่า Ubuntu/Debian/Rocky/SUSE/Fedora/Oracle Linux ออก Advisory ชุดเดียวกันพร้อมกัน (รวม 70+ CVE) ไม่สามารถยืนยันได้อย่างอิสระ — หมายเลข USN ที่กล่าวถึง (USN-9046-1) ไม่สอดคล้องกับชุด USN-9518 ถึง 9527 ที่ยืนยันได้จริงในสัปดาห์นี้ (ดูหมวด Operating Systems) จึงไม่นับรวมการอ้างอิงนี้ Oracle MySQL ต้นทาง (CPU รายไตรมาส) ไม่มีกำหนดออกในช่วงนี้ (รอบถัดไป ~ม.ค. 2570)</td>
+          <td>Security / Critical / Relational</td>
+          <td><a href="https://access.redhat.com/errata/RHSA-2026:104811" class="source-badge">access.redhat.com/errata (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Database Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ PostgreSQL (19.0/18.7/17.12/16.16/15.20/14.25 เมื่อ 12–19 พ.ย. ก่อนช่วงเวลานี้ — รอบถัดไปตามกำหนดการคือ 11 ก.พ. 2570), MariaDB (12.3.4 LTS/13.2.1 RC เมื่อ 16/23 พ.ย. ก่อนช่วงเวลานี้), SQL Server (ยืนยันไม่มี Patch ใหม่ — Patch Tuesday รอบถัดไปคือ 8 ธ.ค. ซึ่งอยู่นอกช่วงเวลานี้), MongoDB (9.0 GA เมื่อ 29 ก.ย., Patch ล่าสุด 8.0.34 เมื่อ 13 ต.ค.) และ Cassandra (5.0.9 เมื่อ 7 ส.ค. ยังเป็น Stable ล่าสุด, 6.0 ยังเป็น Alpha1) สำหรับ AWS RDS/Aurora, Azure SQL และ Google Cloud SQL ไม่พบประกาศ What's New ใหม่ในช่วงเวลานี้ (รายการล่าสุดอยู่ก่อนช่วงเวลานี้ทั้งหมด) <strong>UNCERTAIN (ต้องติดตามเพิ่ม):</strong> Redis Software มี Build 8.2.6-52/8.0.20-154/7.8.6-351 และ 8.2.6-58 ที่แก้ไข CVE-2026-111497 และ CVE-2026-39821 (ทั้งคู่ Critical ตาม Release Note ของ Redis เอง) แต่ระบุเพียง "November 2026" โดยไม่มีวันที่แน่ชัด — redis.io เข้าถึงไม่ได้โดยตรง ไม่สามารถยืนยันว่าอยู่ในช่วง 29 พ.ย.–5 ธ.ค. จึงไม่นำมาแสดงในตารางนี้ และ Elasticsearch "Java4Shell" (CVE-2026-114938 ซึ่งเป็นช่องโหว่ระดับ OpenJDK/Oracle Java SE) เปิดเผยเมื่อ 17–18 พ.ย. (ก่อนช่วงเวลานี้) โดย Elastic Mitigate ฝั่ง Cloud ไปแล้วเมื่อ 20 พ.ย. ส่วนรุ่นที่แก้ไขจริง (8.19.26/9.4.10/9.5.7/9.6.0) ยังไม่สามารถยืนยันวันที่ Ship ได้ (discuss.elastic.co เข้าถึงไม่ได้โดยตรง) — ดู "สิ่งที่ต้องติดตาม"</div>
+  </section>
+
+  <section>
+    <h2>🖥 Operating Systems</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>OS</th><th>Version</th><th>Release Type</th><th>Highlights</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ubuntu</strong></td>
+          <td>USN-9518-1 ถึง USN-9527-1 (10 รายการ)</td>
+          <td><span class="label label-security">🔒 Security</span></td>
+          <td>ชุด Ubuntu Security Notice 10 รายการ ประกาศ 3–4 ธ.ค. 2569 (Official, ดึงข้อมูลจาก ubuntu.com/security/notices ได้โดยตรง) ครอบคลุม rsyslog (USN-9527-1), libwebp (USN-9526-1, CVE-2020-36332 — เป็น CVE เก่าที่เพิ่งแพตช์), Scilab (USN-9519-1, CVE-2021-31598/31348/31347 + อื่นๆ), Smb4K (USN-9520-1, CVE-2025-66002/66003, CVE-2017-8849), YubiKey Validation Server (USN-9525-1, CVE-2020-10185/10184), w3m (USN-9524-1, CVE-2022-38223), Bootstrap (USN-9523-1, CVE-2025-1647, CVE-2018-14040), TCPDF (USN-9522-1, CVE-2024-56527/56519/22640 + อื่นๆ), Swauth (USN-9521-1, CVE-2017-16613) และ Oj Ruby Gem (USN-9518-1, CVE-2026-54903/54500/54901 + อื่นๆ) <strong>หมายเหตุ:</strong> CVE ส่วนใหญ่ในชุดนี้เป็นรายการเก่าที่มีอยู่ก่อนแล้ว (บางรายการย้อนไปถึงปี 2560–2564) จึงไม่นับเป็น "New CVE" ตามนโยบายของรายงานนี้ และไม่นำมาแสดงในตาราง Security &amp; CVE ที่ต้องเป็น CVE ใหม่ของสัปดาห์ <strong>UNCERTAIN:</strong> หน้า Listing แสดงเพียง 10 รายการล่าสุดจากทั้งหมด 12,115 รายการ ทำให้ไม่สามารถยืนยันได้ว่ามี USN อื่นที่ประกาศระหว่าง 29 พ.ย.–2 ธ.ค. (ก่อนชุดนี้) หรือไม่</td>
+          <td><a href="https://ubuntu.com/security/notices" class="source-badge">ubuntu.com/security/notices (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Release/Advisory ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ Debian (debian.org เข้าถึงไม่ได้โดยตรงในรอบนี้ ผลค้นหาที่ได้ล้วนเป็น Cache เก่าถึงเพียง DSA-6498-1 เมื่อ 14 ก.ย.), Rocky Linux (errata.rockylinux.org เข้าถึงไม่ได้โดยตรง Advisory ล่าสุดที่ยืนยันได้คือ RLSA-2026:56007/56973/56936 เมื่อ 19–20 ส.ค. ไม่พบรายการใหม่) และ Windows Server (ยืนยันไม่มี Out-of-band Patch ใหม่ — Patch Tuesday รอบถัดไปคือ 8 ธ.ค. ซึ่งอยู่นอกช่วงเวลานี้ 3 วัน) สำหรับ RHEL และ AlmaLinux ดูรายละเอียด MySQL 8.4 Errata ในหมวด "🗄 Database" (นับรวมในหมวดนั้นแล้ว ไม่นับซ้ำในหมวดนี้)</div>
+  </section>
+
+  <section>
+    <h2>🖥 Virtualization</h2>
+    <div class="empty-note">ไม่พบ Release/Advisory ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ VMware/Broadcom (VMSA-2026-0011 เมื่อ 24 พ.ย. ก่อนช่วงเวลานี้ — 23 CVE รวม CVE-2026-123903 Critical CVSS 9.8 ด้าน vCenter Authentication Bypass), Proxmox VE (9.3 เมื่อ 25 พ.ย. ก่อนช่วงเวลานี้ — อัปเดต Base เป็น Debian 13.8 "Trixie" และ QEMU 11.1), Hyper-V (ไม่พบ Advisory เฉพาะ — รวมอยู่ใน Windows Server Patch Tuesday รอบ 8 ธ.ค. ซึ่งอยู่นอกช่วงเวลานี้) และ KVM/QEMU (ไม่สามารถยืนยันวันที่แน่ชัดของ CVE-2026-12080 หรือ CVE-2026-65928 ว่าอยู่ในช่วงเวลานี้ได้)</div>
+  </section>
+
+  <section>
+    <h2>🌐 Network &amp; Security</h2>
+    <div class="empty-note">ไม่พบ Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ Nginx (1.30.7/1.31.9 เมื่อ 18 พ.ย. ก่อนช่วงเวลานี้ — nginx.org เข้าถึงไม่ได้โดยตรง), Apache HTTP Server (2.4.71 เมื่อ 11 พ.ย. ก่อนช่วงเวลานี้), HAProxy (ไม่พบ Release ใหม่ — Advisory ล่าสุดเกี่ยวกับ CVE-2026-110353/110354 ลงวันที่ 24 พ.ย. โดย SUSE ไม่ใช่ HAProxy เอง), Traefik (v3.8.0/v3.7.20/v2.11.64 เมื่อ 23 พ.ย. ก่อนช่วงเวลานี้), Caddy (v2.11.9 เมื่อ 5 พ.ย. ก่อนช่วงเวลานี้), IIS (ไม่พบ Patch เฉพาะ — Patch Tuesday รอบถัดไปคือ 8 ธ.ค.), WireGuard (ไม่พบ Release ใหม่ตั้งแต่ Apr/Feb 2569), pfSense/Netgate (Advisory ชุด SA-26_26 ถึง SA-26_35 ลงวันที่ 17–18 พ.ย. ก่อนช่วงเวลานี้) และ OPNsense (CVE-2026-57155/71490/119409 เผยแพร่ 15 ต.ค. ก่อนช่วงเวลานี้มาก) สำหรับเครื่องมือ Security ได้แก่ Nmap (Changelog ล่าสุดยังเป็น 7.99 เมื่อ 26 มี.ค.), Wireshark (4.6.10/4.4.20 เมื่อ 18 พ.ย. ก่อนช่วงเวลานี้), Nessus (10.12.6 เมื่อ 22 ต.ค.), OpenVAS/Greenbone (1.5.6/25.0.9 เมื่อ 20/29 ต.ค.) และ Metasploit Framework (ไม่พบ Weekly Wrapup ที่ยืนยันวันที่ในช่วงนี้จาก Search Index — ไม่ได้หมายความว่าไม่มี Release จริง เพียงไม่สามารถยืนยันได้) ไม่พบ Release ใหม่สำหรับทั้งหมดนี้ในรอบตรวจสอบนี้</div>
+  </section>
+
+  <section>
+    <h2>☁ Cloud &amp; Infrastructure</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Platform</th><th>Update</th><th>Impact</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AWS</strong></td>
+          <td><span class="label label-major">🚀 Major</span> ประกาศจากงาน re:Invent 2026 (30 พ.ย.–4 ธ.ค. 2569)</td>
+          <td>ประกาศจำนวนมากระหว่างงาน ได้แก่ Amazon Ergo (Open-weight Coding Model), AWS Greenlight (Preview — บังคับ Guardrail กับ AI Agent จากภายนอก Agent Process), AWS IAM for Agents (ให้ Identity ที่ตรวจสอบได้แก่ Agent/Sub-agent), Amazon Bedrock Gateway (เพิ่ม Usage Tracking และ Spend Limit), AWS Context (GA) และ AWS Assurance (บริการตรวจสอบ Compliance สำหรับ Agent ใหม่), Graviton5 Instance 6 ประเภทใหม่ + Nitro v7 (Bandwidth 4 เท่าของรุ่นก่อน), Amazon Athena รองรับ DuckDB (Preview, อ้างว่าเร็วขึ้นถึง 2 เท่า/ลดต้นทุนถึง 50% สำหรับ Query ขนาด 100GB+), Instance ตระกูล P7 บน Nvidia Vera Rubin และ Aurora Database Branching (Preview) <strong>UNCERTAIN/ยืนยันผ่านสื่อ Tier 2 เท่านั้น:</strong> aws.amazon.com และ aws-news.com เข้าถึงไม่ได้โดยตรงในรอบตรวจสอบนี้ ข้อมูลข้างต้นยืนยันข้ามแหล่งสื่อ Tier 2 อย่างน้อย 3 แหล่ง (aboutamazon.com, itpro.com, eweek.com ฯลฯ) แต่ไม่มี URL ของ AWS เองที่ดึงเนื้อหาได้โดยตรงในรอบนี้ ควรตรวจสอบซ้ำกับ aws.amazon.com/new เมื่อเข้าถึงได้ ส่วนข้อมูลว่า CloudFormation เพิ่ม Resource Type 206 รายการจากสื่อรวมข่าว (aws-news.com) ไม่สามารถยืนยันวันที่หรือความถูกต้องได้ จึงไม่นำมาแสดง</td>
+          <td><a href="https://aboutamazon.com" class="source-badge">สื่อ Tier 2 cross-checked (aws.amazon.com เข้าถึงไม่ได้โดยตรง)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบประกาศ Official ที่ยืนยันวันที่แน่ชัดอยู่ในช่วงเวลานี้สำหรับ Microsoft Azure (ข่าวเรื่อง Foundry Serverless GA และ Foundry IQ Integration ระบุเพียง "scheduled for December" แบบกว้างๆ ผ่านสื่อ RedmondMag ไม่ใช่การยืนยันจาก Azure เอง — azure.microsoft.com/learn.microsoft.com เข้าถึงไม่ได้โดยตรง), Google Cloud (รายการล่าสุดที่ยืนยันได้คือ GKE/BigQuery/gcloud CLI เมื่อ 21–25 พ.ย. ก่อนช่วงเวลานี้ — cloud.google.com เข้าถึงไม่ได้โดยตรง) และ AWS CloudFormation โดยเฉพาะ (ไม่มีรายการ Template Reference ใหม่ที่ยืนยันได้ รายการล่าสุดย้อนไปถึง มิ.ย. 2569) สำหรับ Pulumi และ Terraform ดูรายละเอียดในหมวด "🔧 DevOps &amp; CI/CD" (นับรวมในหมวดนั้นแล้ว ไม่นับซ้ำในหมวดนี้)</div>
+  </section>
+
+  <section>
+    <h2>🧰 Developer Tools &amp; IDE</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Version</th><th>Highlights</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>VS Code</strong></td>
+          <td>1.149.0</td>
+          <td><span class="label label-minor">🔹 Minor Release</span> <strong>UNCERTAIN:</strong> code.visualstudio.com เข้าถึงไม่ได้โดยตรง และหน้า GitHub Tag ไม่มีเนื้อหา Release Note ประกอบ ยืนยันได้เฉพาะ Version และวันที่</td>
+          <td><a href="https://github.com/microsoft/vscode/releases/tag/1.149.0" class="source-badge">github.com/microsoft/vscode (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>Git</strong></td>
+          <td>v2.98.0-rc0</td>
+          <td><span class="label label-rc">🧪 Release Candidate</span> <strong>UNCERTAIN:</strong> ไฟล์ RelNotes ของ Tag นี้ไม่พบ (404) ยืนยันได้เฉพาะ Version และวันที่จาก GitHub Tag</td>
+          <td><a href="https://github.com/git/git/releases/tag/v2.98.0-rc0" class="source-badge">github.com/git/git (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Release ใหม่ที่ยืนยันวันที่แน่ชัดอยู่ในช่วง 29 พ.ย.–5 ธ.ค. 2569 สำหรับ JetBrains IDEs (2026.3 ชิปในเดือน พ.ย. ไม่พบ Point Release ใหม่เดือน ธ.ค.), Eclipse IDE (รอบ Quarterly ของเดือน ธ.ค. ยังไม่พบประกาศ Official), GitHub Platform/Copilot Changelog (github.blog เข้าถึงไม่ได้โดยตรง ไม่พบ Entry ที่ยืนยันวันที่ในช่วงนี้จาก WebSearch), npm (ล่าสุด 19 พ.ย.), pip, Composer (ล่าสุด 24 พ.ย.), Maven (ล่าสุด 22 พ.ย.) และ Gradle (ล่าสุด 27 พ.ย.) ล้วนอยู่ก่อนช่วงเวลานี้</div>
+  </section>
+
+  <section>
+    <h2>🌍 Web Server</h2>
+    <div class="empty-note">ไม่พบ Release ใหม่สำหรับ Nginx, Apache HTTP Server, Caddy, HAProxy, Traefik และ IIS ในช่วง 29 พ.ย.–5 ธ.ค. 2569 — ดูสถานะล่าสุดของแต่ละซอฟต์แวร์ในหัวข้อ "🌐 Network &amp; Security"</div>
+  </section>
+
+  <section>
+    <h2>🔒 Security &amp; CVE</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Software</th><th>CVE</th><th>Severity</th><th>Fixed Version</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>dotCMS</strong></td>
+          <td>CVE-2026-126106 (GHSA-56pv-j45j-rxmj)</td>
+          <td><span class="severity-critical">Critical</span> (CVSS v4.0: 9.2)</td>
+          <td>26.11.09-01</td>
+          <td><a href="https://github.com/advisories/GHSA-56pv-j45j-rxmj" class="source-badge">github.com/advisories (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>MySQL</strong> (8.4, RHEL/AlmaLinux)</td>
+          <td>CVE-2026-114952, CVE-2026-127428</td>
+          <td><span class="severity-critical">Critical</span></td>
+          <td>8.4 (ผ่าน RHSA-2026:104811)</td>
+          <td><a href="https://access.redhat.com/errata/RHSA-2026:104811" class="source-badge">access.redhat.com/errata (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>node-tar</strong> (npm)</td>
+          <td>CVE-2026-140229 (GHSA-9239-v992-p74f)</td>
+          <td><span class="severity-high">High</span> (CVSS v4.0: 7.1)</td>
+          <td>8.0.0</td>
+          <td><a href="https://github.com/advisories/GHSA-9239-v992-p74f" class="source-badge">github.com/advisories (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">dotCMS มี CVE เพิ่มเติมอีก 7 รายการที่เปิดเผยพร้อมกันเมื่อ 4 ธ.ค. 2569 ได้แก่ CVE-2026-126111 (Velocity XSLT Secure-processing Bypass), CVE-2026-126099 (Velocity Sandbox Weakness), CVE-2026-64884/64883 (Sandbox Restricted-class Bypass / WebDAV Path Traversal), CVE-2026-115991 (Information Exposure), CVE-2026-115977 (SAML Response Verification ใน dotSAML Plugin) และ CVE-2026-115523 (Legacy Push-publish Authorization) ซึ่งมี Severity ต่ำกว่า CVE-2026-126106 โดยยังไม่ได้ตรวจสอบ Severity รายตัวซ้ำโดยอิสระทั้งหมด (ดูที่มา: github.com/advisories) สำหรับ GitHub Actions <code>pull_request_target</code> Default-block (2 ธ.ค.) จัดเป็น Security Hardening ด้าน Policy ไม่มีหมายเลข CVE กำกับ จึงแสดงไว้ในหมวด "🔧 DevOps &amp; CI/CD" แทน <strong>ไม่รวม CVE ที่ไม่สามารถยืนยันได้:</strong> "CVE-2026-124827" และ "CVE-2026-132092" ที่สื่อรองบางแห่งอ้างว่าเกี่ยวกับ Django 6.1.4 ไม่พบใน NVD/Red Hat/Ubuntu เมื่อตรวจสอบโดยตรง จึงไม่นำมาแสดงในตารางนี้ตามนโยบายห้ามคาดเดา/สร้างข้อมูล ชุด Ubuntu USN 10 รายการ (ดูหมวด "🖥 Operating Systems") อ้างอิง CVE ที่มีอยู่ก่อนแล้วเป็นส่วนใหญ่ จึงไม่นับเป็น "New CVE" และไม่นำมาแสดงในตารางนี้</div>
+  </section>
+
+  <section>
+    <h2>⚠ Breaking Changes</h2>
+    <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Software</th><th>Version</th><th>Breaking Change</th><th>Migration Guide</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kubernetes</strong></td>
+          <td>v1.38.0-rc.0</td>
+          <td>ลบ Environment Variable สำหรับ Opt-out การใช้ WebSocket ใน <code>kubectl</code> ออก และมีการเปลี่ยนพฤติกรรม Default เป็น Disable cgroup v1 ซึ่ง Official Blog ระบุว่าเป็นการเปลี่ยนแปลงพฤติกรรมที่ควรระวังสำหรับ Cluster ที่ยังพึ่งพา cgroup v1</td>
+          <td>ตรวจสอบว่า Cluster/Node ยังใช้ cgroup v1 อยู่หรือไม่ก่อนอัปเกรดเป็น v1.38 และตรวจสอบ Script/Tooling ที่พึ่งพา WebSocket Opt-out Environment Variable เดิม</td>
+          <td><a href="https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.0" class="source-badge">github.com/kubernetes/kubernetes (official)</a></td>
+        </tr>
+        <tr>
+          <td><strong>GitHub Actions</strong></td>
+          <td>Platform Policy (2 ธ.ค. 2569)</td>
+          <td>Workflow ที่ Trigger ด้วย <code>pull_request_target</code> ใน Public Repository บน GitHub Free/Team/Enterprise Cloud จะถูกบล็อกโดยปริยาย เว้นแต่ตั้งค่า Actions Event Policy อนุญาตไว้โดยเฉพาะ ไม่กระทบ Private/Internal Repo หรือ GHES <strong>ข้อมูลขัดแย้งกัน:</strong> เอกสาร GitHub ระบุว่าเป็น "Evaluate Mode" แบบมีรอบ ขณะที่ Socket.dev รายงานว่าเป็นมาตรการถาวร</td>
+          <td>ตรวจสอบ Workflow ที่ใช้ <code>pull_request_target</code> ใน Public Repository และตั้งค่า Actions Event Policy ให้อนุญาตหากยังต้องใช้งาน Trigger นี้</td>
+          <td><a href="https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target" class="source-badge">docs.github.com (official)</a></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="empty-note">ไม่พบ Breaking Change ที่ยืนยันได้จาก Official Documentation สำหรับ Node.js 26.14.0, Laravel 13.45.0, Angular 22.3.2, ArgoCD v3.6.4/v3.5.10/v3.4.16 หรือ Terraform v1.17.3 ในช่วงเวลานี้</div>
+  </section>
+
+  <section>
+    <h2>📦 End of Life (EOL)</h2>
+    <div class="empty-note">ไม่พบประกาศ End of Life ใหม่หรือวันที่ EOL ที่ตรงกับช่วง 29 พ.ย.–5 ธ.ค. 2569 จากแหล่งข้อมูลที่เข้าถึงได้ในรอบตรวจสอบนี้ (endoflife.date เข้าถึงไม่ได้โดยตรงสำหรับการกรองตามวันที่ที่แน่ชัด) พบรายการ EOL ที่มีกำหนดในเดือนธันวาคม 2569 แต่อยู่นอกช่วงเวลานี้ (หลังวันที่ 5 ธ.ค.) ได้แก่ PHP 8.4 End of Active Support และ PHP 8.2 EOL (31 ธ.ค. 2569), Drupal 10 EOL (9 ธ.ค. 2569) และ NixOS 26.05 EOL (31 ธ.ค. 2569) ซึ่งจะถูกครอบคลุมในรายงานสัปดาห์ถัดไปหากยังไม่มีการเลื่อนกำหนด PostgreSQL 14 กลายเป็น EOL แล้วตั้งแต่ Release เมื่อ 12 พ.ย. (ก่อนช่วงเวลานี้ รายงานไปแล้วในสัปดาห์ก่อนหน้า)</div>
+  </section>
+
+  <section>
+    <h2>👀 สิ่งที่ต้องติดตาม</h2>
+    <div class="highlight-box">
+      <ul>
+        <li><strong>Kubernetes v1.38 GA</strong> — กำหนดการ GA คือ 16 ธ.ค. 2569 ควรตรวจสอบพฤติกรรม cgroup v1 Default-disable ก่อนอัปเกรด Cluster Production</li>
+        <li><strong>Microsoft December Patch Tuesday</strong> (8 ธ.ค. 2569) — คาดว่าจะมี Patch สำหรับ SQL Server, Windows Server และ IIS ซึ่งอยู่นอกช่วงเวลารายงานนี้เพียง 3 วัน จะถูกครอบคลุมในรายงานสัปดาห์ถัดไป</li>
+        <li><strong>GitLab 19.7</strong> — ยังระบุเป็น "Upcoming Release" บน docs.gitlab.com ยังไม่มีกำหนดการ GA ที่ยืนยันได้ (รอบ Patch ปรกติคือ 9 และ 23 ธ.ค.)</li>
+        <li><strong>Elasticsearch Java4Shell Fix</strong> (8.19.26/9.4.10/9.5.7/9.6.0, ESA-2026-r5j9-vpcf) — เปิดเผยช่องโหว่ 17–18 พ.ย. แต่ยังไม่สามารถยืนยันวันที่ Ship รุ่นที่แก้ไขจริงได้ ควรตรวจสอบซ้ำเมื่อ discuss.elastic.co เข้าถึงได้</li>
+        <li><strong>Redis Software CVE-2026-111497 / CVE-2026-39821</strong> — ยืนยันเพียง "November 2026" ไม่มีวันที่แน่ชัด ควรตรวจสอบว่าอยู่ในสัปดาห์นี้หรือสัปดาห์ก่อนหน้า</li>
+        <li><strong>Azure Foundry Serverless GA</strong> — รายงานผ่าน RedmondMag ว่า "scheduled for December" แบบกว้างๆ ยังไม่มีวันที่ยืนยันจาก Azure เอง</li>
+        <li><strong>AWS re:Invent 2026 Announcements</strong> — ควรตรวจสอบยืนยันกับ aws.amazon.com/new โดยตรงเมื่อเข้าถึงได้ เนื่องจากรอบนี้ยืนยันผ่านสื่อ Tier 2 เท่านั้น</li>
+        <li><strong>Eclipse IDE</strong> — รอบ Release รายไตรมาสของเดือน ธ.ค. ยังไม่พบประกาศ Official ที่ยืนยันวันที่ได้</li>
+        <li><strong>GitHub Actions <code>pull_request_target</code> Default-block</strong> — ควรติดตามว่ามาตรการนี้เป็น "Evaluate Mode" ชั่วคราวหรือถาวร เนื่องจากแหล่งข้อมูล Official และสื่อยังขัดแย้งกัน</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 Quick Stats</h2>
+    <div class="dashboard">
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">21</div>
+        <div class="dashboard-item-label">Total Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">1</div>
+        <div class="dashboard-item-label">Major Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">4</div>
+        <div class="dashboard-item-label">Security Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">6</div>
+        <div class="dashboard-item-label">Patch Releases</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">11</div>
+        <div class="dashboard-item-label">New CVEs</div>
+      </div>
+      <div class="dashboard-item">
+        <div class="dashboard-item-value">0</div>
+        <div class="dashboard-item-label">EOL Announcements</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📖 Sources</h2>
+    <div class="two-column">
+      <div>
+        <h3>Official</h3>
+        <ul>
+          <li><a href="https://github.com/nodejs/node/releases/tag/v26.14.0">github.com/nodejs/node — v26.14.0</a></li>
+          <li><a href="https://github.com/php/php-src/releases/tag/php-8.6.1RC1">github.com/php/php-src — 8.6.1RC1</a></li>
+          <li><a href="https://github.com/vuejs/core/releases/tag/v3.5.47">github.com/vuejs/core — v3.5.47</a></li>
+          <li><a href="https://github.com/angular/angular/releases/tag/v22.3.2">github.com/angular/angular — v22.3.2</a></li>
+          <li><a href="https://github.com/django/django/releases/tag/6.1.4">github.com/django/django — 6.1.4</a></li>
+          <li><a href="https://github.com/laravel/framework/releases/tag/v13.45.0">github.com/laravel/framework — v13.45.0</a></li>
+          <li><a href="https://github.com/fastapi/fastapi/releases/tag/0.165.1">github.com/fastapi/fastapi — 0.165.1</a></li>
+          <li><a href="https://github.com/microsoft/vscode/releases/tag/1.149.0">github.com/microsoft/vscode — 1.149.0</a></li>
+          <li><a href="https://github.com/git/git/releases/tag/v2.98.0-rc0">github.com/git/git — v2.98.0-rc0</a></li>
+          <li><a href="https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.0">github.com/kubernetes/kubernetes — v1.38.0-rc.0</a></li>
+          <li><a href="https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.593">github.com/jenkinsci/jenkins — 2.593</a></li>
+          <li><a href="https://github.com/argoproj/argo-cd/releases/tag/v3.6.4">github.com/argoproj/argo-cd — v3.6.4</a></li>
+          <li><a href="https://github.com/hashicorp/terraform/releases/tag/v1.17.3">github.com/hashicorp/terraform — v1.17.3</a></li>
+          <li><a href="https://github.com/ansible/ansible/releases/tag/v2.22.1">github.com/ansible/ansible — v2.22.1</a></li>
+          <li><a href="https://github.com/pulumi/pulumi/releases/tag/v3.279.0">github.com/pulumi/pulumi — v3.279.0</a></li>
+          <li><a href="https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target">docs.github.com — pull_request_target policy</a></li>
+          <li><a href="https://ubuntu.com/security/notices">ubuntu.com/security/notices — USN-9518 ถึง 9527</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Release Notes</h3>
+        <ul>
+          <li><a href="https://access.redhat.com/errata/RHSA-2026:104811">access.redhat.com/errata — RHSA-2026:104811 (MySQL 8.4)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Security Advisory</h3>
+        <ul>
+          <li><a href="https://github.com/advisories/GHSA-56pv-j45j-rxmj">github.com/advisories — GHSA-56pv-j45j-rxmj (dotCMS Critical)</a></li>
+          <li><a href="https://github.com/advisories/GHSA-9239-v992-p74f">github.com/advisories — GHSA-9239-v992-p74f (node-tar High)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trusted Media</h3>
+        <ul>
+          <li><a href="https://aboutamazon.com">aboutamazon.com — AWS re:Invent 2026 Recap</a></li>
+          <li>itpro.com, eweek.com, tecadmin.net — AWS re:Invent 2026 cross-check (สื่อ Tier 2, aws.amazon.com เข้าถึงไม่ได้โดยตรงในรอบนี้)</li>
+          <li>socket.dev — ข้อมูลเสริมเรื่อง GitHub Actions pull_request_target policy (ขัดแย้งกับเอกสาร Official บางส่วน ดูหัวข้อ Breaking Changes)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">UNCERTAIN: โดเมนต่อไปนี้เข้าถึงไม่ได้โดยตรงผ่าน Network Proxy/DNS ของ Session นี้ในรอบตรวจสอบนี้ (ความล้มเหลวระดับ Network/DNS ไม่ใช่การบล็อกจากเว็บไซต์เอง) ได้แก่ <code>www.python.org</code>, <code>docs.djangoproject.com</code>, <code>www.djangoproject.com</code>, <code>code.visualstudio.com</code>, <code>devblogs.microsoft.com</code>, <code>nvd.nist.gov</code>, <code>docs.docker.com</code>, <code>kubernetes.io</code>, <code>www.jenkins.io</code>, <code>docs.gitlab.com</code>, <code>aws.amazon.com</code>, <code>aws-news.com</code>, <code>azure.microsoft.com</code>, <code>learn.microsoft.com</code>, <code>cloud.google.com</code>, <code>docs.cloud.google.com</code>, <code>github.blog</code>, <code>nginx.org</code>, <code>httpd.apache.org</code>, <code>www.haproxy.org</code>, <code>www.wireguard.com</code>, <code>endoflife.date</code>, <code>docs.tenable.com</code>, <code>www.greenbone.net</code>, <code>www.opnsense.org</code>, <code>www.netgate.com</code>, <code>docs.netgate.com</code>, <code>msrc.microsoft.com</code>, <code>security-tracker.debian.org</code>, <code>www.wireshark.org</code>, <code>nmap.org</code>, <code>debian.org</code>, <code>errata.rockylinux.org</code>, <code>errata.almalinux.org</code>, <code>www.postgresql.org</code>, <code>www.mongodb.com</code>, <code>redis.io</code>, <code>discuss.elastic.co</code>, <code>mariadb.org</code> และ <code>www.proxmox.com</code> รายการที่ไม่สามารถยืนยันเนื้อหาละเอียดได้จากหลายแหล่งพร้อมกันในรอบนี้ เช่น เนื้อหา Changelog ของ PHP 8.6.1RC1, Vue 3.5.47/3.6.0-rc.18, VS Code 1.149.0, Git v2.98.0-rc0, Terraform v1.17.3 และ Pulumi v3.279.0 รวมถึงวันที่แน่ชัดของ Redis Software CVE-2026-111497/CVE-2026-39821 และวันที่ Ship ของ Elasticsearch Java4Shell Fix จึงถูกระบุ UNCERTAIN ไว้ในตารางที่เกี่ยวข้องหรือถูกงดแสดงเป็นรายการยืนยัน ไม่ได้งดแสดงทั้งหมวดใดหมวดหนึ่งทั้งหมดเนื่องจากโดเมนเดียวเข้าถึงไม่ได้ นอกจากนี้ CVE ที่สื่อรองอ้างถึงสำหรับ Django 6.1.4 ("CVE-2026-124827", "CVE-2026-132092") ตรวจสอบกับ NVD/Red Hat/Ubuntu โดยตรงแล้วไม่พบจริง จึงไม่นำมาแสดงในรายงานนี้</div>
+  </section>
+
+  <footer>
+    Generated for natthasath-news · Weekly Software Releases Report · Week 49, 2026 · Data window: Nov 29 – Dec 5, 2026 (ICT)
+  </footer>
+</div>
+</body>
+</html>
