@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly GitHub Trending Report — Week 49, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-soft:rgba(15,122,115,0.12);
+  --warn:#B5502A; --warn-soft:rgba(181,80,42,0.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+    --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+    --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+    --accent:#3FBDAF; --accent-soft:rgba(63,189,175,0.14);
+    --warn:#E08A63; --warn-soft:rgba(224,138,99,0.14);
+  }
+}
+
+*{ box-sizing:border-box; }
+html{ background:var(--bg); }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Thai",sans-serif; font-size:16px; line-height:1.75; }
+.page{ max-width:980px; margin:0 auto; padding:0 20px 96px; }
+a{ color:var(--accent); }
+
+.topstrip{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--line); font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint); }
+.masthead{ padding:44px 0 30px; border-bottom:1px solid var(--line-strong); }
+.kicker{ font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:15px; color:var(--accent); margin:0 0 14px; }
+.kicker::before{ content:"◆ "; font-size:11px; }
+h1{ font-size:clamp(28px,5vw,38px); line-height:1.2; font-weight:800; margin:0 0 16px; }
+.meta-row{ display:flex; gap:20px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink-soft); }
+
+h2{ font-size:22px; font-weight:800; margin:48px 0 16px; padding-top:8px; border-top:1px solid var(--line-strong); display:flex; align-items:center; gap:10px; }
+h2:first-of-type{ border-top:none; }
+h3{ font-size:17px; font-weight:700; margin:26px 0 10px; color:var(--ink); }
+p{ margin:0 0 14px; color:var(--ink-soft); }
+ul, ol{ padding-left:22px; color:var(--ink-soft); }
+li{ margin-bottom:6px; }
+strong{ color:var(--ink); }
+code{ font-family:"JetBrains Mono",monospace; font-size:0.9em; background:var(--surface-2); padding:1px 5px; border-radius:4px; }
+
+.summary-box{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:8px; }
+.summary-box p{ margin:0; color:var(--ink); }
+
+.tablewrap{ overflow-x:auto; margin:14px 0 22px; border:1px solid var(--line); border-radius:10px; }
+table{ width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); min-width:640px; }
+thead th{ text-align:left; font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-faint); padding:12px 14px; border-bottom:1px solid var(--line-strong); background:var(--surface-2); white-space:nowrap; }
+tbody td{ padding:12px 14px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft); }
+tbody tr:last-child td{ border-bottom:none; }
+tbody td:first-child{ color:var(--ink); font-weight:600; }
+tbody td a{ text-decoration:none; }
+tbody td a:hover{ text-decoration:underline; }
+
+.card{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
+.card-title{ font-weight:700; font-size:15.5px; color:var(--ink); margin-bottom:4px; }
+.card-title a{ text-decoration:none; }
+.card-meta{ font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint); margin-bottom:10px; }
+.card p{ margin:0 0 8px; font-size:14.5px; }
+.card ul{ margin:6px 0 0; font-size:14px; }
+
+.badge{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:20px; background:var(--accent-soft); color:var(--accent); margin-right:6px; }
+.badge.warn{ background:var(--warn-soft); color:var(--warn); }
+
+.note-box{ background:var(--warn-soft); border:1px solid rgba(181,80,42,0.28); border-radius:10px; padding:14px 18px; margin:14px 0; font-size:14px; color:var(--ink); }
+.note-box strong{ color:var(--warn); }
+
+.legend-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:8px 20px; font-size:14px; }
+.legend-grid div{ display:flex; gap:8px; }
+
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+.stat-tile{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.stat-num{ font-family:"JetBrains Mono",monospace; font-size:24px; font-weight:700; color:var(--accent); }
+.stat-label{ font-size:12.5px; color:var(--ink-soft); margin-top:2px; }
+
+footer{ margin-top:56px; padding-top:22px; border-top:1px solid var(--line-strong); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-faint); }
+footer a{ color:var(--ink-faint); }
+
+@media (max-width:640px){
+  h1{ font-size:26px; }
+  h2{ font-size:19px; }
+  .meta-row{ gap:10px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="index.html">← Back to Category</a></span>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Weekly Digest · Week 49</p>
+    <h1>⭐ Weekly GitHub Trending Open Source Report</h1>
+    <div class="meta-row">
+      <span><b>ช่วงเวลา:</b> 28 พ.ย. – 5 ธ.ค. 2026 (ICT)</span>
+      <span><b>หมวด:</b> GitHub Open Source</span>
+      <span><b>เผยแพร่:</b> 5 ธ.ค. 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>📌 Executive Summary</h2>
+    <div class="summary-box">
+      <p>สัปดาห์นี้กระแส "Agent Fleet" และ "Agent Skills" ยังครอง GitHub Trending โดย <strong>stablyai/orca</strong> เครื่องมือรันฝูง coding agent ด้วย subscription ของตัวเองเติบโตเร็วที่สุดของสัปดาห์ (+14,211 ★ จาก 142,864 เป็น 157,075) ขณะที่ <strong>elementalsouls/Claude-BugHunter</strong> ยังเติบโตต่อเนื่องเป็นสัปดาห์ที่สาม (+9,864 ★ ≈38.6%) ฝั่งบริษัทใหญ่ Anthropic เปิดคลังพิสูจน์ทฤษฎีคณิตศาสตร์ทางการ <strong>formal-math</strong> และ directory ปลั๊กอินทางการ <strong>claude-plugins-official</strong> พร้อมออก Claude Code ต่อเนื่อง 5 เวอร์ชัน (v2.1.333–v2.1.337) ส่วน Google เปิด <strong>agentmesh</strong> เครือข่ายส่วนตัวสำหรับ agent และ Cloudflare เปิด <strong>skills</strong> อย่างเป็นทางการ ด้าน Release สำคัญอื่น Node.js ออก LTS คู่ v26.14.0 "Lithium" และ v24.23.0 "Krypton" ส่วน Next.js ออก v16.5.0 พร้อม breaking change เล็กน้อย และ Kubernetes เริ่ม release candidate แรกของ v1.38.0 ที่น่าสังเกตคือ <strong>p-e-w/heretic</strong> เครื่องมือปรับโมเดลภาษาเพื่อลด censorship ยังติด Trending แม้ repository จะถูก archive แล้ว ซึ่งสะท้อนประเด็นจริยธรรมที่ควรจับตา</p>
+    </div>
+    <div class="note-box">
+      <strong>ข้อจำกัดของข้อมูล:</strong> ไม่พบการอัปเดตสเปก MCP ฉบับใหม่ในกรอบสัปดาห์นี้ (ฉบับล่าสุดที่ยืนยันได้คือ 2026-07-28 ตามโครงการ SEP-3398 รอบปรับรุ่นถัดไปตั้งเป้าไว้ที่มีนาคม 2027) ไม่พบ release เสถียรใหม่ของ PostgreSQL ที่อยู่ในกรอบนี้ (PostgreSQL 19 GA ออกเมื่อ 19 พ.ย. 2026 ก่อนกรอบสัปดาห์นี้) Kubernetes patch release ล่าสุด (v1.37.3/v1.36.7/v1.35.11) ออกเมื่อ 25 พ.ย. 2026 ก่อนกรอบนี้เช่นกัน จึงไม่นำมาแสดงเป็นข่าวใหม่ มีเพียง v1.38.0-rc.0 (4 ธ.ค.) ที่อยู่ในกรอบ ไม่พบรายงาน CVE หรือแคมเปญ supply-chain บน npm/PyPI ที่ยืนยันวันที่อยู่ในกรอบ 28 พ.ย.–5 ธ.ค. 2026 ได้อย่างน่าเชื่อถือจากรอบค้นคว้านี้ จึงไม่นำมาแสดงเป็นข่าวใหม่เพื่อเลี่ยงการคาดเดา primary language ของบาง repository (เช่น orca, formal-math, heretic) อ่านจากหน้า repository ไม่พบ Languages breakdown ที่ชัดเจนในรอบนี้ จึงระบุเป็นค่าที่อนุมานจากโครงสร้างไฟล์ ไม่ใช่ค่าที่ยืนยันตรงจาก GitHub โดยตรง UNCERTAIN: จำนวน forks ของ repository ส่วนใหญ่ในรายงานนี้ไม่ปรากฏบนหน้า GitHub Trending (แสดงเฉพาะดาว) จึงไม่นำมาแสดงเพื่อเลี่ยงข้อมูลไม่สมบูรณ์</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🚀 Top Trending Repositories</h2>
+    <p>เรียงตามความสำคัญและผลกระทบต่อ Developer Community ยืนยันผ่านหน้า GitHub Trending (weekly, รวมทุกภาษา + แยกตามภาษา: Python, TypeScript, Go, Rust, JavaScript, Shell)</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Owner</th><th>Language</th><th>Stars (สัปดาห์นี้)</th><th>Category</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/stablyai/orca">orca</a> 🔥🧠</td><td>stablyai</td><td>TypeScript*</td><td>157,075 (+14,211)</td><td>AI Agent Fleet Runner</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/elementalsouls/Claude-BugHunter">Claude-BugHunter</a> 🔥🧠🔒</td><td>elementalsouls</td><td>Python*</td><td>35,442 (+9,864 ≈39%)</td><td>Bug-hunting Agent Skills</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/mattpocock/skills">skills</a> 🔥🧠</td><td>mattpocock</td><td>Shell</td><td>339,841 (+5,511)</td><td>Agent Skills Collection</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/obra/superpowers">superpowers</a> 🔥🧠</td><td>obra</td><td>Shell</td><td>332,991 (+6,175)</td><td>Agentic Skills Methodology</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/DietrichGebert/ponytail">ponytail</a> ⭐🧠</td><td>DietrichGebert</td><td>JavaScript*</td><td>205,028 (+5,076)</td><td>Minimal-code Agent Skill</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/firecrawl/firecrawl">firecrawl</a> ⭐🧠</td><td>firecrawl</td><td>TypeScript</td><td>216,944 (+5,570)</td><td>Web Knowledge Infra for Agents</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/msitarzewski/agency-agents">agency-agents</a> ⭐🧠</td><td>msitarzewski</td><td>Shell</td><td>173,167 (+2,649)</td><td>Specialized AI Agent Collection</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/cathrynlavery/diagram-design">diagram-design</a> 🚀🧠</td><td>cathrynlavery</td><td>HTML</td><td>79,312 (+4,880)</td><td>Diagram Design Skill for Agents</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/mvanhorn/last30days-skill">last30days-skill</a> ⭐🧠</td><td>mvanhorn</td><td>Python</td><td>80,807 (+4,550)</td><td>Research Agent Skill</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/HKUDS/CLI-Anything">CLI-Anything</a> 🚀🤖</td><td>HKUDS</td><td>Python</td><td>71,095 (+4,236)</td><td>Agent-native CLI Toolkit</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/zhouxiaoka/autoclip">autoclip</a> 🚀🤖🧠</td><td>zhouxiaoka</td><td>Python*</td><td>22,183 (+4,676)</td><td>Local AI Video Clipper + MCP</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost-Downloader-3</a> 🚀</td><td>XiaoYouChR</td><td>Python</td><td>24,754 (+5,097 ≈26%)</td><td>Multi-purpose Downloader</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/mjmirza/app-store-compliance">app-store-compliance</a> 🚀🧠</td><td>mjmirza</td><td>Shell*</td><td>11,161 (+3,284 ≈42%)</td><td>App Store Compliance Skill</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/google-labs-code/stitch-skills">stitch-skills</a> ⭐✅🧠</td><td>google-labs-code</td><td>TypeScript</td><td>16,568 (+2,963)</td><td>Agent Skills for Stitch MCP (Official)</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/jub0t/Concat">Concat</a> ⭐</td><td>jub0t</td><td>Rust</td><td>24,726 (+2,389)</td><td>Open-source CapCut Alternative</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/rustdesk/rustdesk">rustdesk</a> ⭐</td><td>rustdesk</td><td>Rust</td><td>133,283 (+1,483)</td><td>Self-hostable Remote Desktop</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a> ✅🧠</td><td>anthropics</td><td>ไม่มีข้อมูล</td><td>49,175 (+746)</td><td>Official Claude Code Plugin Directory</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/anthropics/formal-math">formal-math</a> ✅💎</td><td>anthropics</td><td>Lean</td><td>1,964 (+761)</td><td>Machine-checked Math Proofs (Official)</td><td>GitHub Trending</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px"><em>* ภาษาหลักอนุมานจากโครงสร้างไฟล์ของ repository เนื่องจากหน้า GitHub ไม่แสดง Languages breakdown ชัดเจนในรอบค้นคว้านี้</em></p>
+
+    <div class="card">
+      <div class="card-title">🔥🧠 <a href="https://github.com/stablyai/orca">stablyai/orca</a></div>
+      <div class="card-meta">TypeScript* · MIT · 157.1k ★ (+14,211 สัปดาห์นี้)</div>
+      <p>แอปเดสก์ท็อปโอเพนซอร์สสำหรับรันและประสาน coding agent หลายตัว (Claude Code, Codex, Grok ฯลฯ) ด้วย subscription ของผู้ใช้เอง มี coordinator agent แบ่งงานใหญ่ให้ worker agent แต่ละตัวทำงานใน workspace แยกกัน รองรับแอปมือถือคู่กันสำหรับแจ้งเตือนเมื่อ agent ต้องการ input และสั่งงานผ่าน Slack, Linear, GitHub ได้ เป็นโครงการที่เติบโตเร็วที่สุดของสัปดาห์นี้</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔥🧠🔒 <a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></div>
+      <div class="card-meta">Python* · MIT (code) + CC BY 4.0 (content) · 35.4k ★ (+9,864 สัปดาห์นี้ ≈39%) · 3.5k Forks</div>
+      <p>ชุด Agent Skills สำหรับ Claude Code ที่ล่าช่องโหว่ซอฟต์แวร์แบบเป็นระบบ 85 skills, 16 slash commands, ฐานรูปแบบรายงาน 681 รายการจาก HackerOne ครอบคลุม 24 กลุ่มช่องโหว่ ขอบเขตจำกัดเฉพาะ external attack surface และตัด Active Directory, C2, มัลแวร์ และ mass-targeting ออกชัดเจน ยังเติบโตต่อเนื่องเป็นสัปดาห์ที่สาม</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⭐🧠 <a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></div>
+      <div class="card-meta">TypeScript · 216.9k ★ (+5,570 สัปดาห์นี้)</div>
+      <p>โครงสร้างพื้นฐานความรู้ที่เชื่อม AI agent เข้ากับเว็บ ให้ agent ดึงและแปลงเนื้อหาเว็บเป็นข้อมูลที่ใช้งานต่อได้ ยังเป็นหนึ่งในเครื่องมือพื้นฐานที่ agent framework หลายตัวพึ่งพา และยังเติบโตต่อเนื่องด้วยฐานดาวขนาดใหญ่มาก</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✅💎 <a href="https://github.com/anthropics/formal-math">anthropics/formal-math</a></div>
+      <div class="card-meta">Lean 4 · Apache-2.0 · 2.0k ★ (+761 สัปดาห์นี้)</div>
+      <p>คลังทางการจาก Anthropic รวมบทพิสูจน์ทฤษฎีคณิตศาสตร์ที่ตรวจสอบด้วยเครื่องผ่าน Lean 4 และ Mathlib ครอบคลุมปัญหาคณิตศาสตร์ที่ยากหลายข้อ (เช่น ขอบเขตของ Riemann zeta function, VP ≠ VNP, invariant subspace problem) ตรวจสอบผ่าน CI และ Palomar registry comparator หมายเหตุ: ผลลัพธ์หลายข้อเป็นปัญหาเปิดสำคัญในคณิตศาสตร์ รายงานนี้ยังไม่ได้ตรวจสอบความถูกต้องของการพิสูจน์เองโดยตรง</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🤖 AI &amp; LLM</h2>
+
+    <div class="card">
+      <div class="card-title">⭐🤖 <a href="https://github.com/p-e-w/heretic">p-e-w/heretic</a></div>
+      <div class="card-meta">Python · AGPL-3.0 · 45.6k ★ (+2,050 สัปดาห์นี้) · <strong>Archived (read-only)</strong></div>
+      <p>เครื่องมือปรับแต่งโมเดลภาษาแบบไม่ต้องเทรนใหม่ ใช้ Optuna ปรับ ablation modifier เพื่อลด refusal rate, sycophancy, และ "AI slop" โดย default จะลดพฤติกรรม censorship ของโมเดล ที่น่าสังเกตคือ repository ถูก archive แล้วแต่ยังติด Trending แรง สะท้อนความสนใจด้าน model alignment/censorship ที่เป็นประเด็นจริยธรรมต่อเนื่อง ควรใช้ด้วยความเข้าใจผลกระทบด้าน safety ของโมเดลที่ถูกปรับ</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⭐🤖 <a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></div>
+      <div class="card-meta">Python · 75.6k ★ (+3,552 สัปดาห์นี้)</div>
+      <p>โครงการสอนเทรนโมเดลภาษาขนาดเล็ก (64M พารามิเตอร์) จากศูนย์ให้เสร็จในเวลาประมาณ 2 ชั่วโมง เน้นให้ผู้เรียนเข้าใจกระบวนการเทรน LLM แบบครบวงจรด้วยทรัพยากรจำกัด ยังติด Trending ต่อเนื่อง</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚀🤖 <a href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></div>
+      <div class="card-meta">Python · 71.1k ★ (+4,236 สัปดาห์นี้)</div>
+      <p>โครงการที่มุ่งทำให้ซอฟต์แวร์ทุกตัวใช้งานได้ผ่าน command-line interface เพื่อให้ agent เรียกใช้งานซอฟต์แวร์ใดก็ได้ผ่าน CLI แบบเป็นมาตรฐาน สอดคล้องกับกระแส "agent-native tooling" ที่กำลังมาแรง</p>
+    </div>
+
+    <p><strong>magnitudedev/magnitude</strong> (Rust, 9,744 ★, +677) inference engine ที่กระจายโมเดลข้าม GPU/RAM/SSD ให้รันบนเครื่องทั่วไปได้ <strong>k2-fsa/OmniVoice</strong> (17,754 ★, +641) โมเดล voice-cloning text-to-speech รองรับกว่า 600 ภาษา และ <strong>danielmiessler/LifeOS</strong> (TypeScript, 20,759 ★, +638) ระบบปฏิบัติการชีวิตที่ขับเคลื่อนด้วย AI สำหรับติดตามเป้าหมายส่วนตัว ยังติด Trending ในหมวดนี้</p>
+  </section>
+
+  <section>
+    <h2>🧠 MCP &amp; AI Agents</h2>
+
+    <div class="card">
+      <div class="card-title">✅🧠 <a href="https://github.com/google/agentmesh">google/agentmesh</a></div>
+      <div class="card-meta">Go* · Apache-2.0 · 1.9k ★ (+327 สัปดาห์นี้) · <em>ไม่ใช่ official supported product ตามคำชี้แจงใน README</em></div>
+      <p>เครือข่ายส่วนตัวสำหรับ AI agent ให้ agent ประกาศและค้นหา tool/model ข้าม node ได้ พร้อมระบบยืนยันตัวตนที่ตรวจสอบได้ ประกอบด้วย control plane, relay router และ node ที่เปิด local MCP server และ OpenAI-compatible API โครงการยังอยู่ระยะ pre-1.0</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✅🧠 <a href="https://github.com/cloudflare/skills">cloudflare/skills</a></div>
+      <div class="card-meta">Apache-2.0 · 3.6k ★ (+127 สัปดาห์นี้)</div>
+      <p>ชุด Agent Skills ทางการจาก Cloudflare สำหรับสร้างแอปบน Workers, Durable Objects, Sandbox และ Cloudflare Developer Platform ติดตั้งได้กับ Claude Code, Codex, Cursor และ VS Code/GitHub Copilot พร้อมแพ็ก MCP server หลักของ Cloudflare มาด้วย</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⭐🧠 <a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></div>
+      <div class="card-meta">TypeScript · 16.6k ★ (+2,963 สัปดาห์นี้)</div>
+      <p>คลัง Agent Skills ทางการจาก Google Labs สำหรับ Stitch MCP server ใช้งานร่วมกับ coding agent ได้หลายตัว ยังคงขยายความสามารถของระบบ skill ให้ครอบคลุมเครื่องมือออกแบบของ Google</p>
+    </div>
+
+    <p><strong>zhouxiaoka/autoclip</strong> (22,183 ★, +4,676) มี MCP server ให้ agent ตัดวิดีโอผ่าน <code>uvx autoclip-mcp</code> ได้โดยตรง <strong>yc-software/qm</strong> (TypeScript, 16,304 ★, +440) multiplayer agent harness สำหรับทีม <strong>n8n-io/nod</strong> (TypeScript, 6,812 ★, +2,552 ≈60%) agent ส่วนตัวที่มี "คอมพิวเตอร์ของตัวเอง" และขออนุมัติก่อนลงมือทำ จาก n8n อย่างเป็นทางการ ยังเติบโตเร็วมาก <strong>thesysdev/openui</strong> (17,498 ★, +1,386) มาตรฐานเปิดสำหรับ generative UI และ <strong>obsidianmd/obsidian-skills</strong> (56,286 ★, +2,082) สกิลทางการจาก Obsidian สำหรับสอน agent ใช้งาน Obsidian และไฟล์แบบเปิด ยังติด Trending ในหมวดนี้ ส่วน <strong>google-gemini/gemini-skills</strong> (5,082 ★, +294) สกิลทางการสำหรับ Gemini API/SDK ก็เริ่มติด Trending สัปดาห์นี้</p>
+
+    <div class="note-box">
+      <strong>สถานะ MCP Specification:</strong> ไม่พบการอัปเดตสเปก MCP ฉบับใหม่ในกรอบ 28 พ.ย.–5 ธ.ค. 2026 (ฉบับล่าสุดที่ยืนยันได้คือ 2026-07-28) ตามโครงการ SEP-3398 รอบปรับรุ่นถัดไปของสเปกตั้งเป้าไว้ที่มีนาคม 2027 และกันยายน 2027 กิจกรรมฝั่ง MCP สัปดาห์นี้กระจุกอยู่ที่ชั้น server/skill เฉพาะทาง (agentmesh, cloudflare/skills, stitch-skills, autoclip-mcp) มากกว่าการเปลี่ยนแปลงตัวสเปกเอง
+    </div>
+  </section>
+
+  <section>
+    <h2>⚙️ Developer Tools</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Language</th><th>License</th><th>Stars</th><th>กิจกรรมในกรอบ 7 วัน</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td><td>Shell</td><td>MIT</td><td>332,991 (+6,175)</td><td>ชุดวิธีการและ Agent Skill พัฒนาซอฟต์แวร์ ยังโตหลักพันดาวต่อสัปดาห์</td></tr>
+          <tr><td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td><td>Shell</td><td>ไม่มีข้อมูล</td><td>339,841 (+5,511)</td><td>คลัง agent skill ส่วนตัวของผู้เขียนยังติด Trending แรง</td></tr>
+          <tr><td><a href="https://github.com/VoltAgent/awesome-design-md">VoltAgent/awesome-design-md</a></td><td>ไม่มีข้อมูล</td><td>ไม่มีข้อมูล</td><td>133,805 (+3,289)</td><td>รวบรวม DESIGN.md จาก design system จริงให้ agent ใช้สร้าง UI ให้ตรง brand</td></tr>
+          <tr><td><a href="https://github.com/cathrynlavery/diagram-design">cathrynlavery/diagram-design</a></td><td>HTML</td><td>ไม่มีข้อมูล</td><td>79,312 (+4,880)</td><td>แม่แบบไดอะแกรม 54 รูปแบบเป็น self-contained HTML/SVG สำหรับ agent</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official</a></td><td>ไม่มีข้อมูล</td><td>ไม่มีข้อมูล</td><td>49,175 (+746)</td><td>Directory ปลั๊กอิน Claude Code คุณภาพสูงที่ Anthropic ดูแลอย่างเป็นทางการ</td></tr>
+          <tr><td><a href="https://github.com/cursor/plugins">cursor/plugins</a></td><td>TypeScript</td><td>ไม่มีข้อมูล</td><td>21,740 (+1,667)</td><td>สเปกปลั๊กอินของ Cursor และปลั๊กอินทางการ</td></tr>
+          <tr><td><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td><td>Shell*</td><td>OpenRoots ORA 2.3</td><td>11,161 (+3,284)</td><td>Playbook/skill ตรวจสอบก่อนส่งแอปขึ้น App Store/Play Store 128 รูปแบบ rejection</td></tr>
+          <tr><td><a href="https://github.com/ayghri/i-have-adhd">ayghri/i-have-adhd</a></td><td>ไม่มีข้อมูล</td><td>ไม่มีข้อมูล</td><td>64,443 (+1,570)</td><td>สกิลให้ coding agent ตอบคำตอบก่อนคำอธิบาย เหมาะกับการอ่านเร็ว</td></tr>
+          <tr><td><a href="https://github.com/encode/httpx">encode/httpx</a></td><td>Python</td><td>ไม่มีข้อมูล</td><td>15,978 (+114)</td><td>HTTP client รุ่นถัดไปสำหรับ Python ยังมีกิจกรรมสม่ำเสมอ</td></tr>
+          <tr><td><a href="https://github.com/d2lang/d2">d2lang/d2</a></td><td>Go</td><td>ไม่มีข้อมูล</td><td>26,027 (+76)</td><td>ภาษาสคริปต์แปลงข้อความเป็นไดอะแกรม</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>☁️ Cloud Native &amp; DevOps</h2>
+
+    <div class="card">
+      <div class="card-title">✅☁️ <a href="https://github.com/tailscale/tailcat">tailscale/tailcat</a></div>
+      <div class="card-meta">Go · 12.1k ★ (+1,761 สัปดาห์นี้)</div>
+      <p>เครื่องมือสไตล์ netcat ที่รันบน data plane ของ Tailscale โดยไม่ต้องพึ่ง control plane ทางการจาก Tailscale สำหรับ debug/ส่งข้อมูลผ่าน mesh network โดยตรง</p>
+    </div>
+
+    <p><strong>grafana/grafana</strong> (78,460 ★, +338) และ <strong>netdata/netdata</strong> (81,781 ★, +138) แพลตฟอร์ม observability ยังมีกิจกรรมสม่ำเสมอ <strong>hashicorp/terraform</strong> (50,500 ★, +171) และ <strong>jaegertracing/jaeger</strong> (23,482 ★, +49, โครงการ CNCF) ยังติด Trending ต่อเนื่องในหมวด Go <strong>meshery/meshery</strong> (12,424 ★, +84) cloud native manager และ <strong>google/agentmesh</strong> (ดูหมวด MCP & AI Agents) ที่ผสมผสานแนวคิด infrastructure เข้ากับ agent networking ก็อยู่ในหมวดนี้เช่นกัน</p>
+
+    <div class="note-box">
+      <strong>Kubernetes:</strong> เริ่ม release candidate แรกของสาย v1.38 คือ <strong>v1.38.0-rc.0</strong> เมื่อ 4 ธ.ค. 2026 (patch release ของสาย 1.37/1.36/1.35 ออกไปแล้วเมื่อ 25 พ.ย. ก่อนกรอบสัปดาห์นี้ จึงไม่นำมานับเป็นข่าวใหม่)
+    </div>
+  </section>
+
+  <section>
+    <h2>🔒 Security</h2>
+
+    <div class="card">
+      <div class="card-title">💎🔒 <a href="https://github.com/pydantic/monty">pydantic/monty</a></div>
+      <div class="card-meta">Rust · 9.3k ★ (+233 สัปดาห์นี้)</div>
+      <p>Sandbox ความปลอดภัยสำหรับรันโค้ดที่ AI สร้างขึ้นด้วยภาษา Python ตอบโจทย์ความเสี่ยงของยุค agentic coding ที่ agent รันโค้ดที่สร้างเองโดยอัตโนมัติมากขึ้น</p>
+    </div>
+
+    <p><strong>rawfilejson/awesome-osint-arsenal</strong> (4,417 ★, +360) ชุดเครื่องมือ OSINT/recon กว่า 100 รายการพร้อมตัวติดตั้งคำสั่งเดียว และ <strong>FiloSottile/age</strong> (24,732 ★, +219) เครื่องมือเข้ารหัสที่เรียบง่ายทันสมัยโดย Filippo Valsorda ยังมีกิจกรรมสม่ำเสมอ</p>
+
+    <div class="note-box">
+      <strong>หมายเหตุด้านจริยธรรม/ความปลอดภัย:</strong> นอกจาก Claude-BugHunter (ดูหมวด Top Trending) ที่เน้นงานล่าช่องโหว่แบบได้รับอนุญาตแล้ว สัปดาห์นี้ยังพบ <strong>CloakHQ/CloakBrowser</strong> (Python, 35,440 ★, +2,367) ซึ่งเป็น Chromium build ที่อ้างว่าผ่านการตรวจจับบอทและใช้แทน Playwright ได้ รายงานนี้กล่าวถึงเพียงในฐานะข้อมูลที่ติด Trending จริงบน GitHub โดยไม่แนะนำหรือให้วิธีใช้งานเพื่อหลีกเลี่ยงการตรวจจับ เนื่องจากเป็นเครื่องมือที่มีความเสี่ยงต่อการนำไปใช้ในทางที่ผิดได้ ไม่พบรายงาน CVE หรือแคมเปญ supply-chain ที่ยืนยันวันที่อยู่ในกรอบสัปดาห์นี้ได้อย่างน่าเชื่อถือ จึงไม่นำมาแสดงเป็นข่าวความปลอดภัยแยกเพื่อเลี่ยงการคาดเดา
+    </div>
+  </section>
+
+  <section>
+    <h2>🗄️ Database</h2>
+    <p>ไม่มีโครงการเด่นในสัปดาห์นี้ — ไม่พบ repository ฐานข้อมูลโดยตรงติด GitHub Trending ในกรอบ 28 พ.ย.–5 ธ.ค. 2026 และไม่พบ release เสถียรใหม่ของฐานข้อมูลหลัก (PostgreSQL, MySQL, MongoDB, ClickHouse) ที่ยืนยันวันที่อยู่ในกรอบนี้ (PostgreSQL 19 GA ออกไปแล้วเมื่อ 19 พ.ย. 2026 ก่อนกรอบสัปดาห์นี้)</p>
+  </section>
+
+  <section>
+    <h2>🌐 Web Frameworks</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Project</th><th>Version</th><th>Release Date</th><th>Highlights</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>v16.5.0</td><td>2 ธ.ค. 2026</td><td>เวอร์ชันเสถียรล่าสุด ตัดคุณสมบัติ <code>staticInfo.rsc</code> ออก (ดูหมวด Breaking Changes)</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>v16.6.0-canary.0–.4</td><td>2–4 ธ.ค. 2026</td><td>Canary build ต่อเนื่อง รวม route handler ที่ fetch ห้ามเรียกจะตอบ 405</td><td>GitHub Releases</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>trpc/trpc</strong> (41,027 ★, +172) ไลบรารี end-to-end typesafe API ยังมีกิจกรรมสม่ำเสมอ <strong>motiondivision/motion</strong> (36,098 ★, +465) ไลบรารี animation สำหรับ React/JavaScript <strong>lucide-icons/lucide</strong> (26,291 ★, +259) ชุดไอคอน SVG และ <strong>biomejs/biome</strong> (26,351 ★, +136) toolchain formatter/linter สำหรับเว็บ ยังติด Trending ต่อเนื่องในหมวดนี้ ไม่พบ release เสถียรใหม่ของ Svelte, Astro หรือ SvelteKit ที่ยืนยันวันที่อยู่ในกรอบนี้</p>
+  </section>
+
+  <section>
+    <h2>📱 Mobile</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Language</th><th>Stars</th><th>กิจกรรมในกรอบ 7 วัน</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/NdoleStudio/httpsms">NdoleStudio/httpsms</a></td><td>Go</td><td>7,139 (+759)</td><td>ส่ง/รับ SMS ผ่าน API HTTP โดยใช้โทรศัพท์ Android จริง เข้ารหัสแบบ end-to-end</td></tr>
+          <tr><td><a href="https://github.com/GopeedLab/gopeed">GopeedLab/gopeed</a></td><td>Go + Flutter</td><td>28,824 (+697)</td><td>โปรแกรมจัดการดาวน์โหลดข้ามแพลตฟอร์ม รองรับ HTTP, BitTorrent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📦 New Releases</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Project</th><th>Version</th><th>Release Date</th><th>Highlights</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></td><td>v2.1.337</td><td>4 ธ.ค. 2026</td><td>เพิ่ม <code>/plugin install &lt;git address&gt;</code> ติดตั้งปลั๊กอินจาก git URL ได้ตรง, "Run in background" สำหรับสกิล, แก้บั๊ก session resume/worktree หลายรายการ</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></td><td>v2.1.336</td><td>3 ธ.ค. 2026</td><td>รองรับ Enterprise Admin Console สำหรับ hooks, status line และ base URL บน Bedrock/Vertex/Foundry</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></td><td>v2.1.335</td><td>3 ธ.ค. 2026</td><td>เพิ่ม <code>claude mcp add --web</code> เพิ่ม remote MCP server เป็น claude.ai connector, tab-complete คำสั่งหลายตัว</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></td><td>v2.1.334</td><td>1 ธ.ค. 2026</td><td>เพิ่มช่องค้นหาใน <code>/model</code> เมื่อมีโมเดลเกิน 25 ตัว, แก้ปัญหา mTLS certificate หลายรายการ</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/anthropics/claude-code">anthropics/claude-code</a></td><td>v2.1.333</td><td>30 พ.ย. 2026</td><td>รองรับ REVIEW.md ใน <code>/code-review</code>, แก้ปัญหา memory/CPU บน Linux ระหว่างจัดการไฟล์ขนาดใหญ่</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/nodejs/node">nodejs/node</a></td><td>v26.14.0 "Lithium" (LTS)</td><td>30 พ.ย. 2026</td><td>อัปเดต LTS สายหลัก</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/nodejs/node">nodejs/node</a></td><td>v24.23.0 "Krypton" (LTS)</td><td>30 พ.ย. 2026</td><td>อัปเดต LTS สายก่อนหน้า</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>v16.5.0</td><td>2 ธ.ค. 2026</td><td>เวอร์ชันเสถียรล่าสุด มี breaking change เล็กน้อย (ดูด้านล่าง)</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/kubernetes/kubernetes">kubernetes/kubernetes</a></td><td>v1.38.0-rc.0</td><td>4 ธ.ค. 2026 (pre-release)</td><td>Release candidate แรกของสาย 1.38</td><td>GitHub Releases</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><em>หมายเหตุ: Claude Code ออกหลายเวอร์ชันต่อเนื่องในสัปดาห์นี้ (5 เวอร์ชัน) ตารางด้านบนแสดงทุกเวอร์ชันที่อยู่ในกรอบ 7 วัน</em></p>
+  </section>
+
+  <section>
+    <h2>🔥 Viral This Week</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Stars Growth</th><th>Fork Growth</th><th>เหตุผล</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/stablyai/orca">stablyai/orca</a></td><td>+14,211 (≈10%)</td><td>ไม่มีข้อมูลที่ยืนยันได้</td><td>เครื่องมือรันฝูง coding agent ด้วย subscription ของตัวเอง เติบโตเร็วที่สุดของสัปดาห์</td></tr>
+          <tr><td><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td><td>+9,864 (≈39%)</td><td>3.5k forks (รวม)</td><td>ชุด Agent Skills ล่าช่องโหว่สำหรับ Claude เติบโตต่อเนื่องเป็นสัปดาห์ที่สาม</td></tr>
+          <tr><td><a href="https://github.com/obra/superpowers">obra/superpowers</a></td><td>+6,175</td><td>ไม่มีข้อมูลที่ยืนยันได้</td><td>ฐานดาวใหญ่มาก (333k) แต่ยังเพิ่มหลักพันดาวต่อสัปดาห์อย่างต่อเนื่อง</td></tr>
+          <tr><td><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td><td>+5,570</td><td>ไม่มีข้อมูลที่ยืนยันได้</td><td>โครงสร้างพื้นฐานเว็บสำหรับ agent ยังเติบโตต่อเนื่องด้วยฐานดาวใหญ่</td></tr>
+          <tr><td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td><td>+5,511</td><td>ไม่มีข้อมูลที่ยืนยันได้</td><td>คลัง agent skill ส่วนตัวของผู้เขียนยังติด Trending แรงต่อเนื่อง</td></tr>
+          <tr><td><a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">XiaoYouChR/Ghost-Downloader-3</a></td><td>+5,097 (≈26%)</td><td>ไม่มีข้อมูลที่ยืนยันได้</td><td>โปรแกรมดาวน์โหลดอเนกประสงค์เติบโตเร็วแบบไม่คาดคิดในสัปดาห์นี้</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <strong>ข้อจำกัดของข้อมูล:</strong> หน้า GitHub Trending ไม่แสดงตัวเลข fork growth แบบ week-over-week แยกจากยอดรวม ตัวเลข "Stars Growth" ข้างต้นคือยอดดาวที่หน้า Trending ระบุว่าได้รับในสัปดาห์นี้โดยตรง ส่วน % เป็นค่าประมาณจากดาวรวมปัจจุบันเทียบกับดาวที่เพิ่ม
+    </div>
+  </section>
+
+  <section>
+    <h2>📈 Fastest Growing Projects</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>Stars</th><th>Growth (สัปดาห์นี้)</th><th>Category</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></td><td>6,812</td><td>+2,552 (≈60%)</td><td>Personal AI Agent (Official)</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/elviscjn-cjn/antigravity-context-viewer">elviscjn-cjn/antigravity-context-viewer</a></td><td>2,551</td><td>+934 (≈58%)</td><td>Context/Quota Monitor Tool</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/mjmirza/app-store-compliance">mjmirza/app-store-compliance</a></td><td>11,161</td><td>+3,284 (≈42%)</td><td>App Store Compliance Skill</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/WhiteTowerAI/ohmygame">WhiteTowerAI/ohmygame</a></td><td>5,373</td><td>+1,483 (≈38%)</td><td>AI Game-making Studio</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/elementalsouls/Claude-BugHunter">elementalsouls/Claude-BugHunter</a></td><td>35,442</td><td>+9,864 (≈39%)</td><td>Bug-hunting Agent Skills</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/orwa-mahmoud/nightshift">orwa-mahmoud/nightshift</a></td><td>688</td><td>+189 (≈38%)</td><td>Autonomous Agent Planning Tool</td><td>GitHub Trending</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>คำนวณเป็น % จากยอดดาวรวม ณ ปัจจุบันเทียบกับดาวที่เพิ่มในสัปดาห์นี้ที่ GitHub Trending ระบุไว้โดยตรง — ใช้บอกอัตราการเติบโตเชิงสัมพัทธ์ ไม่ใช่ขนาดสัมบูรณ์ โครงการฐานดาวเล็กจึงมี % สูงกว่าทั้งที่ตัวเลขสัมบูรณ์เล็กกว่าโครงการอื่นในตาราง</p>
+  </section>
+
+  <section>
+    <h2>💎 Hidden Gems</h2>
+
+    <div class="card">
+      <div class="card-title">💎🧠 <a href="https://github.com/orwa-mahmoud/nightshift">orwa-mahmoud/nightshift</a></div>
+      <p><strong>จุดเด่น:</strong> เครื่องมือวางแผนและลงมือทำงานแบบอัตโนมัติ มี "receipt" ที่ตรวจสอบได้ทีละรายการสำหรับ Claude Code, Codex และ Cursor<br>
+      <strong>เหตุผลที่น่าสนใจ:</strong> ยังเล็ก (688 ★) แต่เติบโต ≈38% ในสัปดาห์เดียว แก้ปัญหาความไว้ใจในงาน agent ที่ทำงานไม่มีคนเฝ้า<br>
+      <strong>เหมาะกับใคร:</strong> ทีมที่อยากให้ agent ทำงานกลางคืนแบบไม่ต้องเฝ้า แต่ยังตรวจสอบย้อนหลังได้ทุกขั้นตอน<br>
+      <strong>Source:</strong> GitHub Trending</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💎⚙️ <a href="https://github.com/zzet/gortex">zzet/gortex</a></div>
+      <p><strong>จุดเด่น:</strong> เอนจินวิเคราะห์โครงสร้างโค้ดแบบ graph-based รองรับ 257 ภาษาโปรแกรม สำหรับ AI agent และ IDE<br>
+      <strong>เหตุผลที่น่าสนใจ:</strong> ครอบคลุมภาษาได้กว้างผิดปกติสำหรับเครื่องมือ code-intelligence และเติบโต ≈25–33% ในสัปดาห์เดียว<br>
+      <strong>เหมาะกับใคร:</strong> ทีมที่สร้าง coding agent/IDE ของตัวเองและต้องการ index โครงสร้างโค้ดข้ามภาษาจำนวนมาก<br>
+      <strong>Source:</strong> GitHub Trending</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💎🔒 <a href="https://github.com/pydantic/monty">pydantic/monty</a></div>
+      <p><strong>จุดเด่น:</strong> sandbox ความปลอดภัยสำหรับรันโค้ด Python ที่ AI สร้างขึ้นโดยอัตโนมัติ<br>
+      <strong>เหตุผลที่น่าสนใจ:</strong> จากทีม Pydantic ที่มีฐานผู้ใช้ด้าน AI/Python กว้าง ตอบโจทย์ความเสี่ยงของ agent ที่รันโค้ดตัวเองมากขึ้นทุกวัน<br>
+      <strong>เหมาะกับใคร:</strong> ทีมที่สร้าง agent ที่ต้อง execute โค้ดที่ generate เอง และต้องการ isolation ที่เชื่อถือได้<br>
+      <strong>Source:</strong> GitHub Trending</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💎🧠 <a href="https://github.com/elviscjn-cjn/antigravity-context-viewer">elviscjn-cjn/antigravity-context-viewer</a></div>
+      <p><strong>จุดเด่น:</strong> เครื่องมือตรวจสอบ context, quota โมเดล และการใช้งานสำหรับ Antigravity รองรับทั้งภาษาจีนและอังกฤษ<br>
+      <strong>เหตุผลที่น่าสนใจ:</strong> ฐานดาวยังเล็ก (2,551 ★) แต่เติบโต ≈58% ในสัปดาห์เดียว เร็วที่สุดเป็นอันดับสองของสัปดาห์นี้<br>
+      <strong>เหมาะกับใคร:</strong> ผู้ใช้ Antigravity ที่ต้องการติดตามการใช้โควตาโมเดลแบบละเอียด<br>
+      <strong>Source:</strong> GitHub Trending</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💎📱 <a href="https://github.com/NdoleStudio/httpsms">NdoleStudio/httpsms</a></div>
+      <p><strong>จุดเด่น:</strong> ส่ง/รับ SMS ผ่าน API HTTP โดยใช้โทรศัพท์ Android จริงเป็นเกตเวย์ เข้ารหัสแบบ end-to-end<br>
+      <strong>เหตุผลที่น่าสนใจ:</strong> แก้ pain point ของการเชื่อม SMS เข้ากับระบบอัตโนมัติ/agent โดยไม่ต้องพึ่งบริการ SMS API เชิงพาณิชย์<br>
+      <strong>เหมาะกับใคร:</strong> นักพัฒนาที่ต้องการ gateway SMS ของตัวเองสำหรับ automation หรือ 2FA แบบควบคุมเองได้<br>
+      <strong>Source:</strong> GitHub Trending</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🛠 Developer Recommendations</h2>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> Directory ปลั๊กอิน Claude Code คุณภาพสูงที่ Anthropic ดูแลเอง<br>
+      <strong>เหมาะกับใคร:</strong> ผู้ใช้ Claude Code ทุกระดับที่มองหาปลั๊กอินที่เชื่อถือได้<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ง่าย<br>
+      <strong>เหตุผลที่แนะนำ:</strong> แหล่งปลั๊กอินทางการที่น่าเชื่อถือที่สุดในนิเวศที่กำลังขยายตัวเร็ว<br>
+      GitHub: <a href="https://github.com/anthropics/claude-plugins-official">github.com/anthropics/claude-plugins-official</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/cloudflare/skills">cloudflare/skills</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> สอน agent ให้สร้างแอปบน Cloudflare Workers, Durable Objects และ Developer Platform<br>
+      <strong>เหมาะกับใคร:</strong> ทีมที่ deploy งานบน Cloudflare และใช้ coding agent ร่วมพัฒนา<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ง่าย–ปานกลาง<br>
+      <strong>เหตุผลที่แนะนำ:</strong> ทางการจาก Cloudflare โดยตรง ผนวก MCP server หลักมาให้พร้อม<br>
+      GitHub: <a href="https://github.com/cloudflare/skills">github.com/cloudflare/skills</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> คลัง Agent Skills ทางการสำหรับ Stitch MCP server ของ Google Labs<br>
+      <strong>เหมาะกับใคร:</strong> นักออกแบบ/นักพัฒนาที่ใช้ coding agent ร่วมกับเครื่องมือออกแบบของ Google<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ปานกลาง (ต้องตั้งค่า MCP)<br>
+      <strong>เหตุผลที่แนะนำ:</strong> ทางการ อัปเดตต่อเนื่อง เข้ากันได้กับ coding agent หลายตัว<br>
+      GitHub: <a href="https://github.com/google-labs-code/stitch-skills">github.com/google-labs-code/stitch-skills</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/tailscale/tailcat">tailscale/tailcat</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> เครื่องมือสไตล์ netcat สำหรับ debug/ส่งข้อมูลผ่าน Tailscale mesh network โดยตรง<br>
+      <strong>เหมาะกับใคร:</strong> ทีม network/DevOps ที่ใช้ Tailscale อยู่แล้ว<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ง่าย<br>
+      <strong>เหตุผลที่แนะนำ:</strong> ทางการจาก Tailscale เบา รวดเร็ว ไม่ต้องพึ่ง control plane<br>
+      GitHub: <a href="https://github.com/tailscale/tailcat">github.com/tailscale/tailcat</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/zhouxiaoka/autoclip">zhouxiaoka/autoclip</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> ตัดวิดีโอยาวเป็นคลิปสั้นด้วย AI แบบ local-first พร้อม MCP server<br>
+      <strong>เหมาะกับใคร:</strong> ครีเอเตอร์เนื้อหาที่อยากตัดคลิปโดยไม่ต้องเสีย subscription และนักพัฒนาที่อยากต่อเข้ากับ agent<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ปานกลาง (ต้องตั้งค่า FFmpeg/Python)<br>
+      <strong>เหตุผลที่แนะนำ:</strong> ฟรี, local-first, มี MCP server ให้เรียกจาก agent ได้ทันที<br>
+      GitHub: <a href="https://github.com/zhouxiaoka/autoclip">github.com/zhouxiaoka/autoclip</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/encode/httpx">encode/httpx</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> HTTP client รุ่นถัดไปสำหรับ Python รองรับทั้ง sync/async<br>
+      <strong>เหมาะกับใคร:</strong> นักพัฒนา Python ทุกระดับ<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ง่าย<br>
+      <strong>เหตุผลที่แนะนำ:</strong> เสถียร เป็นมาตรฐานโดยพฤตินัยสำหรับ HTTP client ยุคใหม่ของ Python<br>
+      GitHub: <a href="https://github.com/encode/httpx">github.com/encode/httpx</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><a href="https://github.com/d2lang/d2">d2lang/d2</a></div>
+      <p><strong>ใช้ทำอะไร:</strong> แปลงข้อความเป็นไดอะแกรมด้วยภาษาสคริปต์เฉพาะทาง<br>
+      <strong>เหมาะกับใคร:</strong> ทีมที่ต้องการทำ diagram-as-code เก็บคู่กับ repo<br>
+      <strong>ความยากในการเริ่มต้น:</strong> ง่าย<br>
+      <strong>เหตุผลที่แนะนำ:</strong> syntax เรียบง่าย เหมาะกับการสร้างไดอะแกรม architecture ที่ต้อง version control<br>
+      GitHub: <a href="https://github.com/d2lang/d2">github.com/d2lang/d2</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>🏢 Company Adoption</h2>
+    <ul>
+      <li><strong>Anthropic:</strong> เปิด <a href="https://github.com/anthropics/formal-math">formal-math</a> (คลังพิสูจน์ทฤษฎีคณิตศาสตร์ทางการ) และ <a href="https://github.com/anthropics/claude-plugins-official">claude-plugins-official</a> พร้อมออก Claude Code ต่อเนื่อง 5 เวอร์ชัน (v2.1.333–v2.1.337)</li>
+      <li><strong>Google:</strong> เปิด <a href="https://github.com/google/agentmesh">google/agentmesh</a> (เครือข่ายส่วนตัวสำหรับ agent, ระบุชัดว่าไม่ใช่ official supported product), <a href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a>, <a href="https://github.com/google-gemini/gemini-api-cli">gemini-api-cli</a> และทีม Google Labs ยังอัปเดต <a href="https://github.com/google-labs-code/stitch-skills">stitch-skills</a> ต่อเนื่อง</li>
+      <li><strong>Cloudflare:</strong> เปิด <a href="https://github.com/cloudflare/skills">skills</a> อย่างเป็นทางการสำหรับสอน agent สร้างแอปบน Cloudflare Developer Platform</li>
+      <li><strong>Tailscale:</strong> เปิด <a href="https://github.com/tailscale/tailcat">tailcat</a> เครื่องมือ netcat-over-mesh ทางการ</li>
+      <li><strong>n8n:</strong> เปิด <a href="https://github.com/n8n-io/nod">nod</a> personal AI agent ทางการ ซึ่งเติบโตเร็วที่สุดเป็นอันดับหนึ่งของสัปดาห์โดยเปอร์เซ็นต์ (≈60%)</li>
+      <li><strong>Obsidian:</strong> เปิด <a href="https://github.com/obsidianmd/obsidian-skills">obsidian-skills</a> ทางการสำหรับสอน agent ใช้งาน Obsidian</li>
+      <li><strong>Cursor:</strong> เปิด <a href="https://github.com/cursor/plugins">plugins</a> สเปกปลั๊กอินและปลั๊กอินทางการ</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>⚠️ Breaking Changes</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Project</th><th>Version</th><th>Breaking Change</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>v16.5.0 (2 ธ.ค.)</td><td>ตัดคุณสมบัติ <code>staticInfo.rsc</code> ออก อาจกระทบโค้ดที่อ่านค่านี้โดยตรง</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>v16.6.0-canary.1 (3 ธ.ค., pre-release)</td><td>Route Handler method ที่ fetch ห้ามเรียกจะตอบ 405 แทนพฤติกรรมเดิม อาจเปลี่ยนผลลัพธ์ของ request ที่ได้รับผลกระทบ</td><td>GitHub Releases</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>ไม่พบ migration guide แยกหรือ deprecated feature ที่มีรายละเอียดเพิ่มเติมสำหรับทั้งสองรายการข้างต้นในรอบค้นคว้านี้ ไม่พบ breaking change ใหม่จาก Kubernetes, Node.js หรือ Claude Code ในกรอบสัปดาห์นี้</p>
+  </section>
+
+  <section>
+    <h2>📊 Top Categories</h2>
+    <ol>
+      <li>AI Agents / Agent Skills — ยังครอง Trending มากที่สุดต่อเนื่อง (orca, Claude-BugHunter, superpowers, mattpocock/skills, ponytail ฯลฯ)</li>
+      <li>AI &amp; LLM Tooling (heretic, minimind, CLI-Anything, magnitude)</li>
+      <li>MCP &amp; Agent Infrastructure (agentmesh, cloudflare/skills, stitch-skills, autoclip-mcp)</li>
+      <li>Developer Tools (awesome-design-md, diagram-design, claude-plugins-official, httpx)</li>
+      <li>Cloud Native &amp; DevOps (tailcat, grafana, netdata, terraform, jaeger)</li>
+      <li>Security (monty, awesome-osint-arsenal, age)</li>
+      <li>Web Frameworks (next.js, trpc, motion, biome)</li>
+      <li>Mobile (httpsms, gopeed)</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>📊 Quick Stats</h2>
+    <div class="stat-grid">
+      <div class="stat-tile"><div class="stat-num">~91</div><div class="stat-label">New Trending Repositories</div></div>
+      <div class="stat-tile"><div class="stat-num">9</div><div class="stat-label">New Releases</div></div>
+      <div class="stat-tile"><div class="stat-num">~14</div><div class="stat-label">AI Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">~6</div><div class="stat-label">MCP Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">~19</div><div class="stat-label">Agent Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">~4</div><div class="stat-label">CLI Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">~8</div><div class="stat-label">Cloud Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">~4</div><div class="stat-label">Security Projects</div></div>
+      <div class="stat-tile"><div class="stat-num">5</div><div class="stat-label">Hidden Gems</div></div>
+      <div class="stat-tile"><div class="stat-num">2</div><div class="stat-label">Breaking Releases</div></div>
+    </div>
+    <p style="font-size:13px"><em>ตัวเลขโดยประมาณ นับจาก repository ที่รวบรวมได้จากหน้า GitHub Trending weekly ทั้ง 7 หน้า (All, Python, TypeScript, Go, Rust, JavaScript, Shell) สัปดาห์นี้ ไม่ใช่ตัวเลขที่ GitHub เผยแพร่เป็นทางการ</em></p>
+  </section>
+
+  <section>
+    <h2>👀 Watch List</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Repository</th><th>เหตุผล</th><th>สิ่งที่ต้องติดตาม</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/vercel/next.js">vercel/next.js</a></td><td>อยู่ระหว่าง canary ของสาย v16.6.0 ที่เปลี่ยนพฤติกรรม route handler</td><td>วันที่ออกเวอร์ชันเสถียร v16.6.0 และ breaking change ที่ยืนยันในสาย canary</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/kubernetes/kubernetes">kubernetes/kubernetes</a></td><td>เพิ่งออก v1.38.0-rc.0 รอบแรก</td><td>วันที่ออกเวอร์ชันเสถียร v1.38.0 และ feature ที่ graduate จาก beta/alpha</td><td>GitHub Releases</td></tr>
+          <tr><td><a href="https://github.com/stablyai/orca">stablyai/orca</a></td><td>เติบโตเร็วที่สุดของสัปดาห์นี้แบบก้าวกระโดด (+14,211)</td><td>ว่าการเติบโตเป็นกระแสระยะยาวหรือ spike ชั่วคราว และมี official adoption จากบริษัทใหญ่หรือไม่</td><td>GitHub Trending</td></tr>
+          <tr><td><a href="https://github.com/p-e-w/heretic">p-e-w/heretic</a></td><td>Repository ถูก archive แล้วแต่ยังติด Trending แรง</td><td>การแยก fork ต่อของชุมชน และท่าทีของผู้ดูแลแพลตฟอร์ม AI ต่อเครื่องมือประเภทนี้</td><td>GitHub Trending</td></tr>
+          <tr><td>MCP Specification</td><td>ยังไม่มีอัปเดตตั้งแต่ 2026-07-28</td><td>รอบปรับรุ่นถัดไปที่ตั้งเป้าไว้มีนาคม 2027 ตาม SEP-3398</td><td>modelcontextprotocol.io (ผ่านผลค้นหา)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>📖 Sources</h2>
+    <h3>GitHub</h3>
+    <ul>
+      <li><a href="https://github.com/trending?since=weekly">github.com/trending (All languages, weekly)</a></li>
+      <li><a href="https://github.com/trending/python?since=weekly">github.com/trending/python (weekly)</a></li>
+      <li><a href="https://github.com/trending/typescript?since=weekly">github.com/trending/typescript (weekly)</a></li>
+      <li><a href="https://github.com/trending/go?since=weekly">github.com/trending/go (weekly)</a></li>
+      <li><a href="https://github.com/trending/rust?since=weekly">github.com/trending/rust (weekly)</a></li>
+      <li><a href="https://github.com/trending/javascript?since=weekly">github.com/trending/javascript (weekly)</a></li>
+      <li><a href="https://github.com/trending/shell?since=weekly">github.com/trending/shell (weekly)</a></li>
+      <li>GitHub Releases ของ anthropics/claude-code, kubernetes/kubernetes, moby/moby, nodejs/node, vercel/next.js</li>
+      <li>หน้า repository/README ของ stablyai/orca, anthropics/formal-math, DietrichGebert/ponytail, p-e-w/heretic, mjmirza/app-store-compliance, elementalsouls/Claude-BugHunter, zhouxiaoka/autoclip, google/agentmesh, cloudflare/skills</li>
+    </ul>
+    <h3>Official Documentation</h3>
+    <ul>
+      <li>modelcontextprotocol.io (ผ่านผลค้นหาเว็บ เนื่องจากเข้าถึงโดเมนตรงไม่ได้ในรอบนี้)</li>
+    </ul>
+    <h3>Community (Trend Only)</h3>
+    <ul>
+      <li>ผลค้นหาเว็บทั่วไปสำหรับยืนยันบริบท MCP specification roadmap และสถานะข่าว npm supply-chain/PostgreSQL release (ใช้ยืนยันแนวโน้มเท่านั้น ไม่ใช่แหล่งอ้างอิงหลักของตัวเลข)</li>
+    </ul>
+    <div class="note-box">
+      <strong>UNCERTAIN:</strong> modelcontextprotocol.io ไม่สามารถเข้าถึงได้โดยตรงในรอบค้นคว้านี้ (network ของ session ไม่สามารถ resolve โดเมนนี้ได้) ข้อมูลสถานะสเปก MCP ในรายงานนี้มาจากผลค้นหาเว็บเท่านั้น ควรตรวจสอบกับหน้า changelog ทางการโดยตรงอีกครั้งหากต้องใช้อ้างอิงที่เป็นทางการ
+    </div>
+  </section>
+
+  <section>
+    <h2>🔮 แนวโน้มสัปดาห์หน้า</h2>
+    <p>Open Source Ecosystem ยังเคลื่อนไปทาง "agent ที่ทำงานแทนคนได้มากขึ้นโดยไม่ต้องเฝ้า" อย่างชัดเจน ทั้งการรันฝูง agent (orca), การวางแผนงานกลางคืนแบบมี receipt ตรวจสอบได้ (nightshift), เครือข่าย agent ข้าม node (agentmesh) และระบบ sandbox ความปลอดภัยสำหรับโค้ดที่ agent สร้างเอง (monty) สะท้อนว่าอุตสาหกรรมกำลังขยับจาก "agent ช่วยเขียนโค้ด" ไปสู่ "agent ที่ปฏิบัติงานอัตโนมัติในระดับ infrastructure" มากขึ้น ควรจับตา Next.js v16.6.0 และ Kubernetes v1.38.0 ที่กำลังจะออกเวอร์ชันเสถียรในสัปดาห์ถัดไป รวมถึงท่าทีของชุมชนต่อเครื่องมือประเภท p-e-w/heretic และ CloakHQ/CloakBrowser ที่แม้เป็น dual-use แต่มีความเสี่ยงด้านจริยธรรม/การใช้ในทางที่ผิดสูงกว่าเครื่องมือ agent ทั่วไป</p>
+  </section>
+
+  <section>
+    <h2>Labels</h2>
+    <div class="legend-grid">
+      <div><span class="badge">✅</span> Official</div>
+      <div><span class="badge">⭐</span> Trending</div>
+      <div><span class="badge">🚀</span> Fast Growing</div>
+      <div><span class="badge">🔥</span> Viral</div>
+      <div><span class="badge">🤖</span> AI</div>
+      <div><span class="badge">🧠</span> MCP / Agent</div>
+      <div><span class="badge">☁️</span> Cloud Native</div>
+      <div><span class="badge">🔒</span> Security</div>
+      <div><span class="badge">📦</span> New Release</div>
+      <div><span class="badge warn">⚠️</span> Breaking Change</div>
+      <div><span class="badge">💎</span> Hidden Gem</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>NATTHASATH-NEWS · Weekly GitHub Trending Report · ข้อมูลรวบรวมจาก GitHub Trending และ GitHub Releases ช่วง 28 พ.ย. – 5 ธ.ค. 2026 (ICT) · <a href="index.html">กลับสู่หน้าหมวด</a></p>
+  </footer>
+</div>
+</body>
+</html>
