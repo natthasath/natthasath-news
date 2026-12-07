@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI &amp; Technology Report - 2026-12-07</title>
+<meta name="description" content="สรุปข่าว AI และเทคโนโลยีรายวัน 7 ธันวาคม 2569">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-wash:rgba(15,122,115,0.10);
+  --warn:#9A5B12; --warn-wash:rgba(154,91,18,0.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+    --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+    --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+    --accent:#3FBDAF; --accent-wash:rgba(63,189,175,0.14);
+    --warn:#E0A85C; --warn-wash:rgba(224,168,92,0.12);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+  --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+  --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+  --accent:#3FBDAF; --accent-wash:rgba(63,189,175,0.14);
+  --warn:#E0A85C; --warn-wash:rgba(224,168,92,0.12);
+}
+:root[data-theme="light"]{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-wash:rgba(15,122,115,0.10);
+  --warn:#9A5B12; --warn-wash:rgba(154,91,18,0.10);
+}
+
+*{ box-sizing:border-box; }
+html{ background:var(--bg); }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Thai","Noto Sans Thai",sans-serif; font-size:16px; line-height:1.75; }
+.page{ max-width:960px; margin:0 auto; padding:0 20px 96px; }
+a{ color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; word-break:break-word; }
+a:hover{ text-decoration-thickness:2px; }
+
+.topstrip{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:14px 0; border-bottom:1px solid var(--line); font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint); }
+.masthead{ padding:36px 0 26px; border-bottom:1px solid var(--line-strong); }
+.kicker{ font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:15px; color:var(--accent); margin:0 0 14px; }
+.kicker::before{ content:"◆ "; font-size:11px; }
+h1{ font-size:clamp(24px,5vw,34px); line-height:1.25; font-weight:800; margin:0 0 14px; }
+.meta-row{ display:flex; gap:20px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink-soft); }
+
+.callout{ margin:26px 0; padding:16px 18px; border:1px solid var(--line-strong); border-left:4px solid var(--warn); background:var(--warn-wash); border-radius:4px; font-size:14.5px; color:var(--ink-soft); }
+.callout b{ color:var(--ink); }
+
+section{ margin:44px 0; }
+h2{ font-size:22px; font-weight:800; margin:0 0 6px; padding-bottom:10px; border-bottom:2px solid var(--line-strong); }
+h2 .emoji{ margin-right:6px; }
+h3{ font-size:16.5px; font-weight:700; margin:22px 0 10px; color:var(--accent); }
+h4{ font-size:14px; font-weight:700; margin:16px 0 8px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+p{ margin:10px 0; }
+ul,ol{ padding-left:22px; }
+li{ margin:6px 0; }
+
+.table-wrap{ overflow-x:auto; margin:14px 0 20px; border:1px solid var(--line); border-radius:6px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; font-size:14px; background:var(--surface); }
+th,td{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th{ background:var(--surface-2); font-family:"JetBrains Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); white-space:nowrap; }
+tr:last-child td{ border-bottom:none; }
+
+.note{ font-size:13.5px; color:var(--ink-faint); margin:10px 0; padding:10px 14px; background:var(--surface); border:1px dashed var(--line-strong); border-radius:4px; }
+.badge{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 6px; border-radius:3px; background:var(--accent-wash); color:var(--accent); font-weight:600; }
+.badge-warn{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 6px; border-radius:3px; background:var(--warn-wash); color:var(--warn); font-weight:600; }
+
+.usecase{ border:1px solid var(--line); border-radius:6px; padding:16px 18px; margin:14px 0; background:var(--surface); }
+.usecase h4{ margin:0 0 8px; color:var(--ink); text-transform:none; letter-spacing:0; font-size:15.5px; }
+.usecase dl{ margin:0; }
+.usecase dt{ font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--ink-faint); margin-top:8px; }
+.usecase dd{ margin:2px 0 0; }
+
+.stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+.stat{ border:1px solid var(--line); border-radius:6px; padding:14px; background:var(--surface); text-align:center; }
+.stat .num{ font-family:"JetBrains Mono",monospace; font-size:26px; font-weight:700; color:var(--accent); }
+.stat .lbl{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+
+.src-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
+.src-cols h4{ margin-top:0; }
+.src-cols ul{ padding-left:18px; font-size:13.5px; }
+
+.watch{ border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin:12px 0; background:var(--surface); }
+.watch dt{ font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--ink-faint); margin-top:6px; }
+.watch dd{ margin:2px 0 0; }
+
+footer{ margin-top:50px; padding-top:22px; border-top:1px solid var(--line-strong); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-faint); line-height:1.6; }
+footer a{ color:var(--ink-faint); }
+hr{ border:none; border-top:1px solid var(--line); margin:30px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="https://natthasath.github.io/natthasath-news/ai/index.html">← Back to Category</a></span>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Daily Digest</p>
+    <h1>🤖 Daily AI &amp; Technology Report — 2026-12-07</h1>
+    <div class="meta-row">
+      <span><b>Timezone:</b> ICT (GMT+7)</span>
+      <span><b>Window:</b> 24 ชั่วโมงล่าสุด</span>
+      <span><b>Domain:</b> AI &amp; Technology</span>
+      <span><b>Generated:</b> 7 ธ.ค. 2569 (ICT)</span>
+    </div>
+  </header>
+
+  <div class="callout">
+    <b>⚠️ หมายเหตุข้อจำกัดของข้อมูลที่สำคัญ:</b> ตามขั้นตอน Network Access Resilience ได้ลองเข้าถึงโดยตรงซ้ำในรอบนี้: <code>anthropic.com</code>, <code>github.com</code> (รวม GitHub Trending), <code>code.claude.com</code> เข้าถึงได้ตามปกติ แต่ <code>openai.com</code>, <code>huggingface.co</code>, <code>deepmind.google</code>, <code>ai.meta.com</code>, <code>blogs.nvidia.com</code>, <code>www.techmeme.com</code> และ <code>www.nocode.mba</code> ยังล้มเหลวด้วย DNS resolution error (ENOTFOUND) แม้ลองใหม่แล้ว จึงใช้ WebSearch แบบ site-specific เป็นทางเลือกตามขั้นตอนที่ 2 ซึ่งช่วยยืนยันข่าวหลักของวันนี้ได้ รวมถึงเนื้อหาจากหน้า openai.com ผ่านผลการค้นหาและสื่อที่อ้างอิงถึง นอกจากนี้รายงานฉบับก่อนหน้าของช่องนี้คือฉบับวันที่ 3 ธ.ค. 2569 (ไม่มีรายงานสำหรับ 4–6 ธ.ค. 2569) รายงานฉบับนี้จึงยึดกรอบเวลา 24 ชม. ล่าสุดตามเกณฑ์ แต่ได้รวมรายการสำคัญที่ยืนยันวันที่ชัดเจนในช่วง 4–7 ธ.ค. 2569 ไว้ด้วยเนื่องจากยังไม่เคยถูกรายงานมาก่อน <b>UNCERTAIN:</b> โดเมน openai.com, huggingface.co, deepmind.google, ai.meta.com, blogs.nvidia.com, arxiv.org, github.blog, modelcontextprotocol.io, news.ycombinator.com, www.reddit.com เข้าถึงไม่ได้โดยตรงต่อเนื่องมาหลายรอบติดต่อกัน (มากกว่า 3 เดือน) ควรตรวจสอบการตั้งค่า network egress/DNS ของสภาพแวดล้อมนี้โดยเร็ว
+  </div>
+
+  <section>
+    <h2><span class="emoji">📌</span>Executive Summary</h2>
+    <p>Anthropic และ OpenAI ออกแถลงการณ์ร่วมเมื่อ 5 ธ.ค. 2569 ยืนยันว่าทีมวิจัยของทั้งสองบริษัทค้นพบจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสที่ใช้ปกป้องอินเทอร์เน็ตแยกกันคนละบริษัทระหว่างทดสอบโมเดลที่ยังไม่เปิดตัว โดยระบุว่าไม่กระทบมาตรฐาน post-quantum ของ NIST และยังไม่เป็นภัยคุกคามที่ใช้งานได้จริงต่อสาธารณะในขณะนี้ ทั้งสองบริษัทประกาศเลื่อนกำหนด migration ระบบของตนเองไปใช้ post-quantum cryptography ให้เร็วขึ้นเป็นครึ่งแรกของปี 2027 และไม่เปิดเผยรายละเอียดอัลกอริทึมหรือวิธีการที่กระทบ Jared Kaplan (Co-founder และ Chief Science Officer ของ Anthropic) เผยแพร่บทความเมื่อ 4 ธ.ค. 2569 เสนอกรอบวัดความสามารถโมเดลด้วยตัวชี้วัดหลายตัวร่วมกัน (ECI/AECI) เพื่อตอบข้อเสนอของ Jakub Pachocki แห่ง OpenAI ที่เสนอใช้ pretraining loss เป็นตัวกำหนดจังหวะการพัฒนา AI ของอุตสาหกรรม Claude Code ออกเวอร์ชัน v2.1.337 เมื่อ 4 ธ.ค. 2569 เพิ่มฟีเจอร์ "Run in background" สำหรับรัน skill บน Desktop, cloud และ Remote Control และคำสั่ง <code>/plugin install</code> จาก git address ได้โดยตรง ด้าน NeurIPS 2026 เริ่มต้นที่นครซิดนีย์เมื่อ 6 ธ.ค. 2569 เป็นหนึ่งในอีเวนต์ AI วิชาการใหญ่ที่ติดตามในสัปดาห์นี้</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🚀</span>AI Models</h2>
+    <p class="note">ไม่พบโมเดลใหม่ที่เปิดตัว (released) และยืนยันวันที่เผยแพร่อยู่ในกรอบ 24 ชม. นี้ได้ anthropic.com/news ไม่มีรายการโมเดลใหม่ในกรอบเวลานี้ (รายการล่าสุดคือ Claude Fable 5.2 และ Claude Mythos 5.2 เมื่อ 9 พ.ย. 2569) แถลงการณ์ร่วมของ Anthropic และ OpenAI เมื่อ 5 ธ.ค. 2569 (ดูหมวด Industry) อ้างถึง "unreleased models" ที่พบจุดอ่อนทางคณิตศาสตร์ด้านการเข้ารหัส แต่ทั้งสองบริษัทไม่เปิดเผยชื่อหรือรายละเอียดโมเดล จึงไม่นำมาแสดงในตารางนี้ตามเกณฑ์ Validation Rules ที่ต้องมีชื่อ Model ชัดเจน</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📚</span>Research</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Paper</th><th>Authors</th><th>Topic</th><th>Source</th></tr>
+        <tr>
+          <td>Measuring model capabilities for pacing the frontier</td>
+          <td>Jared Kaplan (Anthropic)</td>
+          <td>กรอบตัวชี้วัดความสามารถโมเดลหลายตัว (ECI/AECI) สำหรับกำกับจังหวะการพัฒนา AI เชิงความปลอดภัย</td>
+          <td>✅ <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research</a></td>
+        </tr>
+      </table>
+    </div>
+    <p class="note">บทความนี้เป็น essay เชิงนโยบาย/วิจัยไม่มี arXiv ID หรือ DOI (ไม่ได้เผยแพร่ในรูปแบบ paper) เผยแพร่ 4 ธ.ค. 2569 เพื่อตอบข้อเสนอของ Jakub Pachocki (OpenAI's Chief Scientist) ที่เสนอใช้ pretraining loss กำกับจังหวะการพัฒนา AI ร่วมกันของอุตสาหกรรม Kaplan ชี้ว่า loss มีข้อจำกัด 3 ประการ: (1) ไม่สะท้อนความสามารถที่เพิ่มจากขั้น reinforcement learning เช่น loss ของ GPT-4o/o1/o3 เปลี่ยนแปลงน้อยมากแม้ AECI เพิ่มจาก 127 เป็น 149 (2) สามารถถูก "เล่นเกม" ได้ผ่านการปรับ schedule/objective โดยไม่ลดความสามารถจริง และ (3) การจำกัด loss อาจผลักให้ห้องแล็บเร่งพัฒนาด้าน RL มากขึ้นซึ่งอาจเสี่ยงต่อ alignment มากกว่า จึงเสนอให้ใช้ ECI/AECI ร่วมกับการประเมินการหลบเลี่ยง evaluator และระดับที่ AI ช่วยเร่งงานวิจัย AI เอง นอกจากนี้ Anthropic เผยแพร่งานวิจัย lattice cryptography เชิงทฤษฎี 4 ชิ้นเมื่อ 30 พ.ย. 2569 ซึ่งเป็นที่มาส่วนหนึ่งของแถลงการณ์ร่วม post-quantum cryptography เมื่อ 2 ธ.ค. 2569 (ไม่ใช่เรื่องเดียวกับจุดอ่อนที่พบใน unreleased models ที่ประกาศ 5 ธ.ค. 2569) <span class="badge">ต่อเนื่อง</span></p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">⭐</span>Open Source</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Project</th><th>Stars</th><th>Language</th><th>Description</th><th>Source</th></tr>
+        <tr>
+          <td><a href="https://github.com/Niko1221/Strata">Niko1221/Strata</a></td>
+          <td>55,976 (+2,847 วันนี้)</td>
+          <td>C++</td>
+          <td>รันโมเดล AI ขนาดใหญ่บนฮาร์ดแวร์คอนซูมเมอร์ ติดตั้งแบบ one-click รองรับ Intel, AMD, Nvidia และ Apple</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/thesysdev/openui">thesysdev/openui</a></td>
+          <td>20,415 (+1,306 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>มาตรฐานเปิดสำหรับ generative UI</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a></td>
+          <td>8,524 (+1,292 วันนี้)</td>
+          <td>Python</td>
+          <td>Agent skill ที่แปลงกระบวนการหรือปัญหาให้เป็น ICM workspace หรือจัดโครงสร้างโฟลเดอร์เดิมใหม่</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a></td>
+          <td>11,572 (+1,026 วันนี้)</td>
+          <td>Rust</td>
+          <td>Inference engine ที่กระจายโมเดลข้าม GPU, RAM และ SSD ให้รันบน Mac/PC ทั่วไปได้</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></td>
+          <td>8,426 (+751 วันนี้)</td>
+          <td>Python</td>
+          <td>Autonomous hacking agent สำหรับงาน red team</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a></td>
+          <td>105,255 (+713 วันนี้)</td>
+          <td>JavaScript</td>
+          <td>แปลงไอเดีย แผนงาน หรือโค้ดเบสให้เป็นไดอะแกรมโต้ตอบได้ เป็น agent skill สำหรับ Claude Code, Codex, Cursor และอื่นๆ</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/Infisical/infisical">Infisical/infisical</a></td>
+          <td>33,008 (+582 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>แพลตฟอร์มโอเพนซอร์สสำหรับจัดการ secrets, certificates, access และความปลอดภัยของ AI agent</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a></td>
+          <td>82,048 (+483 วันนี้)</td>
+          <td>Python</td>
+          <td>UI แบบ local สำหรับรันและเทรน LLM และโมเดล diffusion</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></td>
+          <td>61,712 (+432 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>เชื่อม Chrome DevTools เข้ากับ coding agent ผ่าน MCP server</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/jundot/omlx">jundot/omlx</a></td>
+          <td>24,985 (+305 วันนี้)</td>
+          <td>Python</td>
+          <td>LLM inference server แบบ continuous batching พร้อม SSD caching สำหรับ Apple Silicon จัดการผ่าน menu bar บน macOS</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a></td>
+          <td>3,951 (+304 วันนี้)</td>
+          <td>C++</td>
+          <td>Local inference engine ที่ปรับให้เหมาะกับ NVIDIA Blackwell</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/jackwener/OpenCLI">jackwener/OpenCLI</a></td>
+          <td>32,112 (+217 วันนี้)</td>
+          <td>JavaScript</td>
+          <td>แปลงเว็บไซต์ใดๆ ให้เป็น CLI ที่ AI agent ใช้งานผ่านเบราว์เซอร์ที่ล็อกอินอยู่ของผู้ใช้ได้</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+      </table>
+    </div>
+    <p class="note">รายการ Trending วันนี้เป็นชุดใหม่ทั้งหมด ไม่ซ้ำกับรายการของรอบวันที่ 3 ธ.ค. 2569 สะท้อนแนวโน้มที่เปลี่ยนไปสู่ local/edge inference engine (Strata, magnitude, omlx, basalt, unsloth) และเครื่องมือ agent-native (icm-architect, archify, chrome-devtools-mcp, OpenCLI) มากขึ้น</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🛠</span>Tools &amp; Apps</h2>
+    <h3>New Releases</h3>
+    <p class="note">ไม่พบ Tool/App ใหม่ที่เปิดตัวครั้งแรกในกรอบ 24 ชม. นี้ได้</p>
+    <h3>Updates</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tool</th><th>Update</th><th>Source</th></tr>
+        <tr>
+          <td>Claude Code</td>
+          <td>ออกเวอร์ชัน v2.1.337 (4 ธ.ค. 2569) เพิ่มฟีเจอร์ "Run in background" สำหรับรัน skill บน Desktop, cloud และ Remote Control session, คำสั่ง <code>/plugin install &lt;git address&gt;</code> ใน terminal (รองรับที่อยู่แบบ <code>git@</code>, <code>https://</code> หรือ <code>owner/repo</code>), เปลี่ยนคำเตือนหลายรายการให้ขึ้นต้นด้วยสัญลักษณ์ ∷ และทำให้ error ของ auto mode จบด้วย exit code 1 ใน <code>claude -p</code> และการรันผ่าน SDK</td>
+          <td>✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.337</a></td>
+        </tr>
+        <tr>
+          <td>Claude Code</td>
+          <td>v2.1.336 (3 ธ.ค. 2569) เพิ่มการตั้งค่า hooks และ status line ที่บังคับใช้จากองค์กรบน Enterprise Admin Console, คำเตือนจาก <code>claude plugin validate</code> สำหรับ plugin ที่มีไฟล์ <code>bin/</code>, และตัวแปรสภาพแวดล้อม <code>CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS</code> <span class="badge">ต่อเนื่อง</span></td>
+          <td>✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.336</a></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🏢</span>Company News</h2>
+    <h3>OpenAI</h3>
+    <p>ร่วมออกแถลงการณ์กับ Anthropic เมื่อ 5 ธ.ค. 2569 ยืนยันว่าโมเดลที่ยังไม่เปิดตัวของทั้งสองบริษัทพบจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสที่ปกป้องอินเทอร์เน็ตแยกกันคนละบริษัท — ดูรายละเอียดในหมวด Industry ✅📰 <a href="https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/">engadget.com</a></p>
+    <h3>Anthropic</h3>
+    <ul>
+      <li>ร่วมออกแถลงการณ์กับ OpenAI เมื่อ 5 ธ.ค. 2569 เรื่องจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสที่พบในโมเดลที่ยังไม่เปิดตัว — ดูหมวด Industry ✅ <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a></li>
+      <li>เผยแพร่บทความของ Jared Kaplan "Measuring model capabilities for pacing the frontier" เมื่อ 4 ธ.ค. 2569 — ดูหมวด Research ✅ <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research</a></li>
+    </ul>
+    <h3>Google DeepMind</h3>
+    <p class="note">ไม่พบประกาศทางการใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง deepmind.google ไม่ได้ในรอบนี้) Google เป็น Diamond Sponsor ของงาน NeurIPS 2026 ที่เริ่มต้นเมื่อ 6 ธ.ค. 2569 แต่ไม่พบประกาศผลิตภัณฑ์ใหม่เฉพาะจาก Google DeepMind ในกรอบเวลานี้ — ดูหมวด Community</p>
+    <h3>Meta</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง ai.meta.com ไม่ได้ในรอบนี้) และ Meta ไม่ได้อยู่ในรายชื่อผู้ร่วมแถลงการณ์เรื่องจุดอ่อนการเข้ารหัสข้างต้น</p>
+    <h3>Microsoft</h3>
+    <p class="note">ไม่พบประกาศทางการใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ และ Microsoft ไม่ได้อยู่ในรายชื่อผู้ร่วมแถลงการณ์เรื่องจุดอ่อนการเข้ารหัสข้างต้น (ซึ่งมีเพียง Anthropic และ OpenAI)</p>
+    <h3>Amazon</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้</p>
+    <h3>NVIDIA</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง blogs.nvidia.com ไม่ได้ในรอบนี้)</p>
+    <h3>Startup</h3>
+    <p class="note">ไม่พบข่าว startup ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้และผ่านเกณฑ์ Cross Validation ได้ในรอบนี้</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">⚙</span>Technical Updates</h2>
+    <ul>
+      <li><b>API / SDK / Agent:</b> Claude Code v2.1.337 (4 ธ.ค. 2569) เพิ่มฟีเจอร์ "Run in background" สำหรับรัน skill บน Desktop, cloud และ Remote Control session และคำสั่ง <code>/plugin install &lt;git address&gt;</code> — ✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog</a></li>
+      <li><b>MCP:</b> ไม่พบประกาศ spec ใหม่จาก modelcontextprotocol.io ในกรอบ 24 ชม. นี้ (เข้าถึงโดเมนไม่ได้) อย่างไรก็ตาม ChromeDevTools/chrome-devtools-mcp ซึ่งเป็น MCP server เชื่อม Chrome DevTools กับ coding agent ติดเทรนด์บน GitHub วันนี้ — ดูหมวด Open Source 🔥 <a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">github.com/ChromeDevTools/chrome-devtools-mcp</a></li>
+      <li><b>Framework:</b> ไม่พบข้อมูลใหม่ที่ยืนยันได้ในรอบ 24 ชม. นี้</li>
+      <li><b>Infrastructure:</b> ไม่พบข้อมูลใหม่ที่ยืนยันได้ในรอบ 24 ชม. นี้</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📈</span>Industry</h2>
+    <h3>Regulation / Security</h3>
+    <p>Anthropic และ OpenAI ออกแถลงการณ์ร่วมเมื่อ 5 ธ.ค. 2569 ยืนยันว่าทีมวิจัยของทั้งสองบริษัทพบจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสบางส่วนที่ปกป้องอินเทอร์เน็ตแยกกันคนละบริษัท ระหว่างการทดสอบโมเดลที่ยังไม่เปิดตัว ("unreleased models") แถลงการณ์ระบุว่า "จุดอ่อนนี้อยู่ในคณิตศาสตร์พื้นฐานและมีอยู่มาตลอด" และไม่กระทบมาตรฐาน post-quantum cryptography ของ NIST (ซึ่งอิงหลักการทางคณิตศาสตร์ที่แตกต่างออกไปและไม่มีจุดอ่อนเดียวกันนี้) และยังไม่เป็นภัยคุกคามเร่งด่วนต่อระบบที่ใช้งานอยู่ในปัจจุบัน ทั้งสองบริษัทรายงานการค้นพบนี้ต่อรัฐบาลสหรัฐฯ ทันทีและทำงานร่วมกันมาตั้งแต่นั้นเรื่องว่าควรเปิดเผยอะไรและเมื่อใด โดยรัฐบาลสหรัฐฯ (ผ่านแถลงการณ์ของ NSA เมื่อ 2 ธ.ค. 2569) อ้างถึงการค้นพบนี้ไว้แล้วก่อนหน้า ทั้งสองบริษัทประกาศเลื่อนกำหนด migration ระบบของตนเองไปใช้ post-quantum cryptography จากเดิมที่วางไว้อีกหลายปีให้เร็วขึ้นเป็นช่วงครึ่งแรกของปี 2027 โดยระบบที่สำคัญจะเสร็จเร็วกว่านั้น พร้อมทั้งทดสอบความสามารถด้านการเข้ารหัสของโมเดลก่อนเปิดตัวทุกครั้ง จำกัดการเข้าถึงผลการค้นพบ เพิ่มมาตรการความปลอดภัยรอบโมเดลที่มีความสามารถสูงสุด และเพิ่มการป้องกันไม่ให้โมเดลเชิงพาณิชย์และภายในถูกใช้ช่วยพัฒนาการโจมตีรูปแบบใหม่ต่อระบบเข้ารหัสที่ใช้งานแพร่หลาย ทั้งสองบริษัทไม่เปิดเผยชื่ออัลกอริทึมที่ได้รับผลกระทบ วิธีการค้นพบ หรือไทม์ไลน์ที่แน่ชัด ทำให้สื่อบางแห่ง (เช่น Gizmodo) ระบุว่าแถลงการณ์ยัง "คลุมเครือ" และเกิดการคาดเดาในวงกว้างว่าอาจเกี่ยวข้องกับ elliptic curve cryptography, RSA หรือ Diffie-Hellman โดยยังไม่มีการยืนยัน เรื่องนี้แยกจากงานวิจัย lattice cryptography เชิงทฤษฎีของ Anthropic ที่เผยแพร่ก่อนหน้า (30 พ.ย. 2569) ซึ่งเป็นที่มาของแถลงการณ์ร่วม post-quantum cryptography ของ 8 บริษัทเทคโนโลยีเมื่อ 2 ธ.ค. 2569 โดยแถลงการณ์ล่าสุดนี้ระบุชัดว่าไม่เกี่ยวข้องกัน ✅📰 <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a> · <a href="https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/">engadget.com</a> · <a href="https://techxplore.com/news/2026-12-ai-anthropic-openai-weaknesses-ways.html">techxplore.com</a> · <a href="https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/">helpnetsecurity.com</a> · <a href="https://www.usnews.com/news/business/articles/2026-12-05/ai-models-from-anthropic-and-openai-found-weaknesses-in-some-of-the-ways-data-is-protected-online">usnews.com</a></p>
+    <h3>Investment / Acquisition</h3>
+    <p class="note">ไม่พบข่าว Investment หรือ Acquisition ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้และผ่านเกณฑ์ Cross Validation ได้ในรอบนี้</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🧪</span>Benchmark</h2>
+    <p class="note">หมวดนี้งดแสดงผลในรอบนี้ เนื่องจากไม่สามารถเข้าถึงหน้า leaderboard ทางการ (เช่น LMArena) ได้โดยตรง และผลการค้นหาด้วย WebSearch ไม่พบข้อมูล benchmark ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ครบตามเกณฑ์ (Benchmark, Model, Score, Source) จึงไม่นำมาแสดงตามกฎ "หากข้อมูลไม่ครบ ให้ไม่นำมาแสดง"</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🌍</span>Community</h2>
+    <h3>Trending</h3>
+    <p>GitHub Trending วันนี้ (ดูตารางในหมวด Open Source) เป็นชุดรายชื่อใหม่ทั้งหมด สะท้อนแนวโน้มชุมชนที่ขยับไปทาง local/edge inference engine สำหรับรันโมเดลขนาดใหญ่บนฮาร์ดแวร์ทั่วไป (Strata, magnitude, omlx, basalt, unsloth) ควบคู่กับเครื่องมือ agent-native และ MCP server ใหม่ๆ (icm-architect, archify, chrome-devtools-mcp, OpenCLI) 🔥 <a href="https://github.com/trending?since=daily">github.com/trending</a></p>
+    <h3>Tutorials</h3>
+    <p class="note">ไม่พบ tutorial ใหม่ที่ยืนยันแหล่งที่มาได้ในรอบนี้</p>
+    <h3>Events</h3>
+    <p>NeurIPS 2026 เริ่มต้นแล้วที่ ICC Sydney เมื่อ 6 ธ.ค. 2569 (จัดต่อเนื่องถึง 12 ธ.ค.) โดยมี Google เป็น Diamond Sponsor และมีงาน satellite ที่แอตแลนตาและปารีสระหว่าง 9–13 ธ.ค. 2569 รวมถึง invited talk จากนักวิจัยด้าน AI safety และ AI in Africa เช่น Sasha Luccioni และ Pelonomi Moiloa (Lelapa AI) ✅ <a href="https://neurips.cc/">neurips.cc</a> · <a href="https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/">blog.neurips.cc</a></p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">💡</span>Use Cases</h2>
+    <div class="usecase">
+      <h4>1. กรอบ ECI/AECI หลายตัวชี้วัดของ Jared Kaplan — กำกับจังหวะการพัฒนาความสามารถ AI</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>ห้องแล็บ AI ต้องการวิธีวัดและจำกัดการเติบโตของความสามารถโมเดลที่เชื่อถือได้ แต่การใช้ pretraining loss เพียงตัวเดียวตามที่ OpenAI เสนอ มีช่องโหว่ เพราะไม่สะท้อนความสามารถที่เพิ่มจากขั้น reinforcement learning และถูก "เล่นเกม" ได้ง่าย</dd>
+        <dt>วิธีใช้</dt><dd>รวมตัวชี้วัดหลายตัวเข้าด้วยกัน ได้แก่ ความสามารถหลัง post-training ผ่าน ECI/AECI, การประเมินว่าโมเดลหลบเลี่ยง evaluator ได้หรือไม่ และระดับที่ AI ช่วยเร่งงานวิจัย AI เอง แทนการพึ่งพา loss เพียงอย่างเดียว</dd>
+        <dt>ประโยชน์</dt><dd>ลดความเสี่ยงจากการตั้งเป้าที่วัดผลผิดพลาด (Goodharting) และช่วยให้ห้องแล็บต่างๆ มีฐานร่วมกันในการประสานมาตรการกำกับความเร่งของ AI ระหว่างบริษัท</dd>
+      </dl>
+    </div>
+    <div class="usecase">
+      <h4>2. "Run in background" ใน Claude Code v2.1.337 — รัน skill ที่ใช้เวลานานโดยไม่บล็อกงานอื่น</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>การรัน skill ที่ใช้เวลานานบน Claude Code เดิมต้องรอให้เสร็จก่อนจึงทำงานอื่นต่อได้ ขัดขวาง workflow โดยเฉพาะเมื่อใช้งานผ่าน Desktop, cloud หรือ Remote Control session</dd>
+        <dt>วิธีใช้</dt><dd>เปิดใช้ฟีเจอร์ "Run in background" เพื่อให้ skill รันต่อในพื้นหลังขณะที่ผู้ใช้ทำงานอื่นหรือสั่งงาน Claude Code ต่อได้ทันที</dd>
+        <dt>ประโยชน์</dt><dd>เพิ่มประสิทธิภาพการทำงานหลายอย่างพร้อมกันสำหรับนักพัฒนาที่ใช้ agent-based workflow ลดเวลารอคอยโดยไม่จำเป็น</dd>
+      </dl>
+    </div>
+    <div class="usecase">
+      <h4>3. ChromeDevTools/chrome-devtools-mcp — เชื่อม coding agent กับเครื่องมือ debug จริงของเบราว์เซอร์</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>Coding agent ที่ต้องแก้บั๊กเว็บแอป (เช่น ปัญหา network, performance, console error) ไม่มีทางมาตรฐานในการเข้าถึงเครื่องมือ debug ของเบราว์เซอร์โดยตรง</dd>
+        <dt>วิธีใช้</dt><dd>ติดตั้ง MCP server นี้เพื่อให้ agent เรียกใช้ฟังก์ชันของ Chrome DevTools ได้ผ่าน Model Context Protocol</dd>
+        <dt>ประโยชน์</dt><dd>ลดช่องว่างระหว่าง AI coding agent กับเครื่องมือ debug จริงของเบราว์เซอร์ ช่วยวินิจฉัยและแก้บั๊ก frontend ได้แม่นยำขึ้นโดยไม่ต้องสลับไปใช้เบราว์เซอร์เอง</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span>Quick Stats</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="num">0</div><div class="lbl">Models Released</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Research Papers/Essays</div></div>
+      <div class="stat"><div class="num">12</div><div class="lbl">GitHub Projects (Trending)</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Company Updates (Anthropic, OpenAI)</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">API/SDK Updates (Claude Code v2.1.337)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔍</span>Watch List</h2>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>จุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสอินเทอร์เน็ตที่ Anthropic และ OpenAI พบในโมเดลที่ยังไม่เปิดตัว ประกาศร่วม 5 ธ.ค. 2569</dd>
+        <dt>เหตุผล</dt><dd>ทั้งสองบริษัทไม่เปิดเผยชื่ออัลกอริทึมหรือวิธีการที่กระทบ ทำให้มีการคาดเดาในสื่อ (เช่น ECC, RSA, Diffie-Hellman) ควรติดตามว่าจะมีการเปิดเผยเพิ่มเติม มีผลกระทบที่ชัดเจนขึ้น หรือมีความคืบหน้าของการเลื่อน migration เป็นครึ่งแรกปี 2027 หรือไม่</dd>
+        <dt>Source</dt><dd>✅📰 <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a> · <a href="https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/">engadget.com</a></dd>
+      </dl>
+    </div>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>ข้อเสนอ "pacing frontier AI development" ของ Jakub Pachocki (OpenAI) และการตอบโต้ด้วยกรอบตัวชี้วัดหลายตัวของ Jared Kaplan (Anthropic)</dd>
+        <dt>เหตุผล</dt><dd>หากห้องแล็บใหญ่เริ่มแบ่งปันข้อมูล pretraining loss และตัวชี้วัดความสามารถร่วมกันอย่างสม่ำเสมอ อาจนำไปสู่มาตรฐานอุตสาหกรรมใหม่ด้านการกำกับความเร่งของ AI ควรติดตามว่า OpenAI จะตอบกลับข้อเสนอของ Kaplan อย่างไร</dd>
+        <dt>Source</dt><dd>✅ <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research</a></dd>
+      </dl>
+    </div>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>คดีความระหว่าง Apple กับ OpenAI เรื่อง trade secret (ฟ้องครั้งแรก 10 ก.ค. 2569) ยังดำเนินอยู่ ล่าสุดที่ยืนยันแหล่งต้นทางได้คือการที่ OpenAI ตอบคำขอ preliminary injunction ของ Apple เมื่อประมาณ 1 ก.ย. 2569</dd>
+        <dt>เหตุผล</dt><dd>คดีนี้อาจกระทบความสัมพันธ์ทางธุรกิจระหว่าง Apple และ OpenAI รวมถึงทิศทางการพัฒนาฟีเจอร์ AI บนอุปกรณ์ Apple ในระยะต่อไป ควรติดตามความคืบหน้าอย่างใกล้ชิด</dd>
+        <dt>Source</dt><dd>📰 <a href="https://www.axios.com/2026/09/01/apple-openai-lawsuit-ai-gpt-devices">axios.com — Apple, OpenAI legal fight keeps escalating</a> (1 ก.ย. 2569) <span class="badge">ต่อเนื่อง</span></dd>
+      </dl>
+    </div>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>ข้อจำกัดการเข้าถึงโดเมนเครือข่าย (network egress/DNS) ของสภาพแวดล้อมที่ใช้จัดทำรายงานนี้ ยังคงมีอยู่สำหรับหลายโดเมน (openai.com, huggingface.co, deepmind.google, ai.meta.com, blogs.nvidia.com และอื่นๆ) ต่อเนื่องมากว่า 3 เดือนแล้ว</dd>
+        <dt>เหตุผล</dt><dd>ขัดขวางการยืนยันข่าวจากแหล่งทางการโดยตรงของหลายบริษัท ทำให้ต้องพึ่ง WebSearch แบบ site-specific เป็นหลักสำหรับหมวดเหล่านั้น ควรได้รับการตรวจสอบโดยเร็ว</dd>
+        <dt>Source</dt><dd>บันทึกในหมายเหตุข้อจำกัดของรายงานฉบับนี้และฉบับก่อนหน้า</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📖</span>Sources</h2>
+    <div class="src-cols">
+      <div>
+        <h4>Official</h4>
+        <ul>
+          <li><a href="https://www.anthropic.com/news">anthropic.com/news</a></li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com — Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></li>
+          <li><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research — Measuring model capabilities for pacing the frontier</a></li>
+          <li><a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog (v2.1.337 / v2.1.336)</a></li>
+          <li><a href="https://neurips.cc/">neurips.cc</a></li>
+          <li><a href="https://blog.neurips.cc/2026/10/25/neurips-2026-invited-speaker-topics/">blog.neurips.cc — NeurIPS 2026 Invited Speaker Topics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Research</h4>
+        <ul>
+          <li><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research — Measuring model capabilities for pacing the frontier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media</h4>
+        <ul>
+          <li><a href="https://www.engadget.com/2337128/openai-and-anthropic-confirm-their-models-found-weaknesses-in-the-internets-encryption/">engadget.com — OpenAI and Anthropic confirm their models found weaknesses in the internet's encryption</a></li>
+          <li><a href="https://techxplore.com/news/2026-12-ai-anthropic-openai-weaknesses-ways.html">techxplore.com — AI models from Anthropic and OpenAI found weaknesses</a></li>
+          <li><a href="https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/">helpnetsecurity.com — AI models found flaws in internet cryptography</a></li>
+          <li><a href="https://www.usnews.com/news/business/articles/2026-12-05/ai-models-from-anthropic-and-openai-found-weaknesses-in-some-of-the-ways-data-is-protected-online">usnews.com</a></li>
+          <li><a href="https://www.notebookcheck.net/OpenAI-and-Anthropic-confirm-AI-found-flaws-in-internet-encryption.1469898.0.html">notebookcheck.net</a></li>
+          <li><a href="https://www.axios.com/2026/09/01/apple-openai-lawsuit-ai-gpt-devices">axios.com — Apple, OpenAI legal fight keeps escalating</a> (อ้างอิง Watch List)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community (Trend Only)</h4>
+        <ul>
+          <li><a href="https://github.com/trending?since=daily">GitHub Trending</a></li>
+          <li><a href="https://github.com/Niko1221/Strata">github.com/Niko1221/Strata</a></li>
+          <li><a href="https://github.com/thesysdev/openui">github.com/thesysdev/openui</a></li>
+          <li><a href="https://github.com/RinDig/icm-architect">github.com/RinDig/icm-architect</a></li>
+          <li><a href="https://github.com/magnitudedev/magnitude">github.com/magnitudedev/magnitude</a></li>
+          <li><a href="https://github.com/BitterSecurity/Decepticon">github.com/BitterSecurity/Decepticon</a></li>
+          <li><a href="https://github.com/tt-a1i/archify">github.com/tt-a1i/archify</a></li>
+          <li><a href="https://github.com/Infisical/infisical">github.com/Infisical/infisical</a></li>
+          <li><a href="https://github.com/unslothai/unsloth">github.com/unslothai/unsloth</a></li>
+          <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">github.com/ChromeDevTools/chrome-devtools-mcp</a></li>
+          <li><a href="https://github.com/jundot/omlx">github.com/jundot/omlx</a></li>
+          <li><a href="https://github.com/jesdga95/basalt">github.com/jesdga95/basalt</a></li>
+          <li><a href="https://github.com/jackwener/OpenCLI">github.com/jackwener/OpenCLI</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2><span class="emoji">🏷️</span>Labels</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Label</th><th>Meaning</th></tr>
+        <tr><td>✅</td><td>Official</td></tr>
+        <tr><td>📰</td><td>Trusted Media</td></tr>
+        <tr><td>🔥</td><td>Community Trend</td></tr>
+        <tr><td>⚠️</td><td>Rumor</td></tr>
+        <tr><td>❓</td><td>Unverified</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>NATTHASATH-NEWS · Daily AI &amp; Technology Report · สร้างโดยอัตโนมัติจากแหล่งข้อมูลที่ตรวจสอบได้ ณ วันที่ 7 ธ.ค. 2569 (ICT)</p>
+    <p><a href="https://natthasath.github.io/natthasath-news/ai/index.html">← กลับไปหน้ารวม Daily AI News</a></p>
+  </footer>
+</div>
+</body>
+</html>
