@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily AI &amp; Technology Report - 2026-12-08</title>
+<meta name="description" content="สรุปข่าว AI และเทคโนโลยีรายวัน 8 ธันวาคม 2569">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-wash:rgba(15,122,115,0.10);
+  --warn:#9A5B12; --warn-wash:rgba(154,91,18,0.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+    --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+    --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+    --accent:#3FBDAF; --accent-wash:rgba(63,189,175,0.14);
+    --warn:#E0A85C; --warn-wash:rgba(224,168,92,0.12);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171B; --surface:#1B1F24; --surface-2:#20252B;
+  --ink:#E7E6E0; --ink-soft:#ABB0AC; --ink-faint:#7B807D;
+  --line:rgba(231,230,224,0.14); --line-strong:rgba(231,230,224,0.26);
+  --accent:#3FBDAF; --accent-wash:rgba(63,189,175,0.14);
+  --warn:#E0A85C; --warn-wash:rgba(224,168,92,0.12);
+}
+:root[data-theme="light"]{
+  --bg:#ECEEEC; --surface:#F6F7F5; --surface-2:#E4E7E3;
+  --ink:#1B2027; --ink-soft:#565D63; --ink-faint:#868C8F;
+  --line:rgba(27,32,39,0.14); --line-strong:rgba(27,32,39,0.28);
+  --accent:#0F7A73; --accent-wash:rgba(15,122,115,0.10);
+  --warn:#9A5B12; --warn-wash:rgba(154,91,18,0.10);
+}
+
+*{ box-sizing:border-box; }
+html{ background:var(--bg); }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans Thai","Noto Sans Thai",sans-serif; font-size:16px; line-height:1.75; }
+.page{ max-width:960px; margin:0 auto; padding:0 20px 96px; }
+a{ color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px; word-break:break-word; }
+a:hover{ text-decoration-thickness:2px; }
+
+.topstrip{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:14px 0; border-bottom:1px solid var(--line); font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint); }
+.masthead{ padding:36px 0 26px; border-bottom:1px solid var(--line-strong); }
+.kicker{ font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:15px; color:var(--accent); margin:0 0 14px; }
+.kicker::before{ content:"◆ "; font-size:11px; }
+h1{ font-size:clamp(24px,5vw,34px); line-height:1.25; font-weight:800; margin:0 0 14px; }
+.meta-row{ display:flex; gap:20px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink-soft); }
+
+.callout{ margin:26px 0; padding:16px 18px; border:1px solid var(--line-strong); border-left:4px solid var(--warn); background:var(--warn-wash); border-radius:4px; font-size:14.5px; color:var(--ink-soft); }
+.callout b{ color:var(--ink); }
+
+section{ margin:44px 0; }
+h2{ font-size:22px; font-weight:800; margin:0 0 6px; padding-bottom:10px; border-bottom:2px solid var(--line-strong); }
+h2 .emoji{ margin-right:6px; }
+h3{ font-size:16.5px; font-weight:700; margin:22px 0 10px; color:var(--accent); }
+h4{ font-size:14px; font-weight:700; margin:16px 0 8px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; }
+p{ margin:10px 0; }
+ul,ol{ padding-left:22px; }
+li{ margin:6px 0; }
+
+.table-wrap{ overflow-x:auto; margin:14px 0 20px; border:1px solid var(--line); border-radius:6px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; font-size:14px; background:var(--surface); }
+th,td{ padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th{ background:var(--surface-2); font-family:"JetBrains Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft); white-space:nowrap; }
+tr:last-child td{ border-bottom:none; }
+
+.note{ font-size:13.5px; color:var(--ink-faint); margin:10px 0; padding:10px 14px; background:var(--surface); border:1px dashed var(--line-strong); border-radius:4px; }
+.badge{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 6px; border-radius:3px; background:var(--accent-wash); color:var(--accent); font-weight:600; }
+.badge-warn{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px; padding:2px 6px; border-radius:3px; background:var(--warn-wash); color:var(--warn); font-weight:600; }
+
+.usecase{ border:1px solid var(--line); border-radius:6px; padding:16px 18px; margin:14px 0; background:var(--surface); }
+.usecase h4{ margin:0 0 8px; color:var(--ink); text-transform:none; letter-spacing:0; font-size:15.5px; }
+.usecase dl{ margin:0; }
+.usecase dt{ font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--ink-faint); margin-top:8px; }
+.usecase dd{ margin:2px 0 0; }
+
+.stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+.stat{ border:1px solid var(--line); border-radius:6px; padding:14px; background:var(--surface); text-align:center; }
+.stat .num{ font-family:"JetBrains Mono",monospace; font-size:26px; font-weight:700; color:var(--accent); }
+.stat .lbl{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+
+.src-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; }
+.src-cols h4{ margin-top:0; }
+.src-cols ul{ padding-left:18px; font-size:13.5px; }
+
+.watch{ border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin:12px 0; background:var(--surface); }
+.watch dt{ font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; color:var(--ink-faint); margin-top:6px; }
+.watch dd{ margin:2px 0 0; }
+
+footer{ margin-top:50px; padding-top:22px; border-top:1px solid var(--line-strong); font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-faint); line-height:1.6; }
+footer a{ color:var(--ink-faint); }
+hr{ border:none; border-top:1px solid var(--line); margin:30px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topstrip">
+    <span>● NATTHASATH NEWS</span>
+    <span><a href="https://natthasath.github.io/natthasath-news/ai/index.html">← Back to Category</a></span>
+  </div>
+
+  <header class="masthead">
+    <p class="kicker">Daily Digest</p>
+    <h1>🤖 Daily AI &amp; Technology Report — 2026-12-08</h1>
+    <div class="meta-row">
+      <span><b>Timezone:</b> ICT (GMT+7)</span>
+      <span><b>Window:</b> 24 ชั่วโมงล่าสุด</span>
+      <span><b>Domain:</b> AI &amp; Technology</span>
+      <span><b>Generated:</b> 8 ธ.ค. 2569 (ICT)</span>
+    </div>
+  </header>
+
+  <div class="callout">
+    <b>⚠️ หมายเหตุข้อจำกัดของข้อมูลที่สำคัญ:</b> ตามขั้นตอน Network Access Resilience ได้ลองเข้าถึงโดยตรงซ้ำในรอบนี้: <code>anthropic.com</code>, <code>code.claude.com</code>, <code>github.com</code> (รวม GitHub Trending) เข้าถึงได้ตามปกติ แต่ <code>openai.com</code>, <code>huggingface.co</code>, <code>arxiv.org</code>, <code>news.ycombinator.com</code>, <code>lmmarketcap.com</code> ยังล้มเหลวด้วย DNS resolution error (ENOTFOUND) แม้ลองใหม่แล้ว จึงใช้ WebSearch แบบ site-specific เป็นทางเลือกตามขั้นตอนที่ 2 ซึ่งช่วยยืนยันบริบทได้บางส่วนแต่ไม่พบข่าวใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ครบตามเกณฑ์ Validation Rules สำหรับหลายหมวด (เช่น Research, Benchmark, AI Models) จึงงดแสดงรายการเหล่านั้นในรอบนี้ตามกฎ "หากข้อมูลไม่ครบ ให้ไม่นำมาแสดง" <b>UNCERTAIN:</b> โดเมน openai.com, huggingface.co, arxiv.org, deepmind.google, ai.meta.com, blogs.nvidia.com, github.blog, modelcontextprotocol.io, news.ycombinator.com, www.reddit.com เข้าถึงไม่ได้โดยตรงต่อเนื่องมาหลายรอบติดต่อกัน (มากกว่า 3 เดือน) ควรตรวจสอบการตั้งค่า network egress/DNS ของสภาพแวดล้อมนี้โดยเร็ว
+  </div>
+
+  <section>
+    <h2><span class="emoji">📌</span>Executive Summary</h2>
+    <p>Claude Code ออกเวอร์ชัน v2.1.339 เมื่อ 7 ธ.ค. 2569 เพิ่ม Claude Haiku 5.5 ใน <code>/model</code> บน Bedrock, Vertex และ Foundry พร้อมรองรับ Remote Control, <code>/background</code> และ <code>/fork</code> ใน Code Mode และมี breaking change สำหรับ self-hosted runner เรื่องการอ่าน config ที่ mount จาก Kubernetes ConfigMaps/Secrets GitHub Trending วันนี้ยังคงเน้นเครื่องมือ agent-native และ local inference engine ต่อเนื่องจากเมื่อวาน โดยมีผู้เล่นรายใหม่ติดเทรนด์คือ ruvnet/ruflo (agent harness สำหรับ multi-agent swarm) และ rohitg00/ai-engineering-from-scratch (แหล่งเรียนรู้ AI engineering) ไม่พบโมเดลใหม่ งานวิจัยใหม่ที่ครบเกณฑ์ ข่าวบริษัทใหญ่รายอื่น (OpenAI, Google DeepMind, Meta, Microsoft, NVIDIA) หรือ benchmark ใหม่ที่ยืนยันแหล่งที่มาได้ครบในกรอบ 24 ชม. นี้ ประเด็นจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสที่ Anthropic และ OpenAI ประกาศร่วมเมื่อ 5 ธ.ค. 2569 ยังอยู่ระหว่างติดตามโดยไม่มีความคืบหน้าใหม่ในรอบนี้ <span class="badge">ต่อเนื่อง</span> ข้อจำกัดเครือข่ายยังปิดกั้นการเข้าถึง openai.com, huggingface.co และ arxiv.org โดยตรงต่อเนื่อง ทำให้ต้องพึ่ง WebSearch และแหล่งรองเป็นหลักสำหรับหมวดเหล่านั้น</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🚀</span>AI Models</h2>
+    <p class="note">ไม่พบโมเดลใหม่ที่เปิดตัว (released) และยืนยันวันที่เผยแพร่อยู่ในกรอบ 24 ชม. นี้ได้ anthropic.com/news แสดงหัวข้อวันที่ 8 ธ.ค. 2569 แต่ยังไม่มีบทความเผยแพร่ใต้หัวข้อนั้น (รายการล่าสุดที่มีเนื้อหาคือแถลงการณ์ร่วม 5 ธ.ค. 2569 ในหมวด Industry) เข้าถึง openai.com และ deepmind.google ไม่ได้ในรอบนี้ จึงไม่สามารถยืนยันข่าวโมเดลใหม่จากทั้งสองบริษัทได้โดยตรง</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📚</span>Research</h2>
+    <p class="note">หมวดนี้งดแสดงผลในรอบนี้ เนื่องจากเข้าถึง arxiv.org และ huggingface.co/papers โดยตรงไม่ได้ (DNS resolution error) และผลการค้นหาด้วย WebSearch ผ่านแหล่งรอง (เช่น lmmarketcap.com ซึ่งก็เข้าถึงไม่ได้เช่นกัน) ไม่พบข้อมูลที่ยืนยัน Title, Authors และ arXiv ID/DOI ได้ครบตามเกณฑ์ Validation Rules สำหรับงานวิจัยที่เผยแพร่ในกรอบ 24 ชม. นี้โดยเฉพาะ จึงไม่นำมาแสดงตามกฎ "หากข้อมูลไม่ครบ ให้ไม่นำมาแสดง"</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">⭐</span>Open Source</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Project</th><th>Stars</th><th>Language</th><th>Description</th><th>Source</th></tr>
+        <tr>
+          <td><a href="https://github.com/ruvnet/ruflo">ruvnet/ruflo</a></td>
+          <td>83,333 (+222 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>Agent harness สำหรับ multi-agent swarm, autonomous workflow และ conversational AI พร้อม memory และ integration กับ Claude Code/Codex (ติดเทรนด์ใหม่วันนี้)</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/rohitg00/ai-engineering-from-scratch">rohitg00/ai-engineering-from-scratch</a></td>
+          <td>82,328 (+219 วันนี้)</td>
+          <td>Python</td>
+          <td>แหล่งเรียนรู้ AI engineering ผ่านการเรียน สร้าง และ ship โปรเจกต์จริง (ติดเทรนด์ใหม่วันนี้)</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></td>
+          <td>62,169 (+400 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>เชื่อม Chrome DevTools เข้ากับ coding agent ผ่าน MCP server</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/RinDig/icm-architect">RinDig/icm-architect</a></td>
+          <td>9,898 (+1,704 วันนี้)</td>
+          <td>Python</td>
+          <td>Agent skill ที่แปลงกระบวนการหรือปัญหาให้เป็น ICM workspace หรือจัดโครงสร้างโฟลเดอร์เดิมใหม่</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/thesysdev/openui">thesysdev/openui</a></td>
+          <td>21,410 (+1,182 วันนี้)</td>
+          <td>TypeScript</td>
+          <td>มาตรฐานเปิดสำหรับ generative UI</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a></td>
+          <td>12,887 (+1,416 วันนี้)</td>
+          <td>Rust</td>
+          <td>Inference engine ที่กระจายโมเดลข้าม GPU, RAM และ SSD ให้รันบน Mac/PC ทั่วไปได้</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></td>
+          <td>9,111 (+713 วันนี้)</td>
+          <td>Python</td>
+          <td>Autonomous hacking agent สำหรับงาน red team</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a></td>
+          <td>82,482 (+464 วันนี้)</td>
+          <td>Python</td>
+          <td>UI แบบ local สำหรับรันและเทรน LLM และโมเดล diffusion</td>
+          <td>🔥 <a href="https://github.com/trending?since=daily">GitHub Trending</a> <span class="badge">ต่อเนื่อง</span></td>
+        </tr>
+      </table>
+    </div>
+    <p class="note">รายการข้างต้นคัดเฉพาะโปรเจกต์ที่เกี่ยวข้องกับ AI จาก GitHub Trending วันนี้ (หน้า trending จริงมีโปรเจกต์ทั่วไปอื่นๆ ปนอยู่ด้วย เช่น helm, prettier, elasticsearch, node.js ซึ่งไม่เข้าเกณฑ์โดเมน AI จึงไม่นำมาแสดง) ruvnet/ruflo และ rohitg00/ai-engineering-from-scratch เป็นรายชื่อใหม่ที่ไม่ปรากฏในรอบวันที่ 7 ธ.ค. 2569 ส่วนที่เหลือยังติดเทรนด์ต่อเนื่องจากเมื่อวาน สะท้อนแนวโน้มที่ยังคงอยู่ที่เครื่องมือ agent-native, local/edge inference และแหล่งเรียนรู้ AI engineering</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🛠</span>Tools &amp; Apps</h2>
+    <h3>New Releases</h3>
+    <p class="note">ไม่พบ Tool/App ใหม่ที่เปิดตัวครั้งแรกในกรอบ 24 ชม. นี้ได้</p>
+    <h3>Updates</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tool</th><th>Update</th><th>Source</th></tr>
+        <tr>
+          <td>Claude Code</td>
+          <td>ออกเวอร์ชัน v2.1.339 (7 ธ.ค. 2569) เพิ่ม Claude Haiku 5.5 ใน <code>/model</code> บน Bedrock, Vertex และ Foundry, คำเตือนก่อนที่การสนทนาจะดำเนินต่อบนบัญชีหรือองค์กรอื่น, รองรับ Remote Control, <code>/background</code> และ <code>/fork</code> ใน Code Mode, เปลี่ยนให้ binary ถูก compile ล่วงหน้า (จึงไม่สนใจ <code>BUN_INSPECT</code> และ <code>BUN_OPTIONS</code> ส่วนใหญ่), Remote Control จะถามในเทอร์มินัลก่อนเปิดใช้งานเป็นค่าเริ่มต้น และมี breaking change สำหรับ self-hosted runner: <code>--trust-workspace false</code> เปลี่ยนพฤติกรรม และ config ที่ mount จาก Kubernetes ConfigMaps/Secrets จะถูกอ่านต่างจากเดิม</td>
+          <td>✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.339</a></td>
+        </tr>
+        <tr>
+          <td>Claude Code</td>
+          <td>v2.1.337 (4 ธ.ค. 2569) เพิ่มฟีเจอร์ "Run in background" สำหรับรัน skill และคำสั่ง <code>/plugin install &lt;git address&gt;</code> <span class="badge">ต่อเนื่อง</span></td>
+          <td>✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.337</a></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🏢</span>Company News</h2>
+    <h3>OpenAI</h3>
+    <p class="note">ไม่พบประกาศทางการใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง openai.com ไม่ได้ในรอบนี้)</p>
+    <h3>Anthropic</h3>
+    <p class="note">anthropic.com/news แสดงหัวข้อวันที่ 8 ธ.ค. 2569 แต่ยังไม่มีบทความเผยแพร่ใต้หัวข้อนั้นในขณะตรวจสอบ รายการล่าสุดที่มีเนื้อหาคือแถลงการณ์ร่วมกับ OpenAI เรื่องจุดอ่อนการเข้ารหัสเมื่อ 5 ธ.ค. 2569 — ดูหมวด Industry <span class="badge">ต่อเนื่อง</span> ✅ <a href="https://www.anthropic.com/news">anthropic.com/news</a></p>
+    <h3>Google DeepMind</h3>
+    <p class="note">ไม่พบประกาศทางการใหม่ที่ยืนยันวันที่ชัดเจนอยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง deepmind.google ไม่ได้โดยตรงในรอบนี้ ใช้ WebSearch แทน พบเพียงโพสต์ที่ระบุเดือน "December 2026" โดยไม่ระบุวันที่ชัดเจน จึงไม่นำมาแสดงตามเกณฑ์)</p>
+    <h3>Meta</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้</p>
+    <h3>Microsoft</h3>
+    <p class="note">ไม่พบประกาศทางการใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้</p>
+    <h3>Amazon</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้</p>
+    <h3>NVIDIA</h3>
+    <p class="note">ไม่พบประกาศใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ (เข้าถึง blogs.nvidia.com ไม่ได้ในรอบนี้)</p>
+    <h3>Startup</h3>
+    <p class="note">ไม่พบข่าว startup ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ รอบระดมทุนขนาดใหญ่ที่พบจาก WebSearch (เช่น Cognition, Baseten) มีวันที่อยู่ในช่วง 1–4 ธ.ค. 2569 ซึ่งเกินกรอบเวลา 24 ชม. และไม่ใช่ข่าวต่อเนื่องที่เคยรายงาน จึงไม่นำมาแสดงตามเกณฑ์ Time Window</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">⚙</span>Technical Updates</h2>
+    <ul>
+      <li><b>API / SDK / Agent:</b> Claude Code v2.1.339 (7 ธ.ค. 2569) เพิ่ม Claude Haiku 5.5 ใน <code>/model</code> บน Bedrock/Vertex/Foundry และรองรับ Remote Control, <code>/background</code>, <code>/fork</code> ใน Code Mode — ✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog</a></li>
+      <li><b>MCP:</b> ไม่พบประกาศ spec ใหม่จาก modelcontextprotocol.io ในกรอบ 24 ชม. นี้ (เข้าถึงโดเมนไม่ได้ สเปกล่าสุดที่ทราบคือ 2026-07-28)</li>
+      <li><b>Framework:</b> ไม่พบข้อมูลใหม่ที่ยืนยันได้ในรอบ 24 ชม. นี้</li>
+      <li><b>Infrastructure:</b> Claude Code v2.1.339 มี breaking change สำหรับผู้ใช้ self-hosted runner: <code>--trust-workspace false</code> เปลี่ยนพฤติกรรม และการอ่าน config ที่ mount จาก Kubernetes ConfigMaps/Secrets เปลี่ยนไปจากเดิม ทีมที่ใช้งาน self-hosted runner ควรตรวจสอบก่อนอัปเดต — ✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.339</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📈</span>Industry</h2>
+    <h3>Regulation / Security</h3>
+    <p>ประเด็นจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสอินเทอร์เน็ตที่ Anthropic และ OpenAI ประกาศร่วมเมื่อ 5 ธ.ค. 2569 ว่าพบในโมเดลที่ยังไม่เปิดตัว ยังไม่มีความคืบหน้าหรือการเปิดเผยรายละเอียดเพิ่มเติมใหม่ในรอบ 24 ชม. นี้ ทั้งสองบริษัทยังไม่เปิดเผยชื่ออัลกอริทึมหรือวิธีการที่กระทบ (ดูรายละเอียดเต็มในรายงานฉบับวันที่ 7 ธ.ค. 2569) <span class="badge">ต่อเนื่อง</span> ✅ <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a></p>
+    <h3>Investment / Acquisition</h3>
+    <p class="note">ไม่พบข่าว Investment หรือ Acquisition ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้และผ่านเกณฑ์ Cross Validation ได้ในรอบนี้</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🧪</span>Benchmark</h2>
+    <p class="note">หมวดนี้งดแสดงผลในรอบนี้ เนื่องจากไม่สามารถเข้าถึงหน้า leaderboard ทางการ (เช่น arena.ai/leaderboard) ได้โดยตรง และผลการค้นหาด้วย WebSearch พบเพียงข้อมูลจากแหล่งรวมที่ไม่สามารถยืนยันแหล่งต้นทางได้ครบตามเกณฑ์ (Benchmark, Model, Score, Source) สำหรับผลในกรอบ 24 ชม. นี้ จึงไม่นำมาแสดงตามกฎ "หากข้อมูลไม่ครบ ให้ไม่นำมาแสดง"</p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🌍</span>Community</h2>
+    <h3>Trending</h3>
+    <p>GitHub Trending วันนี้ (ดูตารางในหมวด Open Source) ยังคงเน้นเครื่องมือ agent-native และ local/edge inference engine ต่อเนื่องจากเมื่อวาน โดยมีรายชื่อใหม่เพิ่มคือ ruvnet/ruflo (agent harness สำหรับ multi-agent swarm) และ rohitg00/ai-engineering-from-scratch (แหล่งเรียนรู้ AI engineering) 🔥 <a href="https://github.com/trending?since=daily">github.com/trending</a></p>
+    <h3>Tutorials</h3>
+    <p>rohitg00/ai-engineering-from-scratch เป็นแหล่งเรียนรู้แบบ hands-on สำหรับ AI engineering ผ่านการสร้างและ ship โปรเจกต์จริง ติดเทรนด์บน GitHub วันนี้ด้วยดาวเพิ่มกว่า 200 ดวงในวันเดียว 🔥 <a href="https://github.com/rohitg00/ai-engineering-from-scratch">github.com/rohitg00/ai-engineering-from-scratch</a></p>
+    <h3>Events</h3>
+    <p class="note">ไม่พบประกาศอีเวนต์ใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ NeurIPS 2026 ที่ซิดนีย์ (เริ่ม 6 ธ.ค. 2569) ยังจัดต่อเนื่องถึง 12 ธ.ค. 2569 แต่ไม่มีประกาศทางการใหม่เฉพาะวันนี้ที่ยืนยันได้ <span class="badge">ต่อเนื่อง</span></p>
+  </section>
+
+  <section>
+    <h2><span class="emoji">💡</span>Use Cases</h2>
+    <div class="usecase">
+      <h4>1. Claude Code v2.1.339 — Remote Control, /background และ /fork ใน Code Mode</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>นักพัฒนาที่ใช้ agent-based workflow ผ่าน Claude Code ต้องการสลับไปมาระหว่างการควบคุมจากอุปกรณ์อื่น (Remote Control) การรันงานพื้นหลัง และการแยกสาขางานทดลอง (fork) โดยไม่บล็อกงานหลัก</dd>
+        <dt>วิธีใช้</dt><dd>ใช้คำสั่ง <code>/background</code> และ <code>/fork</code> ร่วมกับ Remote Control ที่รองรับใน Code Mode ของเวอร์ชัน v2.1.339 เพื่อรันและแตกสาขางานได้จากหลายอุปกรณ์</dd>
+        <dt>ประโยชน์</dt><dd>เพิ่มความคล่องตัวในการทำงานหลายอย่างพร้อมกันสำหรับทีมที่ใช้ Claude Code บน Desktop, cloud และอุปกรณ์เคลื่อนที่ร่วมกัน</dd>
+      </dl>
+    </div>
+    <div class="usecase">
+      <h4>2. ruvnet/ruflo — Agent harness สำหรับ multi-agent swarm</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>การประสานงานระหว่าง AI agent หลายตัวให้ทำงานร่วมกันอย่างมีหน่วยความจำและทิศทางร่วมยังเป็นเรื่องซับซ้อน โดยเฉพาะเมื่อต้องเชื่อมกับเครื่องมือ coding agent ที่มีอยู่แล้ว</dd>
+        <dt>วิธีใช้</dt><dd>ใช้ ruflo เป็น harness กลางสำหรับจัดการ autonomous workflow และ conversational AI หลาย agent พร้อม memory และการเชื่อมต่อกับ Claude Code และ Codex</dd>
+        <dt>ประโยชน์</dt><dd>ลดความซับซ้อนในการสร้างระบบ multi-agent จากศูนย์ ช่วยให้ทีมพัฒนาโฟกัสที่ตรรกะงานมากกว่าโครงสร้างพื้นฐานของ agent</dd>
+      </dl>
+    </div>
+    <div class="usecase">
+      <h4>3. rohitg00/ai-engineering-from-scratch — เส้นทางเรียนรู้ AI engineering แบบ build-and-ship</h4>
+      <dl>
+        <dt>ปัญหา</dt><dd>ผู้ที่ต้องการเข้าสู่สาย AI engineering มักหาเส้นทางเรียนรู้ที่เป็นระบบและเน้นการลงมือสร้างโปรเจกต์จริงได้ยาก เนื้อหาส่วนใหญ่กระจัดกระจายตามแหล่งต่างๆ</dd>
+        <dt>วิธีใช้</dt><dd>ศึกษาตามลำดับบทเรียนในโปรเจกต์ที่ออกแบบให้เรียนรู้ผ่านการสร้างและ ship โปรเจกต์ AI จริงทีละขั้น</dd>
+        <dt>ประโยชน์</dt><dd>ช่วยให้ผู้เรียนได้ประสบการณ์ลงมือทำจริงควบคู่ไปกับทฤษฎี ลดช่องว่างระหว่างความรู้เชิงทฤษฎีกับการนำไปใช้งานจริงในสายงาน AI engineering</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📊</span>Quick Stats</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="num">0</div><div class="lbl">Models Released</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">Research Papers</div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl">GitHub Projects (AI, Trending)</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">Company Updates (Anthropic/Claude Code)</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl">API/SDK Updates (Claude Code v2.1.339)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">🔍</span>Watch List</h2>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>จุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสอินเทอร์เน็ตที่ Anthropic และ OpenAI พบในโมเดลที่ยังไม่เปิดตัว ประกาศร่วม 5 ธ.ค. 2569</dd>
+        <dt>เหตุผล</dt><dd>ทั้งสองบริษัทไม่เปิดเผยชื่ออัลกอริทึมหรือวิธีการที่กระทบ ทำให้มีการคาดเดาในสื่อ ควรติดตามว่าจะมีการเปิดเผยเพิ่มเติม หรือมีความคืบหน้าของการเลื่อน migration เป็นครึ่งแรกปี 2027 หรือไม่ ยังไม่มีความคืบหน้าใหม่ในรอบ 24 ชม. นี้</dd>
+        <dt>Source</dt><dd>✅ <a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com/news</a> <span class="badge">ต่อเนื่อง</span></dd>
+      </dl>
+    </div>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>Breaking change ใน Claude Code v2.1.339 สำหรับผู้ใช้ self-hosted runner: <code>--trust-workspace false</code> เปลี่ยนพฤติกรรม และการอ่าน config จาก Kubernetes ConfigMaps/Secrets เปลี่ยนไปจากเดิม</dd>
+        <dt>เหตุผล</dt><dd>ทีมที่รัน self-hosted runner ของ Claude Code ใน production อาจได้รับผลกระทบหากอัปเดตโดยไม่ตรวจสอบก่อน ควรติดตามเอกสาร migration guide เพิ่มเติมจาก Anthropic</dd>
+        <dt>Source</dt><dd>✅ <a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog v2.1.339</a></dd>
+      </dl>
+    </div>
+    <div class="watch">
+      <dl>
+        <dt>ประเด็น</dt><dd>ข้อจำกัดการเข้าถึงโดเมนเครือข่าย (network egress/DNS) ของสภาพแวดล้อมที่ใช้จัดทำรายงานนี้ ยังคงมีอยู่สำหรับหลายโดเมน (openai.com, huggingface.co, arxiv.org, deepmind.google, ai.meta.com, blogs.nvidia.com และอื่นๆ) ต่อเนื่องมากว่า 3 เดือนแล้ว</dd>
+        <dt>เหตุผล</dt><dd>ขัดขวางการยืนยันข่าวจากแหล่งทางการโดยตรงของหลายบริษัท ทำให้ต้องพึ่ง WebSearch แบบ site-specific เป็นหลักสำหรับหมวดเหล่านั้น และทำให้บางหมวด (เช่น Research, Benchmark) ไม่มีข้อมูลครบเกณฑ์พอจะแสดงผลได้ ควรได้รับการตรวจสอบโดยเร็ว</dd>
+        <dt>Source</dt><dd>บันทึกในหมายเหตุข้อจำกัดของรายงานฉบับนี้และฉบับก่อนหน้า</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="emoji">📖</span>Sources</h2>
+    <div class="src-cols">
+      <div>
+        <h4>Official</h4>
+        <ul>
+          <li><a href="https://www.anthropic.com/news">anthropic.com/news</a></li>
+          <li><a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com — Joint statement from Anthropic and OpenAI on recent advances in cryptography</a></li>
+          <li><a href="https://code.claude.com/docs/en/changelog">code.claude.com — Changelog (v2.1.339 / v2.1.337)</a></li>
+          <li><a href="https://github.com/trending?since=daily">github.com/trending</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Research</h4>
+        <ul>
+          <li class="note" style="list-style:none; margin-left:-18px;">ไม่มีรายการในรอบนี้ (ดูหมายเหตุในหมวด Research)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Media</h4>
+        <ul>
+          <li class="note" style="list-style:none; margin-left:-18px;">ไม่มีรายการใหม่ที่ยืนยันวันที่อยู่ในกรอบ 24 ชม. นี้ได้ในรอบนี้</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community (Trend Only)</h4>
+        <ul>
+          <li><a href="https://github.com/trending?since=daily">GitHub Trending</a></li>
+          <li><a href="https://github.com/ruvnet/ruflo">github.com/ruvnet/ruflo</a></li>
+          <li><a href="https://github.com/rohitg00/ai-engineering-from-scratch">github.com/rohitg00/ai-engineering-from-scratch</a></li>
+          <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">github.com/ChromeDevTools/chrome-devtools-mcp</a></li>
+          <li><a href="https://github.com/RinDig/icm-architect">github.com/RinDig/icm-architect</a></li>
+          <li><a href="https://github.com/thesysdev/openui">github.com/thesysdev/openui</a></li>
+          <li><a href="https://github.com/magnitudedev/magnitude">github.com/magnitudedev/magnitude</a></li>
+          <li><a href="https://github.com/BitterSecurity/Decepticon">github.com/BitterSecurity/Decepticon</a></li>
+          <li><a href="https://github.com/unslothai/unsloth">github.com/unslothai/unsloth</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2><span class="emoji">🏷️</span>Labels</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Label</th><th>Meaning</th></tr>
+        <tr><td>✅</td><td>Official</td></tr>
+        <tr><td>📰</td><td>Trusted Media</td></tr>
+        <tr><td>🔥</td><td>Community Trend</td></tr>
+        <tr><td>⚠️</td><td>Rumor</td></tr>
+        <tr><td>❓</td><td>Unverified</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>NATTHASATH-NEWS · Daily AI &amp; Technology Report · สร้างโดยอัตโนมัติจากแหล่งข้อมูลที่ตรวจสอบได้ ณ วันที่ 8 ธ.ค. 2569 (ICT)</p>
+    <p><a href="https://natthasath.github.io/natthasath-news/ai/index.html">← กลับไปหน้ารวม Daily AI News</a></p>
+  </footer>
+</div>
+</body>
+</html>
